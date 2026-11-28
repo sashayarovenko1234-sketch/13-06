@@ -2841,7 +2841,7 @@ function renderQuickPicker() {
                 <img src="${l.img}" alt="${l.shortName}" class="w-11 h-11 rounded-xl object-cover shrink-0 bg-[#EFE9DF]" loading="lazy" decoding="async" />
                 <div class="min-w-0">
                   <div class="font-serif-ed text-lg font-semibold leading-tight truncate">${l.shortName}</div>
-                  <div class="text-[10px] text-[#6B655E]">${l.general.abvLabel.split(' ')[0]} · чистым / со льдом</div>
+                  <div class="text-[10px] text-[#6B655E]">${l.general.abv.toLocaleString('ru-RU') + '%'} · чистым / со льдом</div>
                 </div>
               </div>
               <button type="button" data-guest-pick-neat="${l.id}" class="w-full py-1.5 rounded-full text-xs font-medium transition-colors ${picked ? 'bg-[#1B4D3E] text-white' : 'bg-[#F2ECE1] text-[#1A1816] hover:bg-[#E5DDD0]'}">
@@ -3033,7 +3033,7 @@ function renderQuickPicker() {
       }
 
       if (submitOrderBtn) {
-        submitOrderBtn.addEventListener('click', () => {
+        submitOrderBtn.addEventListener('click', async () => {
           if (!guestState.order.length) return;
           const name = (document.getElementById('guestNameInput')?.value || '').trim();
           const comment = (document.getElementById('guestCommentInput')?.value || '').trim();
@@ -3044,14 +3044,19 @@ function renderQuickPicker() {
           if (comment) extra.push(`Комментарий: ${comment}`);
           const msg = [header, ...lines, ...extra].join('\n');
 
-          if (navigator.share) {
-            navigator.share({ title: 'Заказ в домашний бар', text: msg }).catch(() => {});
-          } else if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(msg).then(() => {
-              if (typeof showToast === 'function') showToast('Заказ скопирован — отправьте в чат бармену!');
-            }).catch(() => {});
+          try {
+            if (navigator.share) {
+              await navigator.share({ title: 'Заказ в домашний бар', text: msg });
+            } else {
+              await navigator.clipboard.writeText(msg);
+              showToast('Заказ скопирован — отправьте в чат бармену!');
+            }
+            closeOrderModal();
+          } catch (error) {
+            if (error.name !== 'AbortError') {
+              window.prompt('Скопируйте заказ и отправьте бармену', msg);
+            }
           }
-          closeOrderModal();
         });
       }
     });

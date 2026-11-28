@@ -53,6 +53,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     let radarChartInst = null;
     let barChartInst = null;
     let threeCtx = null;
+    let bottleStudio = null;
 
     function calcOverall(l) {
       const r = l.ratings;
@@ -99,6 +100,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         state.detailId = detailId;
         state.activeLiqueurId = detailId;
       }
+      if (view !== 'detail' && bottleStudio) bottleStudio.destroyThree();
       state.view = view;
 
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
@@ -193,7 +195,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           <div class="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
             <img src="${l.img}" alt="${l.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
             <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white shadow-sm" style="background:${l.accent};">
-              ${l.general.abvLabel.split(' ')[0]}
+              ${l.general.abv.toLocaleString('ru-RU') + '%'}
             </div>
             <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF7F2]/92 text-[#1A1816] backdrop-blur-sm">
               ★ ${l.overallScore.toFixed(2)}
@@ -252,6 +254,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     ];
 
     function renderDetail(id) {
+      if (bottleStudio) bottleStudio.destroyThree();
       const l = getLiqueur(id);
 
       // Switcher pills
@@ -305,6 +308,8 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
             <!-- Winelab-style Real Bottle Photo Showcase -->
             <div class="lg:col-span-6 relative bg-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E5DDD0] winelab-bottle-card">
+              <button type="button" id="studioToggle" class="px-4 py-3 font-medium">Открыть 3D</button>
+              <div id="studioPanel" hidden><div id="threeContainer" style="height:360px"></div></div>
               <div class="relative flex-1 flex items-center justify-center p-5 sm:p-7 min-h-[320px] sm:min-h-[380px] bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] overflow-hidden winelab-stage">
                 <svg aria-hidden="true" viewBox="0 0 320 220" class="winelab-ribbon-bg pointer-events-none select-none"><path d="M24 148 C 12 72, 128 32, 196 108 C 248 166, 306 132, 294 64 C 282 12, 178 26, 134 114 C 98 184, 38 192, 24 148 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
                 <img decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — бутылка" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
@@ -335,7 +340,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Производитель</div><div class="font-medium mt-0.5">${l.general.producer}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Страна производства</div><div class="font-medium mt-0.5">${l.general.country}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Тип ликёра</div><div class="font-medium mt-0.5">${l.general.type}</div></div>
-            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Крепость</div><div class="font-medium mt-0.5">${l.general.abvLabel}</div></div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Крепость</div><div class="font-medium mt-0.5">${l.general.abvLabel || l.general.abv.toLocaleString('ru-RU') + '% об.'}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Содержание сахара</div><div class="font-medium mt-0.5">${l.general.sugarLabel}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Калорийность</div><div class="font-medium mt-0.5">${l.general.kcalLabel}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Стандартные объёмы</div><div class="font-medium mt-0.5">${l.general.volumes}</div></div>
@@ -488,6 +493,34 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
       document.getElementById('detailContent').innerHTML = html;
 
+      const toggle = document.getElementById('studioToggle');
+      const panel = document.getElementById('studioPanel');
+      const photo = panel.nextElementSibling;
+      toggle.onclick = async () => {
+        if (!panel.hidden) {
+          bottleStudio.destroyThree();
+          panel.hidden = true;
+          photo.style.display = '';
+          toggle.textContent = 'Открыть 3D';
+          return;
+        }
+        toggle.disabled = true;
+        try {
+          bottleStudio = await import('./three-studio.js');
+          if (!toggle.isConnected || state.view !== 'detail') return;
+          panel.hidden = false;
+          bottleStudio.initThreeBottle(l);
+          photo.style.display = 'none';
+          toggle.textContent = 'Показать фото';
+        } catch (error) {
+          panel.hidden = true;
+          showToast('Не удалось открыть 3D. Доступно фото бутылки.');
+          console.warn(error);
+        } finally {
+          toggle.disabled = false;
+        }
+      };
+
       // Bind "+ В мой бар" button on Winelab-style bottle card
       const barToggleBtn = document.getElementById('detailToggleMyBarBtn');
       if (barToggleBtn) {
@@ -501,7 +534,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
             state.myBar.liqueurs.push(l.id);
             if (typeof showToast === 'function') showToast(`${l.shortName} добавлен в «Мой бар»`);
           }
-          if (typeof saveMyBar === 'function') saveMyBar();
+          saveMyBarState();
           if (typeof updateMyBarHeaderBadge === 'function') updateMyBarHeaderBadge();
           renderDetail(l.id);
         });

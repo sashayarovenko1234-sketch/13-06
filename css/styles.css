@@ -875,3 +875,7 @@ html.speakeasy-mode #lightboxImg {
 html.speakeasy-mode #lightboxCaption {
   color: #F5EFE6;
 }
+
+@media (max-width: 767px) {
+  #guestOrderModal input { font-size: 16px; }
+}

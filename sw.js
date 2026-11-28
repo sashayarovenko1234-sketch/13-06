@@ -1,4 +1,5 @@
-const CACHE_NAME = 'liqueur-atlas-v21';
+const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
+const CACHE_NAME = CACHE_PREFIX + 'v22';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -22,7 +23,7 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,7 +39,7 @@ self.addEventListener('fetch', event => {
   if (isImmutable) {
     // Cache-first for WebP images, fonts, and versioned CDN libraries
     event.respondWith(
-      caches.match(event.request).then(cached => cached || fetch(event.request).then(resp => {
+      caches.match(event.request, { cacheName: CACHE_NAME }).then(cached => cached || fetch(event.request).then(resp => {
         if (resp && (resp.status === 200 || resp.type === 'opaque')) {
           const copy = resp.clone();
           caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
@@ -51,7 +52,7 @@ self.addEventListener('fetch', event => {
 
   // Stale-while-revalidate for app shell & catalog.json
   event.respondWith(
-    caches.match(event.request).then(cached => {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then(cached => {
       const network = fetch(event.request).then(resp => {
         if (resp && resp.status === 200 && resp.type !== 'opaque') {
           const copy = resp.clone();
