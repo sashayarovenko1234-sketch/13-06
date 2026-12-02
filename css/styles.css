@@ -937,3 +937,29 @@ body.cocktail-modal-open { overflow: hidden; }
   .atlas-hero-media { aspect-ratio: auto; min-height: 360px; }
   .atlas-hero-media picture { position: absolute; inset: 0; }
 }
+
+/* Keep longer drink and recipe labels inside their cards. */
+[data-categories] button { min-height: 34px; }
+#cocktailsGrid article .recipe-image-label { max-width: 62%; overflow-wrap: anywhere; }
+#cocktailModalBody > .space-y-5 > .flex:first-child { flex-wrap: wrap; }
+#cocktailModalBody > .space-y-5 > .flex:first-child > :first-child { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  #homeLiqueurGrid, #catalogGrid, #cocktailsGrid { grid-template-columns: minmax(0, 1fr); }
+  [data-categories] button { min-height: 38px; }
+  #cocktailModalBody .grid { min-width: 0; }
+}
+@media (max-width: 639px) {
+  .atlas-header-row { padding-inline: 12px; gap: 8px; }
+  .atlas-brand { gap: 7px; min-width: 0; flex-shrink: 1; }
+  .atlas-wordmark { font-size: clamp(14px, 4.1vw, 19px); letter-spacing: .035em; }
+  #themeToggleBtn, #quickMyBarTopBtn { min-height: 40px; }
+  #themeToggleBtn { min-width: 40px; justify-content: center; }
+  #quickMyBarTopBtn { padding-inline: 8px; }
+  .atlas-hero-media { order: -1; aspect-ratio: 16 / 10; }
+  .atlas-hero-copy { padding: 20px; }
+  .atlas-hero-break { display: none; }
+}
+@media (max-width: 359px) {
+  .atlas-header-row { padding-inline: 9px; gap: 6px; }
+  .atlas-bar-label { display: none; }
+}

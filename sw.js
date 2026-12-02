@@ -1,11 +1,12 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v25';
+const CACHE_NAME = CACHE_PREFIX + 'v26';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
   './data/catalog.json',
+  './data/expansion.json',
   './js/app.js',
   './js/bar-tools.js',
   './js/vendor/chart-4.4.1.min.js',
@@ -16,6 +17,11 @@ const CORE_ASSETS = [
   './assets/fonts/cormorant-garamond-latin.woff2',
   './assets/liqueur-atlas-hero-v2.webp',
   './assets/liqueur-atlas-hero-v2-mobile.webp',
+  './assets/drink-editorial-bottle.webp',
+  './assets/recipe-editorial-highball.webp',
+  './assets/recipe-editorial-coupe.webp',
+  './assets/recipe-editorial-rocks.webp',
+  './assets/recipe-editorial-hot.webp',
   './assets/apple-touch-icon.png',
   './assets/icon-512.png',
   './assets/jagermeister_front.webp',

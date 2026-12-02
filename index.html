@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>LIQUEUR ATLAS — Интерактивная энциклопедия ликёров</title>
+  <title>LIQUEUR ATLAS — Мобильная энциклопедия напитков</title>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LIQUEUR ATLAS" />
   <meta name="theme-color" content="#FAF7F2" />
-  <meta name="description" content="Интерактивная энциклопедия 19 напитков и 99 коктейлей с фото бутылок, гостевой барной картой, режимом бармена и ценами Владивостока." />
+  <meta name="description" content="Интерактивная энциклопедия 30 напитков и 300 коктейлей с фото бутылок, гостевой барной картой, режимом бармена и ценами Владивостока." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LIQUEUR & SPIRITS ATLAS — Интерактивная энциклопедия и бар" />
-  <meta property="og:description" content="19 напитков, 99 рецептов коктейлей, реальные фото бутылок, режим бармена и персональный домашний бар." />
+  <meta property="og:description" content="30 напитков, 300 рецептов коктейлей, реальные фото бутылок, режим бармена и персональный домашний бар." />
   <meta property="og:image" content="./assets/hero.webp" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
@@ -27,13 +27,13 @@
   <div id="paperGrain" aria-hidden="true"></div>
 
   <!-- TOP EDITORIAL HEADER -->
-  <header class="glass-nav sticky top-0 z-40 border-b border-[#E5DDD0]" style="padding-top: var(--safe-top);">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
-      <button type="button" data-nav="home" class="flex items-center gap-2.5 text-left group shrink-0">
+  <header id="atlasHeader" class="glass-nav sticky top-0 z-40 border-b border-[#E5DDD0]" style="padding-top: var(--safe-top);">
+    <div class="atlas-header-row max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <button type="button" data-nav="home" class="atlas-brand flex items-center gap-2.5 text-left group shrink-0">
         <span class="w-8 h-8 rounded-full bg-[#1A1816] text-[#FAF7F2] flex items-center justify-center font-serif-ed text-lg font-semibold tracking-tight shrink-0">L</span>
         <div class="whitespace-nowrap">
-          <div class="font-serif-ed text-xl sm:text-2xl font-semibold tracking-[0.06em] leading-none">LIQUEUR ATLAS</div>
-          <div class="text-[10px] uppercase tracking-[0.16em] text-[#6B655E] hidden xl:block mt-0.5">Цифровой журнал · 19 напитков</div>
+          <div class="atlas-wordmark font-serif-ed text-xl sm:text-2xl font-semibold tracking-[0.06em] leading-none">LIQUEUR ATLAS</div>
+          <div class="text-[10px] uppercase tracking-[0.16em] text-[#6B655E] hidden xl:block mt-0.5">Цифровой журнал · 30 напитков</div>
         </div>
       </button>
 
@@ -42,7 +42,7 @@
         <button type="button" data-nav="home" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Главная</button>
         <button type="button" data-nav="catalog" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Каталог</button>
         <button type="button" data-nav="compare" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Сравнение</button>
-        <button type="button" data-nav="cocktails" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Коктейли (99)</button>
+        <button type="button" data-nav="cocktails" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Коктейли (300)</button>
         <button type="button" data-nav="prices" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Цены</button>
         <button type="button" data-nav="guide" class="desk-nav px-3 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap">Гид</button>
       </nav>
@@ -52,10 +52,10 @@
           <i id="themeToggleIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
           <span id="themeToggleLabel" class="hidden sm:inline">Speakeasy</span>
         </button>
-        <button type="button" id="quickMyBarTopBtn" data-nav="mybar" class="px-3 py-1.5 rounded-full border border-[#1A1816] bg-[#1A1816] text-[#FAF7F2] text-xs font-medium hover:bg-[#332F2B] transition-colors flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" id="quickMyBarTopBtn" aria-label="Мой бар" data-nav="mybar" class="px-3 py-1.5 rounded-full border border-[#1A1816] bg-[#1A1816] text-[#FAF7F2] text-xs font-medium hover:bg-[#332F2B] transition-colors flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-          <span>Мой бар</span>
-          <span id="myBarHeaderCount" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold">3/19</span>
+          <span class="atlas-bar-label">Мой бар</span>
+          <span id="myBarHeaderCount" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold">0/30</span>
         </button>
         <button type="button" id="quickCompareTopBtn" data-nav="compare" class="hidden xl:flex px-3 py-1.5 rounded-full border border-[#1A1816] text-xs font-medium hover:bg-[#1A1816] hover:text-[#FAF7F2] transition-colors items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
@@ -71,8 +71,8 @@
     <section id="view-home" class="view-section active space-y-10 sm:space-y-14">
       <!-- Editorial Hero -->
       <div class="relative rounded-[28px] overflow-hidden border border-[#E5DDD0] bg-[#EFE9DF]">
-        <div class="grid lg:grid-cols-12 items-stretch">
-          <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FAF7F2]/95">
+        <div class="atlas-hero-grid grid lg:grid-cols-12 items-stretch">
+          <div class="atlas-hero-copy lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FAF7F2]/95">
             <div class="space-y-4">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-[11px] uppercase tracking-[0.16em] text-[#6B655E]">
                 <span>Выпуск № 01</span>
@@ -80,10 +80,10 @@
                 <span>Ноябрь 2026</span>
               </div>
               <h1 class="font-serif-ed text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-tight text-[#1A1816]">
-                LIQUEUR<br /><span class="italic font-normal text-[#8B5E3C]">ATLAS</span>
+                LIQUEUR<br class="atlas-hero-break" /> <span class="italic font-normal text-[#8B5E3C]">ATLAS</span>
               </h1>
               <p class="text-sm sm:text-base text-[#524C46] leading-relaxed max-w-md">
-                Независимая редакционная энциклопедия 19 знаковых напитков (7 ликёров + текила, водка, джин, ром, вермут, биттер и виски): подтверждённые характеристики, реальные фото бутылок, коктейли и срез цен во Владивостоке.
+                Независимая редакционная энциклопедия 30 популярных напитков: ликёры, джин, ром, текила, водка, виски, коньяк и аперитивы. Подборки коктейлей, вкусовые профили и архив цен Владивостока.
               </p>
             </div>
             <div class="pt-6 space-y-4">
@@ -93,12 +93,12 @@
                   <i data-lucide="arrow-right" class="w-4 h-4"></i>
                 </button>
                 <button type="button" data-nav="cocktails" class="px-5 py-3 rounded-full bg-white border border-[#D7CEC0] text-[#1A1816] text-sm font-medium hover:border-[#1A1816] transition-colors">
-                  99 коктейлей
+                  300 коктейлей
                 </button>
               </div>
               <div class="grid grid-cols-4 gap-2 pt-3 border-t border-[#E5DDD0] text-center sm:text-left">
-                <div><div class="font-serif-ed text-2xl font-semibold">19</div><div class="text-[11px] text-[#6B655E]">напитков</div></div>
-                <div><div class="font-serif-ed text-2xl font-semibold">99</div><div class="text-[11px] text-[#6B655E]">рецептов</div></div>
+                <div><div class="font-serif-ed text-2xl font-semibold">30</div><div class="text-[11px] text-[#6B655E]">напитков</div></div>
+                <div><div class="font-serif-ed text-2xl font-semibold">300</div><div class="text-[11px] text-[#6B655E]">рецептов</div></div>
                 <div><div class="font-serif-ed text-2xl font-semibold">15</div><div class="text-[11px] text-[#6B655E]">критериев</div></div>
                 <div><div class="font-serif-ed text-2xl font-semibold">3</div><div class="text-[11px] text-[#6B655E]">сети РФ</div></div>
               </div>
@@ -119,16 +119,16 @@
         <div class="flex items-end justify-between gap-4">
           <div>
             <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Коллекция выпуска</div>
-            <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Коллекция из 19 напитков</h2>
+            <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Коллекция из 30 напитков</h2>
           </div>
           <button type="button" data-nav="catalog" class="text-xs font-medium underline underline-offset-4 text-[#1A1816] shrink-0">Весь каталог →</button>
         </div>
-                <div class="flex flex-wrap gap-2" data-cat-pills>
-          <button type="button" data-cat-filter="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1A1816] text-white">Все (19)</button>
-          <button type="button" data-cat-filter="liqueur" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Ликёры (7)</button>
-          <button type="button" data-cat-filter="tequila" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Текила (3)</button>
-          <button type="button" data-cat-filter="vodka" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Водка (1)</button>
-          <button type="button" data-cat-filter="whiskey" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Виски и Бурбон (4)</button>
+                <div class="flex flex-wrap gap-2" data-categories="cat-filter">
+
+
+
+
+
         </div>
         <div id="homeLiqueurGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
@@ -168,12 +168,12 @@
           <p class="text-sm text-[#6B655E] mt-1">Нажмите на любую карточку, чтобы открыть полный 7-блочный обзор, 10 вкусовых шкал и 3D-витрину.</p>
         </div>
       </div>
-              <div class="flex flex-wrap gap-2" data-cat-pills>
-          <button type="button" data-cat-filter="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1A1816] text-white">Все (19)</button>
-          <button type="button" data-cat-filter="liqueur" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Ликёры (7)</button>
-          <button type="button" data-cat-filter="tequila" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Текила (3)</button>
-          <button type="button" data-cat-filter="vodka" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Водка (1)</button>
-          <button type="button" data-cat-filter="whiskey" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Виски и Бурбон (4)</button>
+              <div class="flex flex-wrap gap-2" data-categories="cat-filter">
+
+
+
+
+
         </div>
       <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
@@ -201,9 +201,9 @@
       <!-- Multi-select Compare Picker -->
       <div class="card-ed p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs uppercase tracking-[0.14em] text-[#6B655E] font-medium">Выберите напитки для графиков и дуэли (от 2 до 19)</div>
+          <div class="text-xs uppercase tracking-[0.14em] text-[#6B655E] font-medium">Выберите напитки для графиков и дуэли (от 2 до 30)</div>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="compareSelectAllBtn" class="text-xs px-3 py-1 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0]">Все 19</button>
+            <button type="button" id="compareSelectAllBtn" class="text-xs px-3 py-1 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0]">Все 30</button>
             <button type="button" id="compareCitrusDuelBtn" class="text-xs px-3 py-1 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0]">Cointreau vs Bols TS</button>
             <button type="button" id="compareTequilaDuelBtn" class="text-xs px-3 py-1 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0]">Olmeca vs Espolòn</button>
             <button type="button" id="compareWhiskeyDuelBtn" class="text-xs px-3 py-1 rounded-full bg-[#F2ECE1] hover:bg-[#E5DDD0]">Jim Beam vs Jack Daniel’s</button>
@@ -244,7 +244,7 @@
               <p class="text-[11px] text-[#6B655E] mt-0.5">Нажмите на любую точку, чтобы увидеть профиль напитка и 2 ближайших по вкусу аналога.</p>
             </div>
             <select id="tasteMapAxisSelect" class="text-xs bg-white border border-[#D7CEC0] rounded-lg px-2.5 py-1.5 font-medium self-start sm:self-auto">
-              <option value="sweet_bitter">Сладость ↔ Горечь (размер = крепость)</option>
+              <option value="sweet_bitter">Сладость ↔ Горечь</option>
               <option value="abv_intensity">Крепость % ↔ Насыщенность вкуса</option>
               <option value="sweet_acidity">Сладость ↔ Кислотность</option>
             </select>
@@ -273,15 +273,15 @@
           <span class="text-[11px] text-[#6B655E] bg-[#F2ECE1] px-2.5 py-1 rounded-full self-start sm:self-auto">Прокручивайте таблицу влево/вправо →</span>
         </div>
         <div class="overflow-x-auto">
-          <div id="compareCatFilter" class="flex flex-wrap gap-1.5 mb-3">
-          <button type="button" data-cmp-cat="all" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#1A1816] text-white">Все 19</button>
-          <button type="button" data-cmp-cat="liqueur" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Ликёры (7)</button>
-          <button type="button" data-cmp-cat="tequila" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Текила (3)</button>
-          <button type="button" data-cmp-cat="vodka" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Водка (1)</button>
-          <button type="button" data-cmp-cat="whiskey" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Виски и Бурбон (4)</button>
-          <button type="button" data-cmp-cat="gin" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Джин (1)</button>
-          <button type="button" data-cmp-cat="rum" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Ром (1)</button>
-          <button type="button" data-cmp-cat="aperitif" class="cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Вермут и Биттер (2)</button>
+          <div id="compareCatFilter" data-categories="cmp-cat" class="flex flex-wrap gap-1.5 mb-3">
+
+
+
+
+
+
+
+
         </div>
         <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[980px]">
             <thead id="compareTableHead" class="bg-[#F2ECE1]/70 text-[#524C46] text-[11px] uppercase tracking-wider"></thead>
@@ -316,49 +316,15 @@
         <div>
           <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Раздел III · Миксология</div>
           <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Большой каталог коктейлей</h2>
-          <p class="text-sm text-[#6B655E] mt-1">95 рецептов (по 5 на каждый из 19 напитков) + 4 мульти-ликёрных сочетания с точными пропорциями в мл.</p>
+          <p class="text-sm text-[#6B655E] mt-1">По 10 коктейлей на каждый напиток. Классика и варианты Atlas с пропорциями и пошаговым приготовлением.</p>
         </div>
-        <div id="cocktailCountBadge" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#1A1816] text-[#FAF7F2] self-start">Показано: 99</div>
+        <div id="cocktailCountBadge" role="status" class="text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#1A1816] text-[#FAF7F2] self-start">Показано: 300</div>
       </div>
 
       <!-- 6 Filters Bar -->
       <div class="card-ed p-4 sm:p-5 space-y-3.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-          <select id="fLiqueur" class="w-full text-xs sm:text-sm bg-[#FAF7F2] border border-[#D7CEC0] rounded-xl px-3 py-2.5">
-            <option value="all">Все напитки (99)</option>
-            <optgroup label="Ликёры (7)">
-              <option value="cointreau">Cointreau</option>
-              <option value="baileys">Baileys Original</option>
-              <option value="passoa">Passoã Passion Fruit</option>
-              <option value="aperol">Aperol</option>
-              <option value="jagermeister">Jägermeister</option>
-              <option value="bols-triple-sec">Bols Triple Sec</option>
-              <option value="bols-cassis">Bols Crème de Cassis</option>
-            </optgroup>
-            <optgroup label="Текила (3)">
-              <option value="olmeca-silver">Olmeca Silver</option>
-              <option value="olmeca-gold">Olmeca Gold</option>
-              <option value="espolon-blanco">Espolòn Blanco</option>
-            </optgroup>
-            <optgroup label="Водка (1)">
-              <option value="absolut-vodka">Absolut Vodka</option>
-            </optgroup>
-            <optgroup label="Виски и Бурбон (4)">
-              <option value="jim-beam-bourbon">Jim Beam White Label</option>
-              <option value="jim-beam-apple">Jim Beam Apple</option>
-              <option value="jim-beam-honey">Jim Beam Honey</option>
-              <option value="jack-daniels">Jack Daniel’s Old No. 7</option>
-            </optgroup>
-            <optgroup label="Классическая база (4)">
-              <option value="beefeater-gin">Beefeater London Dry Gin</option>
-              <option value="havana-club-3">Havana Club 3 Años</option>
-              <option value="martini-rosso">Martini Rosso</option>
-              <option value="campari">Campari Bitter</option>
-            </optgroup>
-            <optgroup label="Сочетания">
-              <option value="multi">С несколькими ликёрами (4)</option>
-            </optgroup>
-          </select>
+          <select id="fLiqueur" aria-label="Основной напиток в рецепте" class="w-full text-xs sm:text-sm bg-[#FAF7F2] border border-[#D7CEC0] rounded-xl px-3 py-2.5"><option value="all">Все рецепты</option></select>
           <select id="fFlavor" class="w-full text-xs sm:text-sm bg-[#FAF7F2] border border-[#D7CEC0] rounded-xl px-3 py-2.5">
             <option value="all">Любой вкус</option>
             <option value="citrus">Цитрусовый</option>
@@ -474,15 +440,15 @@
         <button type="button" data-store-filter="bristol" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Бристоль</button>
       </div>
 
-      <div id="priceCatFilter" class="flex flex-wrap gap-1.5">
-        <button type="button" data-price-cat="all" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#1A1816] text-white">Все 19</button>
-        <button type="button" data-price-cat="liqueur" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Ликёры (7)</button>
-        <button type="button" data-price-cat="tequila" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Текила (3)</button>
-        <button type="button" data-price-cat="vodka" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Водка (1)</button>
-        <button type="button" data-price-cat="whiskey" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Виски и Бурбон (4)</button>
-        <button type="button" data-price-cat="gin" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Джин (1)</button>
-        <button type="button" data-price-cat="rum" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Ром (1)</button>
-        <button type="button" data-price-cat="aperitif" class="price-cat-btn px-3 py-1 rounded-full text-xs font-medium bg-[#F2ECE1] text-[#524C46]">Вермут и Биттер (2)</button>
+      <div id="priceCatFilter" data-categories="price-cat" class="flex flex-wrap gap-1.5">
+
+
+
+
+
+
+
+
       </div>
       <div id="pricesContainer" class="space-y-4"></div>
     </section>
@@ -554,7 +520,7 @@
     <section id="view-mybar" class="view-section section-watermark overflow-hidden space-y-6"><svg class="bg-botanical -top-4 -right-6 w-60 h-60 sm:w-72 sm:h-72" viewBox="0 0 220 220" fill="none" aria-hidden="true"><path d="M44 58 C44 118 82 134 110 134 C138 134 176 118 176 58 Z" stroke="currentColor" stroke-width="1.6"/><line x1="110" y1="134" x2="110" y2="202" stroke="currentColor" stroke-width="1.6"/><ellipse cx="110" cy="202" rx="42" ry="6" stroke="currentColor" stroke-width="1.6"/><path d="M52 78 Q110 92 168 78" stroke="currentColor" stroke-width="1.1" stroke-dasharray="4 4"/></svg>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Персональный инвентарь · 19 напитков</div>
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Персональный инвентарь · 30 напитков</div>
           <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Мой домашний бар</h2>
           <p class="text-sm text-[#6B655E] mt-1">Отметьте бутылки и базовые ингредиенты, которые есть дома — журнал сразу покажет, что можно смешать прямо сейчас.</p>
         </div>
@@ -582,7 +548,7 @@
               </button>
               <div class="h-px bg-[#E5DDD0] my-1"></div>
               <button type="button" id="barPresetStarter" class="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-[#F2ECE1] font-medium">Стартовый набор</button>
-              <button type="button" id="barPresetAllLiq" class="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-[#F2ECE1] font-medium">Вся коллекция (19)</button>
+              <button type="button" id="barPresetAllLiq" class="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-[#F2ECE1] font-medium">Вся коллекция (30)</button>
               <div class="h-px bg-[#E5DDD0] my-1"></div>
               <button type="button" id="barExportBackupBtn" class="w-full text-left px-3 py-2 rounded-xl text-xs hover:bg-[#F2ECE1] font-medium flex items-center justify-between">
                 <span>Сохранить бэкап</span><span>⬇</span>
@@ -617,7 +583,7 @@
 
       <!-- Step 1: Liqueurs -->
       <div class="card-ed p-5 space-y-3.5">
-        <div class="text-xs uppercase tracking-[0.14em] text-[#6B655E] font-semibold">1. Ваша коллекция бутылок (19)</div>
+        <div class="text-xs uppercase tracking-[0.14em] text-[#6B655E] font-semibold">1. Ваша коллекция бутылок (30)</div>
         <div id="myBarLiqueursGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5"></div>
       </div>
 
@@ -824,7 +790,7 @@
       <h3 class="font-serif-ed text-3xl font-semibold">Рулетка бармена</h3>
       <div class="flex justify-center gap-2 text-xs">
         <button type="button" id="rouletteScopeBar" class="px-3 py-1.5 rounded-full font-medium bg-[#1A1816] text-white">Из моего бара</button>
-        <button type="button" id="rouletteScopeAll" class="px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]">Все 99 рецептов</button>
+        <button type="button" id="rouletteScopeAll" class="px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]">Все 300 рецептов</button>
       </div>
       <div id="rouletteSlotBox" class="p-6 rounded-2xl bg-white border-2 border-[#D99B52]/50 min-h-[126px] flex flex-col items-center justify-center gap-1.5 shadow-inner">
         <div class="text-xs text-[#6B655E]">Нажмите «Крутить», чтобы выбрать коктейль на вечер</div>

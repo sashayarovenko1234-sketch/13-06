@@ -98,10 +98,14 @@
 
       const hasTequila = ownedPantry.has('tequila') || hasCategorySpiritInBar(ownedLiq, 'tequila');
       const hasVodka = ownedPantry.has('vodka') || hasCategorySpiritInBar(ownedLiq, 'vodka');
-      const hasWhiskey = ownedPantry.has('whiskey') || ownedLiq.has('jim-beam-bourbon') || ownedLiq.has('jack-daniels');
+      const hasWhiskey = ownedPantry.has('whiskey') || hasCategorySpiritInBar(ownedLiq, 'whiskey');
 
       for (const ing of c.ingredients) {
         const low = ing.name.toLowerCase();
+        if (ing.drinkId) {
+          if (!ownedLiq.has(ing.drinkId)) missing.push(ing.name);
+          continue;
+        }
         if (low.includes('лёд') || low.includes('опц') || low.includes('белок') || low.includes('биттер') || low.includes('цедра') || low.includes('абсент') || low.includes('соль') || low.includes('корица')) {
           continue;
         }
@@ -132,6 +136,12 @@
         }
         if (low.includes('водка')) {
           if (!hasVodka) missing.push(ing.name.split('(')[0].trim());
+          continue;
+        }
+        const generalSpirit = /^(джин|белый ром|выдержанный ром|коньяк)/.exec(low)?.[1];
+        if (generalSpirit) {
+          const type = generalSpirit === 'джин' ? 'gin' : generalSpirit === 'коньяк' ? 'brandy' : 'rum';
+          if (!hasCategorySpiritInBar(ownedLiq, type)) missing.push(ing.name);
           continue;
         }
         if (low.includes('виски') || low.includes('бурбон')) {
@@ -171,21 +181,13 @@
       // 1. Bottles selector grouped by category
       const liqBox = document.getElementById('myBarLiqueursGrid');
       if (liqBox) {
-        const groups = [
-          { cat: 'liqueur', label: 'Ликёры (7)' },
-          { cat: 'tequila', label: 'Текила (3)' },
-          { cat: 'vodka', label: 'Водка (1)' },
-          { cat: 'whiskey', label: 'Виски и Бурбон (4)' },
-          { cat: 'gin', label: 'Джин (1)' },
-          { cat: 'rum', label: 'Ром (1)' },
-          { cat: 'aperitif', label: 'Вермут и Биттер (2)' }
-        ];
+        const groups = Object.entries(ATLAS_CATEGORIES).map(([cat, label]) => ({cat, label}));
         liqBox.className = 'space-y-4';
         liqBox.innerHTML = groups.map(g => {
           const items = LIQUEURS.filter(l => l.category === g.cat);
           return `
             <div class="space-y-2">
-              <div class="text-[11px] uppercase tracking-[0.14em] text-[#6B655E] font-medium">${g.label}</div>
+              <div class="text-[11px] uppercase tracking-[0.14em] text-[#6B655E] font-medium">${g.label} (${items.length})</div>
               <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5">
                 ${items.map(l => {
                   const has = ownedLiq.has(l.id);
@@ -431,7 +433,7 @@ function renderQuickPicker() {
                 <div class="text-[11px] uppercase tracking-[0.14em]" style="color:${l.accentDark};">Идеальный выбор на сегодня</div>
                 <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold">${l.name}</h3>
                 <p class="text-xs sm:text-sm text-[#4A453F] leading-relaxed">${l.taste.mainProfile}</p>
-                <div class="text-xs text-[#524C46]"><b>Подача:</b> ${l.serving.temp} · ${l.general.abv}% ABV · от ${l.general.priceNum.toLocaleString('ru-RU')} ₽</div>
+                <div class="text-xs text-[#524C46]"><b>Подача:</b> ${l.serving.temp} · ${l.general.abv}% ABV · ${bottlePrice(l.general.priceNum, 'от ')}</div>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" data-open-detail="${l.id}" class="px-4 py-2 rounded-full text-xs font-medium text-white" style="background:${l.accent};">Открыть 3D и обзор →</button>
                   <button type="button" data-nav="prices" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Цены во Владивостоке</button>
@@ -650,7 +652,7 @@ function renderQuickPicker() {
           totalMl += p.val * servings;
         }
       }
-      return { totalCost, perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
+      return { totalCost, unverifiedCost: c.status === 'Рецептура Atlas', perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
     }
 
     function showToast(msg) {
@@ -694,14 +696,14 @@ function renderQuickPicker() {
 
       document.getElementById('cocktailModalBody').innerHTML = `
         <div class="relative aspect-[16/10] bg-[#EFE9DF]">
-          <img loading="lazy" decoding="async" src="${c.img}" alt="${c.name}" class="w-full h-full object-cover" />
+          <img loading="lazy" decoding="async" src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}" class="w-full h-full object-cover" />
           <button type="button" id="shareCocktailBtn" aria-label="Поделиться ссылкой на коктейль" title="Поделиться рецептом" class="absolute top-3 right-14 w-10 h-10 rounded-full bg-[#1A1816]/75 text-white flex items-center justify-center hover:bg-[#1A1816] backdrop-blur-sm">
             <i data-lucide="share-2" class="w-4 h-4"></i>
           </button>
           <button type="button" id="closeCocktailModalBtn" aria-label="Закрыть рецепт" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#1A1816]/80 text-white flex items-center justify-center">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
-          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:${badgeColor};">${c.status}</span>
+          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:${badgeColor};">${c.status}${c.editorialImage ? ' · иллюстрация подачи' : ''}</span>
         </div>
         <div class="p-5 sm:p-7 space-y-5">
           <div class="flex items-start justify-between gap-3">
@@ -736,18 +738,18 @@ function renderQuickPicker() {
             <div class="grid grid-cols-3 gap-2 pt-1">
               <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]">
                 <div class="text-[10px] text-[#6B655E]">За 1 бокал</div>
-                <div class="font-serif-ed text-xl font-bold text-[#1A1816]">~${calc.perGlassCost} ₽</div>
+                <div class="font-serif-ed text-xl font-bold text-[#1A1816]">${calc.unverifiedCost ? '—' : '~' + calc.perGlassCost + ' ₽'}</div>
               </div>
               <div class="p-2.5 rounded-xl bg-[#EEF6F2] border border-[#C6E0D3]">
                 <div class="text-[10px] text-[#1B4D3E]">Итого (${servings} порц.)</div>
-                <div class="font-serif-ed text-xl font-bold text-[#1B4D3E]">~${calc.totalCost.toLocaleString('ru-RU')} ₽</div>
+                <div class="font-serif-ed text-xl font-bold text-[#1B4D3E]">${calc.unverifiedCost ? '—' : '~' + calc.totalCost.toLocaleString('ru-RU') + ' ₽'}</div>
               </div>
               <div class="p-2.5 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]">
                 <div class="text-[10px] text-[#6B655E]">Объём жидкости</div>
                 <div class="font-serif-ed text-xl font-bold text-[#1A1816]">${volText}</div>
               </div>
             </div>
-            <p class="text-[10px] text-[#6B655E] leading-snug">Ликёры рассчитаны по акционным ценам ВинЛаб/Бристоль (19.11.2026), базовые ингредиенты — ориентир розницы РФ.</p>
+            <p class="text-[10px] text-[#6B655E] leading-snug">${calc.unverifiedCost ? 'Для этого рецепта цены ингредиентов не проверены.' : 'Цены на напитки: срез 19.11.2026; остальные ингредиенты — ориентировочно.'}</p>
           </div>
 
           ${c.multiNote ? `<div class="p-3.5 rounded-xl bg-[#FBF5E6] border border-[#E7D3A3] text-xs text-[#5C4516]"><b>Почему сочетание работает:</b> ${c.multiNote}</div>` : ''}
@@ -1194,7 +1196,7 @@ function renderQuickPicker() {
           ${c.ingredients.map(i => {
             const vis = pickIngredientVisual(i.name);
             const scaled = formatScaledAmount(i.amount, servings);
-            const cost = estimateIngredientCost(i, servings);
+            const cost = c.status === 'Рецептура Atlas' ? 0 : estimateIngredientCost(i, servings);
             return `
               <div class="soft-bg-tile p-3 rounded-2xl border border-[#EDE6DA] flex flex-col justify-between gap-2" style="background:${vis.bg};">
                 <div class="flex items-start justify-between gap-1">
@@ -1381,7 +1383,6 @@ function renderQuickPicker() {
         if (e.target.id === 'lightboxModal' || e.target.id === 'lightboxInner') closeLightbox();
       });
 
-      navigateTo('home');
     });
 
     // ==================== STAGE 5: GRAPHICS, SHELF, STEP POUR, 2D TASTE MAP, SPEAKEASY & PNG MENU ====================
@@ -1527,7 +1528,7 @@ function renderQuickPicker() {
       const midX = pad.l + plotW / 2;
       const midY = pad.t + plotH / 2;
 
-      const dots = LIQUEURS.map((l, idx) => {
+      const dots = LIQUEURS.filter(l => Number.isFinite(getX(l)) && Number.isFinite(getY(l))).map((l, idx) => {
         // Tiny deterministic jitter so identical coords never completely hide each other
         const jx = ((idx % 3) - 1) * 4;
         const jy = (Math.floor(idx / 5) - 1) * 4;
@@ -1568,7 +1569,7 @@ function renderQuickPicker() {
 
       const cur = getLiqueur(selectedTasteMapId) || LIQUEURS[0];
       const neighbors = LIQUEURS
-        .filter(o => o.id !== cur.id)
+        .filter(o => o.id !== cur.id && Number.isFinite(o.taste.scores.sweetness))
         .map(o => {
           const s1 = cur.taste.scores, s2 = o.taste.scores;
           const dist = Math.hypot(
@@ -2145,9 +2146,11 @@ function renderQuickPicker() {
 
       const ingTotals = {};
       let estCost = 0;
+      let isBudgetComplete = true;
       chosen.forEach(c => {
         const calc = calcCocktailCostAndVolume(c, perCock);
-        estCost += calc.totalCost;
+        if (calc.unverifiedCost) isBudgetComplete = false;
+        else estCost += calc.totalCost;
         c.ingredients.forEach(ing => {
           const p = parseAmount(ing.amount);
           const key = ing.name.split('(')[0].trim();
@@ -2172,8 +2175,8 @@ function renderQuickPicker() {
           </div>
           <div class="p-3 rounded-2xl bg-[#FBF5E6] border border-[#E7D3A3]">
             <div class="text-[10px] uppercase text-[#855A0C]">Ориентир бюджета</div>
-            <div class="font-serif-ed text-2xl font-bold text-[#855A0C]">~${estCost.toLocaleString('ru-RU')} ₽</div>
-            <div class="text-[10px] text-[#855A0C]">~${Math.round(estCost / guests)} ₽/гость</div>
+            <div class="font-serif-ed text-2xl font-bold text-[#855A0C]">${isBudgetComplete ? '~' + estCost.toLocaleString('ru-RU') + ' ₽' : 'Нет данных'}</div>
+            <div class="text-[10px] text-[#855A0C]">${isBudgetComplete ? '~' + Math.round(estCost / guests) + ' ₽/гость' : 'Есть ингредиенты без цен'}</div>
           </div>
         </div>
         <div class="p-4 rounded-2xl bg-white border border-[#E5DDD0] space-y-2">
@@ -2196,7 +2199,7 @@ function renderQuickPicker() {
       const cpBtn = document.getElementById('copyPartyPlanBtn');
       if (cpBtn) cpBtn.onclick = () => {
         const lines = [
-          `План вечеринки (${guests} гостей, ${hours} ч · ${totalDrinks} коктейлей · лёд ${iceKg} кг · ~${estCost} ₽)`,
+          `План вечеринки (${guests} гостей, ${hours} ч · ${totalDrinks} коктейлей · лёд ${iceKg} кг · ${isBudgetComplete ? '~' + estCost + ' ₽' : 'бюджет не рассчитан'})`,
           `Меню: ${chosen.map(c => c.name).join(', ')}`,
           ...rows.map(([n, ml]) => `• ${n}: ${ml} мл (~${Math.ceil(ml/700)} бут. 0,7 л)`)
         ];
@@ -2315,7 +2318,7 @@ function renderQuickPicker() {
       });
 
       // PWA Service Worker registration (only on http/https, e.g. GitHub Pages)
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
     });
@@ -2810,7 +2813,7 @@ function renderQuickPicker() {
             return `
               <article class="card-ed overflow-hidden flex flex-col">
                 <div class="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF] cursor-pointer" data-open-cocktail="${c.id}">
-                  <img src="${c.img}" alt="${c.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  <img src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
                   <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#FAF7F2]/92 text-[#1A1816]">~${c.abv}% ABV</span>
                 </div>
                 <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
