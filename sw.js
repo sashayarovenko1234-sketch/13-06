@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v22';
+const CACHE_NAME = CACHE_PREFIX + 'v23';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -31,10 +31,12 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  // Only serve this app's paths (plus its explicitly versioned CDN assets).
+  const isScoped = url.origin === self.location.origin && url.href.startsWith(self.registration.scope);
+  const isAllowedCdn = ['cdn.jsdelivr.net', 'unpkg.com', 'fonts.gstatic.com'].includes(url.hostname);
+  if (!isScoped && !isAllowedCdn) return;
   const isImmutable = url.pathname.endsWith('.webp') ||
-    url.hostname.includes('cdn.jsdelivr.net') ||
-    url.hostname.includes('unpkg.com') ||
-    url.hostname.includes('fonts.gstatic.com');
+    isAllowedCdn;
 
   if (isImmutable) {
     // Cache-first for WebP images, fonts, and versioned CDN libraries
@@ -59,8 +61,8 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
         }
         return resp;
-      }).catch(() => cached);
-      return cached || network;
+      }).catch(() => cached || Response.error());
+      return event.request.mode === 'navigate' ? network : (cached || network);
     })
   );
 });

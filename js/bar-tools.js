@@ -1278,7 +1278,7 @@ function renderQuickPicker() {
 
     // Parallax on Hero
     window.addEventListener('scroll', () => {
-      if (state.view !== 'home') return;
+      if (state.view !== 'home' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const img = document.getElementById('heroParallaxImg');
       if (img) img.style.transform = `translateY(${Math.min(28, window.scrollY * 0.08)}px) scale(1.04)`;
@@ -2329,6 +2329,7 @@ function renderQuickPicker() {
 
     function initWebGLLiquidLight() {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       const canvas = document.getElementById('webglAmbientCanvas');
       if (!canvas) return;
       const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
@@ -2466,7 +2467,7 @@ function renderQuickPicker() {
 
     // 3. GSAP Staggered Editorial Transitions
     function animateViewWithGSAP(viewId) {
-      if (typeof gsap === 'undefined') return;
+      if (typeof gsap === 'undefined' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const sec = document.getElementById('view-' + viewId);
       if (!sec) return;
@@ -2484,6 +2485,7 @@ function renderQuickPicker() {
     function attachCocktailParticles(c) {
       if (cocktailFxRaf) { cancelAnimationFrame(cocktailFxRaf); cocktailFxRaf = 0; }
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
       const holder = document.getElementById('animatedGlassHolder');
       if (!holder) return;
       const box = holder.firstElementChild;

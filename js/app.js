@@ -23,9 +23,9 @@ async function bootAtlas() {
     setTimeout(() => applyHashRoute(true), 20);
   } catch (err) {
     console.error('Failed to load catalog.json:', err);
-    const grid = document.getElementById('catalogGrid') || document.getElementById('homeLiqueurGrid');
-    if (grid) {
-      grid.innerHTML = '<div class="col-span-full p-6 rounded-2xl border border-red-200 bg-red-50 text-red-900 text-sm">Не удалось загрузить базу данных (<code>data/catalog.json</code>). Убедитесь, что сайт открыт через HTTP/HTTPS (например, GitHub Pages), а не как локальный <code>file://</code>.</div>';
+    for (const id of ['catalogGrid', 'homeLiqueurGrid']) {
+      const grid = document.getElementById(id);
+      if (grid) grid.innerHTML = '<p role="status" class="col-span-full p-6 rounded-2xl border border-[#E5DDD0] text-sm">Не удалось загрузить каталог. Проверьте подключение и перезагрузите страницу.</p>';
     }
   }
 }
@@ -68,6 +68,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     // ==================== NAVIGATION & #HASH ROUTING ====================
     let isApplyingHash = false;
     let currentModalCocktailId = null;
+    let cocktailReturnFocus = null;
 
     function updateUrlHash(hashStr) {
       if (isApplyingHash) return;
@@ -96,6 +97,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     }
 
     function navigateTo(view, detailId, opts = {}) {
+      if (!window.__ATLAS_READY__) return;
       if (detailId) {
         state.detailId = detailId;
         state.activeLiqueurId = detailId;
@@ -116,7 +118,10 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         btn.classList.toggle('text-[#524C46]', !active);
       });
       document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.nav === navKey);
+        const active = btn.dataset.nav === navKey;
+        btn.classList.toggle('active', active);
+        if (active) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
       });
 
       if (view === 'detail') {
@@ -154,7 +159,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       try {
         if (!raw || raw === 'home') {
           if (currentModalCocktailId) closeCocktailModal({ skipHash: true });
-          if (!isInitial || state.view !== 'home') navigateTo('home', null, { skipHash: true });
+          navigateTo('home', null, { skipHash: true, preserveScroll: isInitial });
           return;
         }
         const [section, param] = raw.split('/');
@@ -915,11 +920,14 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     function openCocktailModal(id, opts = {}) {
       const c = COCKTAILS.find(x => x.id === id);
       if (!c) return;
+      if (!currentModalCocktailId) cocktailReturnFocus = document.activeElement;
       currentModalCocktailId = c.id;
       const modal = document.getElementById('cocktailModal');
       renderCocktailModalContent(c, 1);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      document.body.classList.add('cocktail-modal-open');
+      document.getElementById('closeCocktailModalBtn')?.focus({ preventScroll: true });
       if (!opts.skipHash) {
         updateUrlHash('#cocktail/' + c.id);
       }
@@ -931,6 +939,9 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       modal.classList.remove('flex');
       const wasOpen = !!currentModalCocktailId;
       currentModalCocktailId = null;
+      document.body.classList.remove('cocktail-modal-open');
+      if (wasOpen && cocktailReturnFocus?.isConnected) cocktailReturnFocus.focus({ preventScroll: true });
+      cocktailReturnFocus = null;
       if (wasOpen && !opts.skipHash && window.location.hash.startsWith('#cocktail/')) {
         const backHash = state.view === 'detail' && state.detailId ? '#liqueur/' + state.detailId : '#' + (state.view || 'cocktails');
         updateUrlHash(backHash);
@@ -1071,6 +1082,10 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     let revealObserver = null;
     function setupReveals() {
       if (revealObserver) revealObserver.disconnect();
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        return;
+      }
       revealObserver = new IntersectionObserver(entries => {
         entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); } });
       }, { threshold: 0.08 });

@@ -879,3 +879,43 @@ html.speakeasy-mode #lightboxCaption {
 @media (max-width: 767px) {
   #guestOrderModal input { font-size: 16px; }
 }
+
+/* Compact touch layouts and dynamic Safari viewport. */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+:where(button, a, select, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+#cocktailModal > div { max-height: 90dvh; overscroll-behavior: contain; }
+body.cocktail-modal-open { overflow: hidden; }
+#bartenderModalBody { max-height: 94dvh; overscroll-behavior: contain; }
+#lightboxImg { max-height: 78dvh !important; }
+@media (max-width: 639px) {
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
+  .tab-btn-mobile { min-width: 0; min-height: 44px; }
+  .winelab-bottle-img, #lightboxImg { max-width: 100%; }
+  #cocktailModal > div, #partyPlannerModal > div, #rouletteModal > div {
+    padding-bottom: max(1rem, var(--safe-bottom));
+    max-height: 92dvh;
+  }
+  #cocktailModal button[aria-label="Закрыть рецепт"],
+  #cocktailModal button[aria-label="Поделиться ссылкой на коктейль"] { min-width: 44px; min-height: 44px; }
+}
+@media (hover: none), (pointer: coarse) {
+  #webglAmbientCanvas { display: none; }
+  .card-ed:hover { transform: none; box-shadow: none; }
+  .img-zoomable:hover { transform: none; }
+  .hero-parallax-img { will-change: auto; }
+}
+@media (max-width: 639px) {
+  #view-compare .card-ed { min-width: 0; }
+  #view-compare .card-ed > .flex { flex-wrap: wrap; }
+  #view-compare select { min-width: 0; max-width: 100%; }
+  #view-compare canvas { max-width: 100%; }
+}
+@media (max-width: 639px) {
+  #view-compare .grid { grid-template-columns: minmax(0, 1fr); }
+  #view-compare .grid > * { min-width: 0; }
+  #barMetricSelect { width: 100%; }
+}
