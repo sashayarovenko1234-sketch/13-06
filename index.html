@@ -104,11 +104,12 @@
               </div>
             </div>
           </div>
-          <div class="lg:col-span-6 relative min-h-[260px] sm:min-h-[360px] overflow-hidden">
-            <img id="heroParallaxImg" src="./assets/hero.webp" fetchpriority="high" decoding="async" alt="LIQUEUR ATLAS редакционная композиция" class="hero-parallax-img w-full h-full object-cover img-zoomable" data-zoom-caption="LIQUEUR ATLAS — редакционная заставка" />
-            <div class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-[#1A1816]/75 text-[#FAF7F2] text-[11px] backdrop-blur-sm">
-              Сенсорный атлас · 15 профилей
-            </div>
+          <div class="lg:col-span-6 relative overflow-hidden atlas-hero-media">
+            <picture>
+              <source media="(max-width: 639px)" srcset="./assets/liqueur-atlas-hero-v2-mobile.webp" />
+              <img id="heroParallaxImg" src="./assets/liqueur-atlas-hero-v2.webp" width="1200" height="900" fetchpriority="high" decoding="async" alt="Два янтарных коктейля в стеклянных бокалах на светлом камне" class="hero-parallax-img w-full h-full object-cover img-zoomable" data-zoom-caption="Liqueur Atlas · редакционная иллюстрация" />
+            </picture>
+            <div class="atlas-hero-caption">Редакционная иллюстрация</div>
           </div>
         </div>
       </div>

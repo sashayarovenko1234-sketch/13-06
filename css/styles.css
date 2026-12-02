@@ -923,3 +923,17 @@ body.cocktail-modal-open { overflow: hidden; }
   #view-compare .grid > * { min-width: 0; }
   #barMetricSelect { width: 100%; }
 }
+
+/* Editorial still life: intentional crop and captions, without animated overlays. */
+.atlas-hero-media { isolation: isolate; min-width: 0; aspect-ratio: 4 / 3; background: #e9ded0; }
+.atlas-hero-media picture, .atlas-hero-media img { display: block; width: 100%; height: 100%; }
+.atlas-hero-media img { object-position: 50% 53%; }
+.atlas-hero-caption {
+  position: absolute; right: 12px; bottom: 12px;
+  padding: 5px 9px; border-radius: 999px;
+  background: #1a1816; color: #faf7f2; font-size: 10px;
+}
+@media (min-width: 1024px) {
+  .atlas-hero-media { aspect-ratio: auto; min-height: 360px; }
+  .atlas-hero-media picture { position: absolute; inset: 0; }
+}
