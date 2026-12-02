@@ -1,0 +1,253 @@
+# Drinks: id|category|name|shortName|producer|country|abv|type|notes|accent|source. Reference editions; verify local label.
+!kahlua|liqueur|Kahlúa Original|Kahlúa|Pernod Ricard|Мексика|16|Кофейный ликёр на роме|Кофе арабика, тёмная карамель, жареный орех|#633523|https://www.pernod-ricard.com/en/brands/kahlua
+!malibu|liqueur|Malibu Original|Malibu|Pernod Ricard|Барбадос (ромовая основа)|21|Кокосовый ликёр на роме|Мягкий кокос и ваниль|#976A49|https://www.malibudrinks.com/en-us/products/malibu-original/
+!disaronno|liqueur|Disaronno Originale|Disaronno|Illva Saronno|Италия|28|Амаретто|Миндальные ноты, марципан и ваниль|#9B5940|https://disaronno.com/en/
+!midori|liqueur|Midori Melon Liqueur|Midori|Suntory Global Spirits|Япония (происхождение бренда)|20|Дынный ликёр|Спелая дыня и сладкий фруктовый финиш|#4D7335|https://www.midori-world.com/
+!molinari-sambuca|liqueur|Molinari Sambuca Extra|Molinari|Molinari Italia|Италия|42|Анисовый ликёр|Звёздчатый анис, специи и лакричный финиш|#607C89|https://www.molinari.it/
+!frangelico|liqueur|Frangelico|Frangelico|Campari Group|Италия|20|Ликёр из лесных орехов|Фундук, какао и ваниль|#806442|https://www.frangelico.com/
+!st-germain|liqueur|St‑Germain|St‑Germain|Bacardi Limited|Франция|20|Ликёр из цветков бузины|Цветы бузины, груша и лёгкий цитрус|#806A32|https://www.stgermainliqueur.com/
+!bacardi-carta-blanca|rum|BACARDÍ Carta Blanca|BACARDÍ Carta Blanca|Bacardi Limited|Карибская традиция (производство зависит от рынка)|40|Белый ром|Мягкая ваниль, белый миндаль и чистый финиш|#866550|https://www.bacardi.com/
+!tanqueray-london-dry|gin|Tanqueray London Dry Gin|Tanqueray|Diageo|Шотландия|43.1|London Dry Gin|Можжевельник, кориандр и сухая пряность|#386554|https://www.tanqueray.com/
+!jameson|whiskey|Jameson Irish Whiskey|Jameson|Irish Distillers / Pernod Ricard|Ирландия|40|Купажированный ирландский виски|Древесина, ваниль и мягкие пряности|#88723A|https://www.pernod-ricard.com/en/brands/jameson
+!hennessy-vs|brandy|Hennessy Very Special|Hennessy VS|Maison Hennessy|Франция (Коньяк)|40|Коньяк VS|Виноградные спирты, сухофрукты и поджаренный дуб|#8F5235|https://www.hennessy.com/
+# Recipes, grouped by @drink-id: Name|method|flavor|base ml|other ingredient=ml;...|garnish. B=Build, S=Shake, T=Stir, H=hot Build. Atlas adaptations/original recipes, not exact IBA specifications.
+
+@kahlua
+Black Russian Atlas|B|bitter|25|Водка=45|Апельсиновая цедра
+Coffee Alexander|S|creamy|25|Коньяк=30;Сливки=30|Мускатный орех
+Café Tonic|B|bitter|40|Эспрессо=25;Тоник=100|Апельсиновая цедра
+Cold Brew Fizz|B|bitter|35|Колд-брю=60;Содовая=70|Лимонная цедра
+Café Naranja|T|bitter|25|Выдержанный ром=40;Апельсиновый биттер=2 дэша|Апельсиновая цедра
+Coffee Colada|S|creamy|25|Белый ром=25;Ананасовый сок=50;Кокосовые сливки=20|Ананас
+Café Menta|S|creamy|30|Мятный ликёр=15;Сливки=35|Мята
+Hazelnut Mocha|H|creamy|25|Frangelico=15;Горячее какао=110|Тёртый шоколад
+Coffee Flip|S|creamy|30|Выдержанный ром=25;Пастеризованный яичный меланж=30;Сахарный сироп=5|Мускатный орех
+Spiced Coffee Highball|B|bitter|35|Имбирный эль=110;Сок лайма=10|Лайм
+@malibu
+Pineapple Highball|B|fruity|45|Ананасовый сок=100;Сок лайма=10|Ананас
+Coconut Cranberry|B|fruity|45|Клюквенный морс=100;Сок лайма=10|Лайм
+Coconut Cooler|B|citrus|45|Огуречный сок=20;Тоник=100;Сок лайма=10|Огурец
+Island Colada|S|creamy|40|Белый ром=20;Ананасовый сок=55;Кокосовые сливки=20|Ананас
+Tropical Sunrise|B|fruity|45|Апельсиновый сок=100;Гренадин=8|Апельсин
+Coconut Daiquiri Atlas|S|citrus|35|Белый ром=25;Сок лайма=25;Сахарный сироп=5|Лайм
+Peach Shore|S|fruity|40|Персиковое пюре=30;Сок лимона=15;Белый ром=15|Персик
+Coconut Espresso|S|creamy|40|Эспрессо=30;Kahlúa=20|Кофейные зёрна
+Coconut Ginger Mule|B|herbal|45|Имбирное пиво=100;Сок лайма=15|Мята
+Coconut Raspberry Soda|B|fruity|45|Малиновый сироп=10;Сок лимона=15;Содовая=100|Малина
+@disaronno
+Amaretto Sour Atlas|S|citrus|45|Бурбон=20;Сок лимона=25;Сахарный сироп=5;Пастеризованный яичный белок=15|Лимон и вишня
+French Connection Atlas|T|bitter|30|Коньяк=35|Апельсиновая цедра
+Godmother Atlas|T|bitter|25|Водка=45|Апельсиновая цедра
+Almond Cranberry|B|fruity|40|Клюквенный морс=100;Сок лайма=10|Лайм
+Almond Cold Brew|B|creamy|35|Колд-брю=90;Сливки=15|Кофейные зёрна
+Almond Pear Smash|S|fruity|35|Грушевое пюре=30;Сок лимона=20;Водка=20|Груша
+Almond Ginger Fizz|B|herbal|40|Имбирный эль=100;Сок лимона=15|Лимон
+Toasted Almond Atlas|S|creamy|25|Kahlúa=25;Сливки=40|Мускатный орех
+Almond Cherry Old Fashioned|T|fruity|15|Ржаной виски=45;Ангостура=2 дэша|Вишня
+Café Amaretto|H|creamy|35|Горячий кофе=100;Слегка взбитые сливки=20|Какао
+@midori
+Midori Sour Atlas|S|citrus|45|Водка=15;Сок лимона=20;Сок лайма=10|Лайм
+Japanese Slipper Atlas|S|citrus|30|Cointreau=30;Сок лимона=30|Коктейльная вишня
+Melon Ball Atlas|B|fruity|35|Водка=30;Апельсиновый сок=90|Дыня
+Melon Tonic|B|herbal|40|Тоник=100;Сок лайма=10|Лайм
+Melon Pineapple|S|fruity|35|Белый ром=25;Ананасовый сок=45;Сок лайма=15|Ананас
+Cucumber Melon Collins|B|herbal|35|Джин=20;Огуречный сок=25;Сок лимона=15;Содовая=80|Огурец
+Melon Coconut|S|creamy|35|Malibu=25;Кокосовые сливки=15;Ананасовый сок=35|Дыня
+Green Grapefruit|B|fruity|40|Грейпфрутовый сок=70;Содовая=60|Грейпфрут
+Melon Mint Cooler|B|herbal|40|Сок лайма=15;Содовая=100;Мята=5 листьев|Мята
+Melon Orange Sparkler|B|fruity|25|Просекко=80;Апельсиновый сок=25|Апельсиновая цедра
+
+@molinari-sambuca
+Anise and Tonic|B|herbal|30|Тоник=115;Сок лайма=10|Лайм
+Caffè Corretto Atlas|H|bitter|15|Горячий эспрессо=35|Нет
+Sambuca Lemon Sour|S|citrus|30|Водка=25;Сок лимона=25;Пастеризованный яичный белок=15|Лимон
+Anise & Grapefruit|B|citrus|30|Грейпфрутовый сок=80;Содовая=50|Грейпфрут
+Fennel Collins|B|herbal|25|Джин=25;Сок лимона=20;Содовая=85|Феннель
+Anise Orchard|B|fruity|30|Мутный яблочный сок=70;Содовая=60;Сок лимона=10|Яблоко
+Sambuca Ginger Cooler|B|herbal|30|Имбирное пиво=100;Сок лайма=15|Лайм
+Anise Café Cream|S|creamy|25|Холодный эспрессо=30;Сливки=30;Kahlúa=10|Кофейные зёрна
+Sambuca Orange Old Fashioned|T|bitter|10|Ржаной виски=50;Ангостура=2 дэша|Апельсиновая цедра
+Anise Pineapple Fizz|B|fruity|30|Ананасовый сок=50;Содовая=75;Сок лимона=10|Ананас
+@frangelico
+Hazelnut Sour|S|citrus|40|Бурбон=20;Сок лимона=25;Пастеризованный яичный белок=15|Цедра лимона
+Nutty Espresso|S|creamy|25|Водка=30;Эспрессо=30;Kahlúa=10|Кофейные зёрна
+Hazelnut Alexander|S|creamy|30|Коньяк=25;Сливки=30|Мускатный орех
+After-Dinner Nut|T|bitter|20|Выдержанный ром=45;Шоколадный биттер=2 дэша|Апельсиновая цедра
+Hazelnut & Tonic|B|bitter|35|Тоник=105;Сок лимона=10|Лимон
+Nut and Pear|S|fruity|30|Грушевое пюре=35;Сок лимона=20;Джин=20|Груша
+Iced Hazelnut Latte|B|creamy|35|Холодный эспрессо=30;Молоко=80|Какао
+Hot Hazelnut Cocoa|H|creamy|35|Горячее какао=110;Сливки=15|Шоколадная стружка
+Hazelnut Apple Cooler|B|fruity|30|Яблочный сок=60;Имбирный эль=65;Сок лимона=10|Яблоко
+Hazelnut Cherry Coupe|S|fruity|25|Ржаной виски=30;Вишнёвый сок=30;Сок лимона=15|Вишня
+@st-germain
+St‑Germain Spritz Atlas|B|herbal|30|Просекко=75;Содовая=45|Лимон
+Elderflower Collins|B|citrus|25|Джин=40;Сок лимона=20;Содовая=85|Лимон
+Elderflower Gimlet|S|herbal|25|Джин=45;Сок лайма=25|Лайм
+Elderflower Grapefruit|B|fruity|30|Грейпфрутовый сок=65;Содовая=60|Грейпфрут
+Elderflower Pear Coupe|S|fruity|25|Водка=35;Грушевое пюре=35;Сок лимона=15|Груша
+Elderflower Cucumber Tonic|B|herbal|30|Джин=20;Тоник=100;Огуречный сок=20|Огурец
+Elderflower French 75 Atlas|S|citrus|20|Джин=30;Сок лимона=15;Брют=60|Лимонная цедра
+Elderflower Margarita Atlas|S|citrus|25|Текила бланко=45;Сок лайма=25|Соль на половине края
+Elderflower & Green Tea|B|herbal|30|Охлаждённый зелёный чай=80;Сок лимона=10;Содовая=45|Лимон
+Elderflower Cranberry Sparkle|B|fruity|35|Клюквенный морс=60;Содовая=80;Сок лайма=10|Клюква
+@bacardi-carta-blanca
+Piña Colada Atlas|S|creamy|50|Ананасовый сок=55;Кокосовые сливки=30|Ананас
+Daiquiri Floridita Atlas|S|citrus|50|Сок лайма=20;Ликёр мараскино=10;Сахарный сироп=5|Лайм
+Pineapple Rum Sour|S|fruity|50|Ананасовый сок=35;Сок лимона=20;Сахарный сироп=10|Ананас
+El Presidente Atlas|T|fruity|45|Красный вермут=20;Cointreau=10;Гренадин=5|Апельсиновая цедра
+Hotel Nacional Atlas|S|fruity|45|Абрикосовый ликёр=15;Ананасовый сок=30;Сок лайма=15|Ананас
+Canchánchara Atlas|B|citrus|50|Сок лайма=20;Медовый сироп=15;Вода=20|Лайм
+Rum Ginger Highball|B|herbal|45|Имбирное пиво=100;Сок лайма=15|Лайм
+Mulata Atlas|S|creamy|45|Тёмный ликёр какао=20;Сок лайма=20;Сахарный сироп=5|Лайм
+Rum Passion Cooler|B|fruity|40|Пюре маракуйи=25;Сок лайма=10;Содовая=90;Сахарный сироп=10|Маракуйя
+Cucumber Rum Rickey|B|herbal|45|Сок лайма=20;Огуречный сок=20;Содовая=95|Огурец
+
+@tanqueray-london-dry
+Gimlet Atlas|S|herbal|50|Сок лайма=20;Сахарный сироп=15|Лайм
+Bramble Atlas|S|fruity|45|Сок лимона=25;Сахарный сироп=10;Ежевичный ликёр=15|Ежевика
+Southside Atlas|S|herbal|50|Сок лайма=20;Сахарный сироп=15;Мята=6 листьев|Мята
+Bee's Knees Atlas|S|citrus|50|Сок лимона=25;Медовый сироп=20|Лимон
+Clover Club Atlas|S|fruity|50|Сок лимона=20;Малиновый сироп=15;Пастеризованный яичный белок=15|Малина
+Martinez Atlas|T|herbal|40|Красный вермут=30;Ликёр мараскино=5;Апельсиновый биттер=2 дэша|Апельсиновая цедра
+Gin Buck Atlas|B|herbal|45|Имбирный эль=110;Сок лайма=15|Лайм
+Gin Rickey Atlas|B|citrus|45|Сок лайма=20;Содовая=100|Лайм
+London Pear Fizz|S|fruity|40|Грушевое пюре=35;Сок лимона=20;Содовая=50|Груша
+Grapefruit Gin Highball|B|citrus|45|Грейпфрутовый сок=60;Тоник=75|Грейпфрут
+@jameson
+Jameson Ginger & Lime Atlas|B|herbal|45|Имбирный эль=110;Сок лайма=15|Лайм
+Irish Coffee Atlas|H|creamy|40|Горячий кофе=100;Сахарный сироп=10;Слегка взбитые сливки=30|Нет
+Irish Lemon Sour|S|citrus|50|Сок лимона=25;Сахарный сироп=15;Пастеризованный яичный белок=15|Лимон
+Tipperary Atlas|T|herbal|45|Красный вермут=25;Зелёный Chartreuse=15;Ангостура=2 дэша|Апельсиновая цедра
+Irish Maid Atlas|S|herbal|45|Сок лимона=25;St‑Germain=15;Сахарный сироп=5;Огуречный сок=20|Огурец
+Irish Orchard|B|fruity|45|Яблочный сок=70;Содовая=50;Сок лимона=10|Яблоко
+Irish Maple Stir|T|bitter|50|Кленовый сироп=7;Ангостура=2 дэша|Апельсиновая цедра
+Irish Cold Brew|B|bitter|35|Колд-брю=85;Kahlúa=15|Кофейные зёрна
+Irish Raspberry Smash|S|fruity|45|Малиновый сироп=15;Сок лимона=20;Мята=5 листьев|Малина
+Irish Tea Toddy|H|herbal|40|Горячий чёрный чай=100;Медовый сироп=15;Сок лимона=10|Лимон
+@hennessy-vs
+Champs-Élysées Atlas|S|herbal|45|Зелёный Chartreuse=15;Сок лимона=20;Сахарный сироп=12;Ангостура=1 дэш|Лимонная цедра
+French Coffee|H|bitter|35|Горячий кофе=100;Kahlúa=15;Слегка взбитые сливки=20|Какао
+Brandy Crusta Atlas|S|citrus|45|Cointreau=15;Ликёр мараскино=10;Сок лимона=15;Ангостура=2 дэша|Сахарный ободок и лимонная цедра
+French Mule|B|herbal|45|Имбирное пиво=105;Сок лайма=15|Лайм
+Cognac Pear Sour|S|fruity|45|Грушевое пюре=30;Сок лимона=20;Медовый сироп=10|Груша
+Cognac Old Fashioned Atlas|T|bitter|50|Сахарный сироп=7;Ангостура=2 дэша|Апельсиновая цедра
+Vieux Carré Atlas|T|herbal|25|Ржаной виски=25;Красный вермут=25;Bénédictine=7;Ангостура=2 дэша|Лимонная цедра
+Cognac Pomegranate Highball|B|fruity|45|Гранатовый сок=50;Содовая=70;Сок лимона=10|Гранат
+Cognac Maple Alexander|S|creamy|35|Тёмный ликёр какао=20;Сливки=30;Кленовый сироп=5|Мускатный орех
+Cognac Orange Spritz|B|citrus|25|Апельсиновый сок=30;Брют=75;Содовая=30|Апельсин
+
+@cointreau
+Orange Collins|B|citrus|30|Джин=30;Сок лимона=20;Содовая=85|Апельсин
+Orange-Mint Rickey|B|herbal|30|Сок лайма=20;Содовая=115;Мята=5 листьев|Мята
+Orange Bamboo Twist|T|bitter|15|Сухой херес=45;Сухой вермут=30;Апельсиновый биттер=2 дэша|Апельсиновая цедра
+Blood Orange Sparkler|B|fruity|25|Сок красного апельсина=45;Брют=75|Красный апельсин
+Orange Ginger Daiquiri|S|citrus|20|Белый ром=45;Сок лайма=25;Имбирный сироп=7|Лайм
+@baileys
+Baileys Maple Coffee|H|creamy|40|Горячий кофе=100;Кленовый сироп=7|Какао
+Baileys Hot Chocolate|H|creamy|40|Горячее какао=125|Шоколадная стружка
+Vanilla Irish Shake|S|creamy|45|Молоко=60;Ванильный сироп=5|Мускатный орех
+Irish Cream Alexander|S|creamy|40|Коньяк=25;Сливки=25|Мускатный орех
+Baileys Chai|H|creamy|40|Горячий чай масала=120|Корица
+@passoa
+Passion Mule|B|fruity|35|Водка=25;Имбирное пиво=90;Сок лайма=15|Лайм
+Guava Passoã Collins|B|fruity|35|Нектар гуавы=60;Сок лимона=15;Содовая=60|Лайм
+Passion & Grapefruit|B|citrus|40|Грейпфрутовый сок=65;Тоник=65|Грейпфрут
+Passion Sour|S|fruity|35|Белый ром=30;Сок лайма=20;Пюре маракуйи=15|Маракуйя
+Passion Pineapple Cup|B|fruity|40|Ананасовый сок=50;Огуречный сок=20;Содовая=60|Огурец
+@aperol
+Aperol & Tonic|B|bitter|45|Тоник=110;Сок лимона=10|Грейпфрут
+Aperol Pineapple Cooler|B|fruity|40|Ананасовый сок=60;Содовая=65;Сок лайма=10|Ананас
+Aperol Rosé Spritz|B|bitter|40|Игристое розе=85;Содовая=40|Клубника
+Aperol Paloma Atlas|B|citrus|25|Текила бланко=35;Грейпфрутовая газировка=100;Сок лайма=10|Грейпфрут
+Aperol Orchard|B|fruity|35|Сухой яблочный сидр=95;Сок лимона=10|Яблоко
+@jagermeister
+Jäger Pom Highball|B|fruity|35|Гранатовый сок=65;Содовая=65|Гранат
+Jäger & Blackcurrant|B|fruity|30|Черносмородиновый морс=75;Содовая=50;Сок лайма=10|Лайм
+Jäger Orchard|B|herbal|35|Яблочный сок=70;Содовая=60;Сок лимона=10|Яблоко
+Jäger & Cola|B|herbal|40|Кола=115;Сок лайма=10|Лайм
+Jäger Spiced Tea|H|herbal|30|Горячий чёрный чай=110;Медовый сироп=10;Сок лимона=10|Лимон
+@bols-triple-sec
+Citrus Rickey|B|citrus|35|Джин=20;Сок лайма=20;Содовая=95|Лайм
+Bols Orange & Cranberry|B|fruity|35|Клюквенный морс=75;Содовая=55;Сок лимона=10|Клюква
+Orange Pineapple Mule|B|fruity|30|Имбирное пиво=90;Ананасовый сок=40;Сок лайма=12|Ананас
+Orange Tea Cooler|B|herbal|40|Зелёный чай охлаждённый=85;Содовая=50;Сок лимона=12|Лимон
+Tangerine Rum Sour|S|citrus|25|Белый ром=40;Мандариновый сок=25;Сок лимона=18|Мандарин
+@bols-cassis
+Blackcurrant Collins|B|fruity|25|Джин=35;Сок лимона=20;Содовая=90|Лимон
+Cassis Pear Fizz|B|fruity|25|Грушевый сок=65;Сок лайма=12;Содовая=70|Груша
+Cassis Grapefruit|B|citrus|30|Грейпфрутовый сок=65;Тоник=70|Грейпфрут
+Cassis Old Fashioned|T|fruity|12|Бурбон=50;Ангостура=2 дэша|Апельсиновая цедра
+Cassis Rosemary Smash|S|herbal|25|Водка=30;Сок лимона=25;Розмарин=1 веточка|Розмарин
+@olmeca-silver
+Blanco Lime Collins|B|citrus|45|Сок лайма=20;Сироп агавы=10;Содовая=90|Лайм
+Blanco Pineapple Basil|S|fruity|45|Ананасовый сок=45;Сок лайма=20;Базилик=4 листа|Базилик
+Blanco Cucumber Rickey|B|herbal|45|Огуречный сок=30;Сок лайма=20;Содовая=80|Огурец
+Blanco Blood Orange|B|citrus|45|Сок красного апельсина=65;Содовая=60;Сок лайма=10|Апельсин
+Tomato Verde Highball|B|herbal|40|Томатный сок=95;Сок лайма=15;Вустерский соус=3 дэша;Соль=1 щепотка|Огурец
+@olmeca-gold
+Gold Maple Stir|T|bitter|45|Кленовый сироп=8;Ангостура=2 дэша|Апельсиновая цедра
+Gold Guava Sour|S|fruity|45|Нектар гуавы=35;Сок лайма=25;Сироп агавы=7|Лайм
+Gold Cinnamon Apple|B|fruity|45|Яблочный сок=75;Содовая=50;Сок лимона=10|Яблоко и корица
+Gold Tangerine Highball|B|citrus|45|Мандариновый сок=60;Тоник=65;Сок лайма=10|Мандарин
+Gold Hibiscus Cooler|B|herbal|45|Холодный каркаде=80;Содовая=50;Сироп агавы=10|Лайм
+@espolon-blanco
+Espolòn Raspberry Sour|S|fruity|45|Малиновый сироп=15;Сок лайма=25;Пастеризованный яичный белок=15|Малина
+Espolòn Ginger Lime|B|herbal|45|Имбирный эль=110;Сок лайма=20|Лайм
+Espolòn Pepino|S|herbal|45|Огуречный сок=30;Сок лайма=20;Сироп агавы=12|Огурец
+Espolòn Pomegranate|B|fruity|45|Гранатовый сок=60;Содовая=65;Сок лайма=10|Гранат
+Espolòn Orange Bitters|T|bitter|45|Сироп агавы=7;Апельсиновый биттер=2 дэша|Апельсиновая цедра
+
+@absolut-vodka
+Sea Breeze Atlas|B|fruity|45|Клюквенный морс=75;Грейпфрутовый сок=45|Грейпфрут
+Screwdriver Atlas|B|citrus|45|Апельсиновый сок=115|Апельсин
+Pear Vodka Sour|S|fruity|45|Грушевое пюре=35;Сок лимона=25;Сахарный сироп=7|Груша
+Vodka Basil Fizz|S|herbal|45|Сок лимона=20;Сахарный сироп=12;Базилик=4 листа;Содовая=50|Базилик
+Vodka Cranberry Collins|B|fruity|45|Клюквенный морс=60;Сок лайма=15;Содовая=65|Лайм
+@jim-beam-bourbon
+Brown Derby Atlas|S|citrus|45|Грейпфрутовый сок=30;Медовый сироп=15|Грейпфрут
+Bourbon Peach Tea|B|fruity|45|Холодный чёрный чай=80;Персиковое пюре=25;Сок лимона=10|Персик
+Bourbon Fig Stir|T|fruity|45|Инжирный сироп=8;Ангостура=2 дэша|Апельсиновая цедра
+Bourbon Maple Toddy|H|herbal|45|Горячая вода=100;Кленовый сироп=12;Сок лимона=15|Лимон
+Bourbon Apple Fizz|B|fruity|40|Яблочный сок=70;Содовая=65;Сок лимона=10|Яблоко
+@jim-beam-apple
+Apple Cranberry Cooler|B|fruity|40|Клюквенный морс=65;Содовая=65;Сок лайма=10|Клюква
+Apple Cinnamon Toddy|H|herbal|40|Горячий яблочный сок=95;Сок лимона=15|Корица
+Apple Bourbon Stir|T|fruity|35|Бурбон=25;Ангостура=2 дэша|Яблоко
+Apple Hibiscus Highball|B|fruity|40|Каркаде охлаждённый=75;Содовая=60;Сок лайма=10|Лайм
+Apple Mint Cup|B|herbal|40|Огуречный сок=20;Сок лимона=15;Содовая=100;Мята=5 листьев|Мята
+@jim-beam-honey
+Honey Grapefruit Cooler|B|citrus|45|Грейпфрутовый сок=65;Содовая=60;Сок лайма=10|Грейпфрут
+Honey Pear Sour|S|fruity|45|Грушевое пюре=35;Сок лимона=25;Пастеризованный яичный белок=15|Груша
+Honey Coffee Highball|B|bitter|40|Колд-брю=90;Содовая=35|Апельсиновая цедра
+Honey Orange Stir|T|citrus|40|Бурбон=20;Апельсиновый биттер=2 дэша|Апельсиновая цедра
+Honey Pineapple Fizz|B|fruity|40|Ананасовый сок=50;Содовая=70;Сок лимона=12|Ананас
+@jack-daniels
+Tennessee Apple Buck|B|fruity|45|Яблочный сок=45;Имбирное пиво=70;Сок лайма=10|Яблоко
+Tennessee Maple Stir|T|bitter|50|Кленовый сироп=7;Шоколадный биттер=2 дэша|Апельсиновая цедра
+Tennessee Cherry Sour|S|fruity|45|Вишнёвый сок=35;Сок лимона=20;Сахарный сироп=8|Вишня
+Tennessee Peach Highball|B|fruity|45|Персиковый нектар=65;Содовая=65|Персик
+Tennessee Tea Toddy|H|herbal|40|Горячий чай эрл грей=95;Медовый сироп=12;Сок лимона=12|Лимон
+@beefeater-gin
+London Basil Smash Atlas|S|herbal|45|Сок лимона=25;Сахарный сироп=15;Базилик=8 листьев|Базилик
+London Earl Grey Sour|S|herbal|45|Чай эрл грей охлаждённый=25;Сок лимона=20;Сахарный сироп=15|Лимон
+Pink Gin Atlas|T|bitter|50|Ангостура=3 дэша|Лимонная цедра
+Ramos-Inspired Orange Fizz|S|creamy|40|Сливки=20;Сок лимона=15;Сок лайма=10;Сахарный сироп=15;Содовая=40;Апельсиновая цветочная вода=2 капли|Апельсиновая цедра
+Cucumber Mint G&T|B|herbal|45|Тоник=115;Огуречный сок=20;Мята=4 листа|Огурец
+@havana-club-3
+Air Mail Atlas|S|citrus|45|Сок лайма=20;Медовый сироп=15;Брют=55|Лайм
+Havana Grapefruit Cooler|B|citrus|45|Грейпфрутовый сок=60;Содовая=70;Сок лайма=10|Грейпфрут
+Havana Guava Punch|S|fruity|45|Нектар гуавы=65;Сок лайма=20;Сахарный сироп=5|Мята
+Havana Mint Pineapple|B|fruity|45|Ананасовый сок=55;Сок лайма=15;Содовая=60;Мята=5 листьев|Ананас
+Havana Spiced Cocoa|H|creamy|35|Горячее какао=110;Ванильный сироп=5|Корица
+@martini-rosso
+Rosso & Blood Orange|B|citrus|55|Сок красного апельсина=55;Тоник=55|Апельсин
+Bicicletta Rosso Atlas|B|bitter|40|Сухое белое вино=65;Содовая=45|Апельсиновая цедра
+Rosso Cherry Highball|B|fruity|50|Вишнёвый сок=45;Содовая=65;Сок лимона=10|Вишня
+Rosso Black Tea Cooler|B|herbal|50|Холодный чёрный чай=65;Содовая=50;Сок лимона=10|Лимон
+Rosso Orange Cobbler|B|fruity|55|Апельсиновый сок=30;Малиновый сироп=10;Содовая=40|Малина
+@campari
+Bitter Grapefruit Tonic|B|bitter|40|Грейпфрутовый сок=50;Тоник=70|Грейпфрут
+Campari Orange Sour|S|citrus|35|Апельсиновый сок=35;Сок лимона=20;Сахарный сироп=10|Апельсин
+Campari Passion Cooler|B|fruity|35|Пюре маракуйи=25;Содовая=95;Сахарный сироп=10|Маракуйя
+Campari Rhubarb Highball|B|herbal|35|Ревеневый сироп=15;Сок лимона=15;Содовая=100|Лимон
+Campari Cucumber Buck|B|bitter|35|Огуречный сок=15;Имбирное пиво=95;Сок лайма=10|Огурец
