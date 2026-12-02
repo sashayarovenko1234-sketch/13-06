@@ -1,7 +1,7 @@
 {
   "name": "LIQUEUR & SPIRITS ATLAS",
   "short_name": "Liqueur Atlas",
-  "description": "Интерактивная энциклопедия 19 напитков и 99 коктейлей с 3D-бутылками, ценами и домашним баром.",
+  "description": "30 напитков и 300 рецептов коктейлей: мобильный атлас, сравнение и домашний бар.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FAF7F2",
