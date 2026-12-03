@@ -1221,7 +1221,12 @@ function renderQuickPicker() {
       if (navBtn) { navigateTo(navBtn.dataset.nav); return; }
 
       const detBtn = e.target.closest('[data-open-detail]');
-      if (detBtn) { navigateTo('detail', detBtn.dataset.openDetail); return; }
+      if (detBtn) {
+        if (detBtn.matches('a') && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.__ATLAS_READY__)) return;
+        e.preventDefault();
+        navigateTo('detail', detBtn.dataset.openDetail);
+        return;
+      }
 
       const cockBtn = e.target.closest('[data-open-cocktail]');
       if (cockBtn) { openCocktailModal(cockBtn.dataset.openCocktail); return; }
@@ -1279,14 +1284,6 @@ function renderQuickPicker() {
         return;
       }
     });
-
-    // Parallax on Hero
-    window.addEventListener('scroll', () => {
-      if (state.view !== 'home' || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      const img = document.getElementById('heroParallaxImg');
-      if (img) img.style.transform = `translateY(${Math.min(28, window.scrollY * 0.08)}px) scale(1.04)`;
-    }, { passive: true });
 
     // Init
     window.addEventListener('atlas-ready', () => {

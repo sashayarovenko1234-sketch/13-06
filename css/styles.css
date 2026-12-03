@@ -924,18 +924,69 @@ body.cocktail-modal-open { overflow: hidden; }
   #barMetricSelect { width: 100%; }
 }
 
-/* Editorial still life: intentional crop and captions, without animated overlays. */
-.atlas-hero-media { isolation: isolate; min-width: 0; aspect-ratio: 4 / 3; background: #e9ded0; }
-.atlas-hero-media picture, .atlas-hero-media img { display: block; width: 100%; height: 100%; }
-.atlas-hero-media img { object-position: 50% 53%; }
-.atlas-hero-caption {
-  position: absolute; right: 12px; bottom: 12px;
-  padding: 5px 9px; border-radius: 999px;
-  background: #1a1816; color: #faf7f2; font-size: 10px;
+/* Drink-first editorial cover and bottle shelf. */
+.atlas-drink-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; }
+.atlas-drink-intro { display: grid; align-content: center; justify-items: start; gap: 14px; padding: clamp(24px, 5vw, 58px); }
+.atlas-eyebrow { font-size: 10px; font-weight: 650; letter-spacing: .12em; line-height: 1.4; color: #615a50; }
+.atlas-drink-intro h1 { font-size: clamp(42px, 6vw, 74px); line-height: .96; letter-spacing: -.035em; font-weight: 650; }
+.atlas-intro-text { line-height: 1.55; font-size: 14px; max-width: 39ch; color: #615a50; }
+.atlas-collection-link {
+  display: inline-flex; gap: .55rem; align-items: center; min-height: 44px; margin-top: 2px;
+  padding: 8px 16px; border-radius: 999px; background: #1a1816; color: #faf7f2; font-size: 13px; font-weight: 600;
 }
-@media (min-width: 1024px) {
-  .atlas-hero-media { aspect-ratio: auto; min-height: 360px; }
-  .atlas-hero-media picture { position: absolute; inset: 0; }
+.atlas-featured-drink {
+  position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center; min-width: 0; min-height: 310px; padding-inline: 5% 7%; text-align: left;
+  background: radial-gradient(ellipse at 29% 42%, #f8f2d9 0%, #e1e3cc 42%, #cbd4b8 100%); color: #20271c;
+}
+.atlas-featured-drink img {
+  display: block; width: 100%; height: clamp(230px, 28vw, 380px); object-fit: contain;
+  filter: drop-shadow(6px 12px 10px rgba(32,39,28,.32));
+}
+.atlas-featured-label { display: grid; gap: 7px; min-width: 0; }
+.atlas-featured-label .atlas-eyebrow { color: #3d4b37; }
+.atlas-featured-label strong { font-size: clamp(28px, 4vw, 51px); line-height: 1; font-weight: 650; overflow-wrap: anywhere; }
+.atlas-featured-cta, .atlas-card-action { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 650; }
+.atlas-featured-cta svg, .atlas-card-action svg, .atlas-recipe-link svg { flex: 0 0 13px; width: 13px; height: 13px; }
+.atlas-featured-cta { text-decoration: underline; text-underline-offset: 4px; }
+.atlas-featured-drink:focus-visible { outline: 2px solid #1b4d3e; outline-offset: -5px; }
+#home-collection, #drinkRecipes { scroll-margin-top: calc(78px + var(--safe-top)); }
+.atlas-drink-card { min-width: 0; overflow: hidden; }
+.atlas-drink-card-link { display: grid; grid-template-rows: auto 1fr; height: 100%; color: inherit; }
+.atlas-drink-card-link:focus-visible { outline: 2px solid #54725b; outline-offset: -3px; border-radius: inherit; }
+.atlas-bottle-tile {
+  position: relative; display: grid; place-items: center; min-width: 0; height: clamp(140px, 23vw, 234px);
+  background: radial-gradient(ellipse at 50% 30%, #faf6ef 0%, var(--bottle-tint, #eae2d4) 100%);
+}
+.atlas-bottle-tile img { width: 78%; height: 86%; max-height: 203px; object-fit: contain; filter: drop-shadow(3px 6px 5px #312c2824); }
+.atlas-bottle-proof {
+  position: absolute; top: 8px; right: 8px; padding: 3px 7px;
+  border-radius: 999px; color: #24211d; background: #faf7f2; font-size: 10px; font-weight: 600;
+}
+.atlas-drink-card-copy { display: flex; flex-direction: column; min-width: 0; gap: 6px; padding: clamp(11px, 3vw, 20px); }
+.atlas-drink-card-copy h3 { font-size: clamp(21px, 5.4vw, 30px); line-height: 1.07; font-weight: 650; overflow-wrap: anywhere; }
+.atlas-card-action { margin-top: auto; padding-top: 3px; }
+.atlas-drink-card-link:hover .atlas-card-action { text-decoration: underline; text-underline-offset: 3px; }
+.atlas-drink-recipes li { min-width: 0; }
+.atlas-recipe-link {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%;
+  min-height: 47px; height: 100%; padding: 8px 12px;
+  border: 1px solid #e5ddd0; border-radius: 13px; text-align: left; font-size: 13px; font-weight: 550; overflow-wrap: anywhere;
+}
+.atlas-recipe-link:hover { border-color: #8b5e3c; }
+html.speakeasy-mode .atlas-drink-intro .atlas-eyebrow,
+html.speakeasy-mode .atlas-intro-text,
+html.speakeasy-mode .atlas-drink-card-copy .atlas-eyebrow { color: #d7c6b3; }
+html.speakeasy-mode .atlas-collection-link { background: #ead2ae; color: #251e16; }
+html.speakeasy-mode .atlas-recipe-link { border-color: #574e43; }
+@media (max-width: 639px) {
+  .atlas-drink-hero { grid-template-columns: minmax(0, 1fr); }
+  .atlas-featured-drink { order: -1; min-height: 188px; }
+  .atlas-featured-drink img { height: clamp(176px, 50vw, 235px); }
+  .atlas-drink-intro { padding: 17px; gap: 8px; }
+  .atlas-intro-text { font-size: 13px; }
+  #view-home > #home-collection { margin-top: 22px; }
+  #homeLiqueurGrid, #catalogGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 }
 
 /* Keep longer drink and recipe labels inside their cards. */
@@ -944,7 +995,7 @@ body.cocktail-modal-open { overflow: hidden; }
 #cocktailModalBody > .space-y-5 > .flex:first-child { flex-wrap: wrap; }
 #cocktailModalBody > .space-y-5 > .flex:first-child > :first-child { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 639px) {
-  #homeLiqueurGrid, #catalogGrid, #cocktailsGrid { grid-template-columns: minmax(0, 1fr); }
+  #cocktailsGrid { grid-template-columns: minmax(0, 1fr); }
   [data-categories] button { min-height: 38px; }
   #cocktailModalBody .grid { min-width: 0; }
 }
@@ -955,9 +1006,6 @@ body.cocktail-modal-open { overflow: hidden; }
   #themeToggleBtn, #quickMyBarTopBtn { min-height: 40px; }
   #themeToggleBtn { min-width: 40px; justify-content: center; }
   #quickMyBarTopBtn { padding-inline: 8px; }
-  .atlas-hero-media { order: -1; aspect-ratio: 16 / 10; }
-  .atlas-hero-copy { padding: 20px; }
-  .atlas-hero-break { display: none; }
 }
 @media (max-width: 359px) {
   .atlas-header-row { padding-inline: 9px; gap: 6px; }

@@ -14,16 +14,16 @@
   <meta property="og:description" content="30 напитков, 300 рецептов коктейлей, реальные фото бутылок, режим бармена и персональный домашний бар." />
   <link rel="canonical" href="https://sashayarovenko1234-sketch.github.io/13-06/" />
   <meta property="og:url" content="https://sashayarovenko1234-sketch.github.io/13-06/" />
-  <meta property="og:image" content="https://sashayarovenko1234-sketch.github.io/13-06/assets/liqueur-atlas-hero-v2.webp" />
-  <meta property="og:image:alt" content="Два янтарных коктейля на светлом камне" />
-  <meta name="twitter:image" content="https://sashayarovenko1234-sketch.github.io/13-06/assets/liqueur-atlas-hero-v2.webp" />
-  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://sashayarovenko1234-sketch.github.io/13-06/assets/bottle_jagermeister.webp" />
+  <meta property="og:image:alt" content="Бутылка Jägermeister" />
+  <meta name="twitter:image" content="https://sashayarovenko1234-sketch.github.io/13-06/assets/bottle_jagermeister.webp" />
+  <meta name="twitter:card" content="summary" />
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231A1816'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23FAF7F2'%3EL%3C/text%3E%3C/svg%3E" />
   <script defer src="./js/vendor/chart-4.4.1.min.js"></script>
   <script defer src="./js/vendor/atlas-icons.min.js"></script>
-  <link rel="stylesheet" href="./css/styles.css" />
+  <link rel="stylesheet" href="./css/styles.css?v=29" />
 </head>
 <body class="antialiased selection:bg-[#E5DDD0] selection:text-[#1A1816]">
   <canvas id="webglAmbientCanvas" aria-hidden="true"></canvas>
@@ -73,67 +73,26 @@
 
     <!-- ==================== SECTION 1: HOME ==================== -->
     <section id="view-home" class="view-section active space-y-10 sm:space-y-14">
-      <!-- Editorial Hero -->
-      <div class="relative rounded-[28px] overflow-hidden border border-[#E5DDD0] bg-[#EFE9DF]">
-        <div class="atlas-hero-grid grid lg:grid-cols-12 items-stretch">
-          <div class="atlas-hero-copy lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#FAF7F2]/95">
-            <div class="space-y-4">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-[11px] uppercase tracking-[0.16em] text-[#6B655E]">
-                <span>Выпуск № 01</span>
-                <span>•</span>
-                <span>Ноябрь 2026</span>
-              </div>
-              <h1 class="font-serif-ed text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[0.98] tracking-tight text-[#1A1816]">
-                LIQUEUR<br class="atlas-hero-break" /> <span class="italic font-normal text-[#8B5E3C]">ATLAS</span>
-              </h1>
-              <p class="text-sm sm:text-base text-[#524C46] leading-relaxed max-w-md">
-                Независимая редакционная энциклопедия 30 популярных напитков: ликёры, джин, ром, текила, водка, виски, коньяк и аперитивы. Подборки коктейлей, вкусовые профили и архив цен Владивостока.
-              </p>
-            </div>
-            <div class="pt-6 space-y-4">
-              <div class="flex flex-wrap gap-2.5">
-                <button type="button" data-nav="catalog" class="px-5 py-3 rounded-full bg-[#1A1816] text-[#FAF7F2] text-sm font-medium hover:bg-[#332F2B] transition-colors flex items-center gap-2">
-                  <span>Открыть обзоры</span>
-                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-                <button type="button" data-nav="cocktails" class="px-5 py-3 rounded-full bg-white border border-[#D7CEC0] text-[#1A1816] text-sm font-medium hover:border-[#1A1816] transition-colors">
-                  300 коктейлей
-                </button>
-              </div>
-              <div class="grid grid-cols-4 gap-2 pt-3 border-t border-[#E5DDD0] text-center sm:text-left">
-                <div><div class="font-serif-ed text-2xl font-semibold">30</div><div class="text-[11px] text-[#6B655E]">напитков</div></div>
-                <div><div class="font-serif-ed text-2xl font-semibold">300</div><div class="text-[11px] text-[#6B655E]">рецептов</div></div>
-                <div><div class="font-serif-ed text-2xl font-semibold">15</div><div class="text-[11px] text-[#6B655E]">критериев</div></div>
-                <div><div class="font-serif-ed text-2xl font-semibold">3</div><div class="text-[11px] text-[#6B655E]">сети РФ</div></div>
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-6 relative overflow-hidden atlas-hero-media">
-            <picture>
-              <source media="(max-width: 639px)" srcset="./assets/liqueur-atlas-hero-v2-mobile.webp" />
-              <img id="heroParallaxImg" src="./assets/liqueur-atlas-hero-v2.webp" width="1200" height="900" fetchpriority="high" decoding="async" alt="Два янтарных коктейля в стеклянных бокалах на светлом камне" class="hero-parallax-img w-full h-full object-cover img-zoomable" data-zoom-caption="Liqueur Atlas · редакционная иллюстрация" />
-            </picture>
-            <div class="atlas-hero-caption">Редакционная иллюстрация</div>
-          </div>
+      <div class="atlas-drink-hero card-ed">
+        <div class="atlas-drink-intro">
+          <p class="atlas-eyebrow">LIQUEUR ATLAS · КОЛЛЕКЦИЯ</p>
+          <h1 class="font-serif-ed">Атлас напитков</h1>
+          <p class="atlas-intro-text">30 напитков: от травяных ликёров до рома и виски. Выберите бутылку, чтобы узнать о вкусе и открыть рецепты с этим напитком.</p>
+          <a class="atlas-collection-link" href="#home-collection" id="homeCollectionLink">К коллекции <span aria-hidden="true">↓</span></a>
         </div>
+        <button type="button" class="atlas-featured-drink" data-open-detail="jagermeister" aria-label="Открыть обзор Jägermeister">
+          <img src="./assets/bottle_jagermeister.webp" width="560" height="820" fetchpriority="high" decoding="async" alt="" />
+          <span class="atlas-featured-label">
+            <span class="atlas-eyebrow">ТРАВЯНОЙ ЛИКЁР · 35%</span>
+            <strong class="font-serif-ed">Jägermeister</strong>
+            <span class="atlas-featured-cta">Открыть обзор <i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
+          </span>
+        </button>
       </div>
 
-      <!-- 7 Liqueurs Gallery on Home -->
-      <div class="space-y-5">
-        <div class="flex items-end justify-between gap-4">
-          <div>
-            <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Коллекция выпуска</div>
-            <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Коллекция из 30 напитков</h2>
-          </div>
-          <button type="button" data-nav="catalog" class="text-xs font-medium underline underline-offset-4 text-[#1A1816] shrink-0">Весь каталог →</button>
-        </div>
-                <div class="flex flex-wrap gap-2" data-categories="cat-filter">
-
-
-
-
-
-        </div>
+      <div id="home-collection" class="space-y-4" aria-labelledby="homeCollectionTitle">
+        <h2 id="homeCollectionTitle" tabindex="-1" class="font-serif-ed text-3xl sm:text-4xl font-semibold">Коллекция напитков</h2>
+        <div class="flex flex-wrap gap-2" data-categories="cat-filter"></div>
         <div id="homeLiqueurGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
@@ -168,7 +127,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Раздел I · Энциклопедия</div>
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Каталог напитков (15)</h2>
+          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Каталог напитков (30)</h2>
           <p class="text-sm text-[#6B655E] mt-1">Нажмите на любую карточку, чтобы открыть полный 7-блочный обзор, 10 вкусовых шкал и 3D-витрину.</p>
         </div>
       </div>
@@ -712,7 +671,7 @@
       </button>
       <button type="button" data-nav="catalog" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
         <i data-lucide="book-open" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Атлас</span>
+        <span class="text-[10px] font-medium">Напитки</span>
         <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
       </button>
       <button type="button" data-nav="compare" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
@@ -925,7 +884,7 @@
     </div>
   </div>
 
-  <script src="./js/app.js"></script>
-  <script src="./js/bar-tools.js"></script>
+  <script src="./js/app.js?v=29"></script>
+  <script src="./js/bar-tools.js?v=29"></script>
 </body>
 </html>

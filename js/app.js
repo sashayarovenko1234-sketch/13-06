@@ -194,22 +194,25 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
       isApplyingHash = true;
       try {
-        if (!raw || raw === 'home') {
+        if (!raw || raw === 'home' || raw === 'home-collection') {
           if (currentModalCocktailId) closeCocktailModal({ skipHash: true });
-          navigateTo('home', null, { skipHash: true, preserveScroll: isInitial });
+          navigateTo('home', null, { skipHash: true, preserveScroll: isInitial || raw === 'home-collection' });
+          if (raw === 'home-collection') document.getElementById('home-collection').scrollIntoView();
           return;
         }
         const [section, param] = raw.split('/');
         if (section === 'liqueur' && param) {
           if (currentModalCocktailId) closeCocktailModal({ skipHash: true });
+          if (state.view === 'detail' && state.detailId === param) return;
           const exists = LIQUEURS.some(l => l.id === param);
           navigateTo('detail', exists ? param : LIQUEURS[0].id, { skipHash: true });
           return;
         }
         if (section === 'cocktail' && param) {
-          if (state.view !== 'cocktails') navigateTo('cocktails', null, { skipHash: true });
-          const exists = [...COCKTAILS, ...ARCHIVE_COCKTAILS].some(c => c.id === param);
-          if (exists) openCocktailModal(param, { skipHash: true });
+          const recipe = [...COCKTAILS, ...ARCHIVE_COCKTAILS].find(c => c.id === param);
+          const onDrink = state.view === 'detail' && recipe?.mainLiqueur === state.detailId;
+          if (!onDrink && state.view !== 'cocktails') navigateTo('cocktails', null, { skipHash: true });
+          if (recipe) openCocktailModal(param, { skipHash: true });
           return;
         }
         if (section === 'guest') {
@@ -233,29 +236,32 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     // ==================== HOME & CATALOG CARDS ====================
     function buildLiqueurCard(l) {
       return `
-        <article class="card-ed overflow-hidden flex flex-col cursor-pointer group reveal" data-open-detail="${l.id}">
-          <div class="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
-            <img src="${l.img}" alt="${l.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-            <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold text-white shadow-sm" style="background:${l.accent};">
-              ${l.general.abv.toLocaleString('ru-RU') + '%'}
+        <article class="card-ed atlas-drink-card group">
+          <a href="#liqueur/${l.id}" data-open-detail="${l.id}" class="atlas-drink-card-link">
+            <div class="atlas-bottle-tile" style="--bottle-tint:${l.accentSoft};">
+              <img src="${l.bottleImg || l.img}" alt="" loading="lazy" decoding="async" />
+              <span class="atlas-bottle-proof">${l.editorialImage ? 'Иллюстрация' : knownNumber(l.general.abv, '%')}</span>
             </div>
-            <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#FAF7F2]/92 text-[#1A1816] backdrop-blur-sm">
-              ${l.overallScore == null ? 'Новый профиль' : '★ ' + profileScore(l.overallScore)}
+            <div class="atlas-drink-card-copy">
+              <p class="atlas-eyebrow">${ATLAS_CATEGORIES[l.category]} · ${l.general.country.split(' ')[0]}</p>
+              <h3 class="font-serif-ed">${l.name}</h3>
+              <span class="atlas-card-action">Обзор <i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
             </div>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-            <div>
-              <div class="text-[11px] uppercase tracking-[0.14em]" style="color:${l.accentDark};">${l.general.country.split(' ')[0]} · ${l.general.type.split('(')[0].trim()}</div>
-              <h3 class="font-serif-ed text-2xl font-semibold mt-1 group-hover:opacity-75 transition-opacity">${l.name}</h3>
-              <p class="text-xs text-[#6B655E] mt-1 leading-relaxed">${l.subtitle}</p>
-            </div>
-            <div class="pt-3 border-t border-[#EDE6DA] flex items-center justify-between text-xs">
-              <span class="text-[#524C46] font-medium">${bottlePrice(l.general.priceNum, 'от ')}</span>
-              <span class="font-medium flex items-center gap-1" style="color:${l.accent};">Обзор <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></span>
-            </div>
-          </div>
+          </a>
         </article>`;
     }
+
+    function focusAtlasSection(id) {
+      const section = document.getElementById(id);
+      if (!section) return;
+      section.scrollIntoView({ block: 'start' });
+      section.querySelector('h2')?.focus({ preventScroll: true });
+    }
+
+    document.getElementById('homeCollectionLink')?.addEventListener('click', event => {
+      event.preventDefault();
+      focusAtlasSection('home-collection');
+    });
 
     function renderHomeAndCatalog() {
       const list = state.catalogCategory === 'all' ? LIQUEURS : LIQUEURS.filter(l => l.category === state.catalogCategory);
@@ -267,6 +273,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         b.classList.toggle('bg-[#1A1816]', active);
         b.classList.toggle('text-white', active);
         b.classList.toggle('bg-white', !active);
+        b.setAttribute('aria-pressed', String(active));
       });
       if (window.lucide) lucide.createIcons();
       setupReveals();
@@ -305,7 +312,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           ${item.shortName}
         </button>`).join('');
 
-      const relatedCocktailsCount = COCKTAILS.filter(c => c.mainLiqueur === l.id).length;
+      const relatedCocktails = COCKTAILS.filter(c => c.mainLiqueur === l.id);
 
       const html = `
         <!-- Hero Banner of Liqueur -->
@@ -339,8 +346,8 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               </div>
               <div class="pt-5 flex flex-wrap gap-2">
                 <button type="button" id="shareLiqueurBtn" aria-label="Поделиться ссылкой на напиток" class="px-3.5 py-2 rounded-full border border-[#D7CEC0] bg-white text-xs font-medium hover:border-[#1A1816] transition-colors inline-flex items-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Поделиться</span></button>
-              <button type="button" id="jumpCocktailsBtn" class="px-4 py-2 rounded-full text-xs font-medium text-white flex items-center gap-1.5" style="background:${l.accent};">
-                  <i data-lucide="wine" class="w-3.5 h-3.5"></i> Коктейли с ${l.shortName} (${relatedCocktailsCount})
+              <button type="button" id="jumpCocktailsBtn" aria-controls="drinkRecipes" class="px-4 py-2 rounded-full text-xs font-medium text-white flex items-center gap-1.5" style="background:${l.accent};">
+                  <i data-lucide="wine" class="w-3.5 h-3.5"></i> Коктейли с ${l.shortName} (${relatedCocktails.length})
                 </button>
                 <button type="button" data-nav="prices" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0] hover:border-[#1A1816]">
                   Цены во Владивостоке
@@ -371,6 +378,19 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
             </div>
           </div>
         </div>
+
+        <section id="drinkRecipes" class="card-ed p-5 sm:p-7 space-y-4" aria-labelledby="drinkRecipesTitle">
+          <div>
+            <h2 id="drinkRecipesTitle" tabindex="-1" class="font-serif-ed text-2xl sm:text-3xl font-semibold">Коктейли: ${l.shortName}</h2>
+            <p class="text-sm text-[#6B655E] mt-1">Откройте рецепт, чтобы посмотреть ингредиенты и шаги приготовления.</p>
+          </div>
+          <ul class="atlas-drink-recipes grid sm:grid-cols-2 gap-2">
+            ${relatedCocktails.map(c => `
+              <li><button type="button" class="atlas-recipe-link" data-open-cocktail="${c.id}">
+                <span>${c.name}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
+              </button></li>`).join('')}
+          </ul>
+        </section>
 
         <!-- A. Общая информация -->
         <div class="card-ed p-5 sm:p-7 space-y-4">
@@ -586,11 +606,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       if (shareLiqBtn) {
         shareLiqBtn.addEventListener('click', () => shareAtlasLink(l.name + ' — LIQUEUR ATLAS', l.subtitle || l.name, '#liqueur/' + l.id));
       }
-      document.getElementById('jumpCocktailsBtn').addEventListener('click', () => {
-        document.getElementById('resetCocktailFilters').click();
-        document.getElementById('fLiqueur').value = l.id;
-        navigateTo('cocktails');
-      });
+      document.getElementById('jumpCocktailsBtn').addEventListener('click', () => focusAtlasSection('drinkRecipes'));
 
 
       if (window.lucide) lucide.createIcons();
