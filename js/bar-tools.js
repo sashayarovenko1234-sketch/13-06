@@ -652,7 +652,7 @@ function renderQuickPicker() {
           totalMl += p.val * servings;
         }
       }
-      return { totalCost, unverifiedCost: c.status === 'Рецептура Atlas', perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
+      return { totalCost, unverifiedCost: c.status === 'Рецептура Atlas' || c.costUnverified === true, perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
     }
 
     function showToast(msg) {
@@ -721,6 +721,8 @@ function renderQuickPicker() {
             <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Сложность</div><div class="font-semibold">${c.difficulty}</div></div>
             <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Бокал</div><div class="font-semibold">${c.glass}</div></div>
           </div>
+
+          ${c.sourceUrl ? `<a href="${c.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm font-medium underline underline-offset-4">${c.status === 'Рецепт IBA' ? 'Первоисточник: IBA' : 'Для сравнения: оригинал IBA'} ↗</a>` : ''}
 
           <!-- STAGE 3: Portion & Cost Calculator Box -->
           <div class="p-4 rounded-2xl bg-white border border-[#E5DDD0] space-y-3">
@@ -1196,7 +1198,7 @@ function renderQuickPicker() {
           ${c.ingredients.map(i => {
             const vis = pickIngredientVisual(i.name);
             const scaled = formatScaledAmount(i.amount, servings);
-            const cost = c.status === 'Рецептура Atlas' ? 0 : estimateIngredientCost(i, servings);
+            const cost = (c.status === 'Рецептура Atlas' || c.costUnverified) ? 0 : estimateIngredientCost(i, servings);
             return `
               <div class="soft-bg-tile p-3 rounded-2xl border border-[#EDE6DA] flex flex-col justify-between gap-2" style="background:${vis.bg};">
                 <div class="flex items-start justify-between gap-1">

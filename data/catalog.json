@@ -2705,7 +2705,7 @@
     {
       "id": "margarita",
       "name": "Classic Margarita",
-      "status": "Классика IBA",
+      "status": "Рецепт IBA",
       "mainLiqueur": "cointreau",
       "liqueurs": [
         "cointreau"
@@ -2718,32 +2718,32 @@
         },
         {
           "name": "Cointreau",
-          "amount": "25 мл"
+          "amount": "20 мл"
         },
         {
           "name": "Свежий сок лайма",
-          "amount": "25 мл"
+          "amount": "15 мл"
         }
       ],
       "steps": [
-        "Охладите бокал купе и при желании сделайте солёный ободок на половине края.",
-        "Залейте все ингредиенты в шейкер с крупным льдом.",
-        "Энергично взбейте 12–15 секунд до образования инея на шейкере.",
-        "Дважды процедите через стрейнер и сито в охлаждённый бокал."
+        "Охладите коктейльный бокал. По желанию нанесите соль на половину ободка.",
+        "Соедините текилу, трипл-сек и свежевыжатый сок лайма в шейкере со льдом.",
+        "Взбейте и процедите в охлаждённый бокал."
       ],
       "method": "Shake",
-      "glass": "Купе или Маргарита",
-      "garnish": "Тонкое кольцо лайма и полуободок морской соли",
+      "glass": "Коктейльный бокал",
+      "garnish": "Соль на половине ободка, по желанию",
       "flavor": "Цитрусовый, кисло-сладкий, свежий",
       "flavorTag": "citrus",
-      "abv": 22,
+      "abv": 33,
       "strengthTag": "strong",
-      "difficulty": "Средняя"
+      "difficulty": "Средняя",
+      "sourceUrl": "https://iba-world.com/iba-cocktail/margarita/"
     },
     {
       "id": "cosmopolitan",
       "name": "Cosmopolitan",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "cointreau",
       "liqueurs": [
         "cointreau"
@@ -2785,7 +2785,7 @@
     {
       "id": "sidecar",
       "name": "Sidecar",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "cointreau",
       "liqueurs": [
         "cointreau"
@@ -2860,7 +2860,7 @@
     {
       "id": "white-lady",
       "name": "White Lady",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "cointreau",
       "liqueurs": [
         "cointreau"
@@ -3096,7 +3096,7 @@
     {
       "id": "pornstar-martini",
       "name": "Pornstar Martini",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "passoa",
       "liqueurs": [
         "passoa"
@@ -3314,7 +3314,7 @@
     {
       "id": "aperol-spritz",
       "name": "Aperol Spritz (3-2-1)",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "aperol",
       "liqueurs": [
         "aperol"
@@ -3351,7 +3351,7 @@
     {
       "id": "paper-plane",
       "name": "Paper Plane",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "aperol",
       "liqueurs": [
         "aperol"
@@ -3392,7 +3392,7 @@
     {
       "id": "naked-and-famous",
       "name": "Naked & Famous",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "aperol",
       "liqueurs": [
         "aperol"
@@ -3708,7 +3708,7 @@
     {
       "id": "long-island",
       "name": "Long Island Iced Tea",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-triple-sec",
       "liqueurs": [
         "bols-triple-sec"
@@ -3765,7 +3765,7 @@
     {
       "id": "kamikaze",
       "name": "Kamikaze",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-triple-sec",
       "liqueurs": [
         "bols-triple-sec"
@@ -3802,7 +3802,7 @@
     {
       "id": "corpse-reviver-2",
       "name": "Corpse Reviver #2",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-triple-sec",
       "liqueurs": [
         "bols-triple-sec"
@@ -3892,7 +3892,7 @@
     {
       "id": "between-the-sheets",
       "name": "Between the Sheets",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-triple-sec",
       "liqueurs": [
         "bols-triple-sec"
@@ -3933,7 +3933,7 @@
     {
       "id": "kir-royale",
       "name": "Kir Royale",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-cassis",
       "liqueurs": [
         "bols-cassis"
@@ -4007,7 +4007,7 @@
     {
       "id": "kir-classic",
       "name": "Classic Kir",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "bols-cassis",
       "liqueurs": [
         "bols-cassis"
@@ -4118,7 +4118,7 @@
     {
       "id": "b52-layered",
       "name": "B-52 (Классический слоистый шот)",
-      "status": "Классика IBA · 2 ликёра коллекции",
+      "status": "Версия Atlas · 2 ликёра коллекции",
       "mainLiqueur": "multi",
       "liqueurs": [
         "baileys",
@@ -4287,7 +4287,7 @@
     {
       "id": "olmeca-paloma",
       "name": "Paloma",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "olmeca-silver",
       "liqueurs": [
         "olmeca-silver"
@@ -4328,7 +4328,7 @@
     {
       "id": "olmeca-tequila-sunrise",
       "name": "Tequila Sunrise",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "olmeca-silver",
       "liqueurs": [
         "olmeca-silver"
@@ -4677,7 +4677,7 @@
     {
       "id": "espolon-tommys-margarita",
       "name": "Tommy's Margarita",
-      "status": "Современная классика IBA",
+      "status": "Рецепт IBA",
       "mainLiqueur": "espolon-blanco",
       "liqueurs": [
         "espolon-blanco"
@@ -4694,22 +4694,23 @@
         },
         {
           "name": "Сироп агавы (нектар)",
-          "amount": "15 мл"
+          "amount": "30 мл"
         }
       ],
       "steps": [
-        "Соедините Espolòn Blanco, свежевыжатый сок лайма и сироп агавы в шейкере с крупным льдом.",
-        "Интенсивно встряхивайте 12–15 секунд для идеального баланса кислотности и текстуры.",
-        "Процедите в охлаждённый рокс со свежим льдом (или в купе безо льда)."
+        "Охладите рокс и наполните его свежим льдом.",
+        "Соедините текилу, лаймовый сок и нектар агавы. Взбейте в шейкере со льдом.",
+        "Процедите в рокс и добавьте дольку лайма."
       ],
       "method": "Shake",
-      "glass": "Рокс или Купе",
-      "garnish": "Долька свежего лайма (соль по желанию)",
+      "glass": "Рокс",
+      "garnish": "Долька лайма",
       "flavor": "Чистейшая 100% голубая агава, яркий лайм, медовая округлость",
       "flavorTag": "citrus",
-      "abv": 21,
+      "abv": 20,
       "strengthTag": "strong",
-      "difficulty": "Лёгкая"
+      "difficulty": "Лёгкая",
+      "sourceUrl": "https://iba-world.com/iba-cocktail/tommys-margarita/"
     },
     {
       "id": "espolon-siesta",
@@ -4898,7 +4899,7 @@
     {
       "id": "absolut-moscow-mule",
       "name": "Moscow Mule",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "absolut-vodka",
       "liqueurs": [
         "absolut-vodka"
@@ -4935,7 +4936,7 @@
     {
       "id": "absolut-bloody-mary",
       "name": "Bloody Mary",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "absolut-vodka",
       "liqueurs": [
         "absolut-vodka"
@@ -4980,7 +4981,7 @@
     {
       "id": "absolut-espresso-martini",
       "name": "Classic Espresso Martini",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "absolut-vodka",
       "liqueurs": [
         "absolut-vodka"
@@ -5091,7 +5092,7 @@
     {
       "id": "jb-old-fashioned",
       "name": "Old Fashioned",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "jim-beam-bourbon",
       "liqueurs": [
         "jim-beam-bourbon"
@@ -5132,7 +5133,7 @@
     {
       "id": "jb-whiskey-sour",
       "name": "Whiskey Sour",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "jim-beam-bourbon",
       "liqueurs": [
         "jim-beam-bourbon"
@@ -5173,7 +5174,7 @@
     {
       "id": "jb-boulevardier",
       "name": "Boulevardier",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "jim-beam-bourbon",
       "liqueurs": [
         "jim-beam-bourbon"
@@ -5210,7 +5211,7 @@
     {
       "id": "jb-mint-julep",
       "name": "Mint Julep",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "jim-beam-bourbon",
       "liqueurs": [
         "jim-beam-bourbon"
@@ -5777,7 +5778,7 @@
     {
       "id": "jd-new-york-sour",
       "name": "Tennessee New York Sour",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "jack-daniels",
       "liqueurs": [
         "jack-daniels"
@@ -5851,7 +5852,7 @@
     {
       "id": "negroni-classic",
       "name": "Classic Negroni",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "beefeater-gin",
       "liqueurs": [
         "beefeater-gin",
@@ -5891,7 +5892,7 @@
     {
       "id": "dry-martini",
       "name": "Dry Martini",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "beefeater-gin",
       "liqueurs": [
         "beefeater-gin"
@@ -5963,7 +5964,7 @@
     {
       "id": "tom-collins",
       "name": "Tom Collins",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "beefeater-gin",
       "liqueurs": [
         "beefeater-gin"
@@ -6005,7 +6006,7 @@
     {
       "id": "french-75",
       "name": "French 75",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "beefeater-gin",
       "liqueurs": [
         "beefeater-gin"
@@ -6047,7 +6048,7 @@
     {
       "id": "mojito-classic",
       "name": "Cuban Mojito",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "havana-club-3",
       "liqueurs": [
         "havana-club-3"
@@ -6093,7 +6094,7 @@
     {
       "id": "daiquiri-classic",
       "name": "Classic Daiquiri",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "havana-club-3",
       "liqueurs": [
         "havana-club-3"
@@ -6131,7 +6132,7 @@
     {
       "id": "cuba-libre",
       "name": "Cuba Libre",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "havana-club-3",
       "liqueurs": [
         "havana-club-3"
@@ -6169,7 +6170,7 @@
     {
       "id": "mai-tai-atlas",
       "name": "Mai Tai (Atlas Edition)",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "havana-club-3",
       "liqueurs": [
         "havana-club-3",
@@ -6207,55 +6208,56 @@
       "flavorTag": "fruity",
       "abv": 21,
       "strengthTag": "strong",
-      "difficulty": "Средняя"
+      "difficulty": "Средняя",
+      "sourceUrl": "https://iba-world.com/iba-cocktail/mai-tai/"
     },
     {
       "id": "hemingway-special",
       "name": "Hemingway Daiquiri",
-      "status": "Классика IBA",
+      "status": "Рецепт IBA",
       "mainLiqueur": "havana-club-3",
       "liqueurs": [
-        "havana-club-3",
-        "cointreau"
+        "havana-club-3"
       ],
       "img": "./assets/img_s6_martini.webp",
       "ingredients": [
         {
           "name": "Havana Club Añejo 3 Años",
-          "amount": "50 мл"
+          "amount": "60 мл"
         },
         {
           "name": "Грейпфрутовый сок",
-          "amount": "35 мл"
+          "amount": "40 мл"
         },
         {
           "name": "Свежий сок лайма",
           "amount": "15 мл"
         },
         {
-          "name": "Cointreau (или вишнёвый мараскино)",
+          "name": "Ликёр Luxardo Maraschino",
           "amount": "15 мл"
         }
       ],
       "steps": [
-        "Охладите бокал купе.",
-        "Взбейте ром, грейпфрутовый и лаймовый соки с ликёром в шейкере со льдом 12 секунд.",
-        "Процедите через двойной стрейнер в охлаждённый бокал.",
-        "Украсьте долькой лайма или грейпфрутовой цедрой."
+        "Охладите большой коктейльный бокал.",
+        "Соедините ром, оба сока и мараскино в шейкере со льдом.",
+        "Взбейте и процедите в бокал. Украшение не требуется."
       ],
       "method": "Shake",
-      "glass": "Купе (Coupe)",
-      "garnish": "Цедра грейпфрута",
+      "glass": "Большой коктейльный бокал",
+      "garnish": "Без украшения",
       "flavor": "Сухой, освежающий, с благородной грейпфрутовой горчинкой",
       "flavorTag": "citrus",
-      "abv": 19,
-      "strengthTag": "medium",
-      "difficulty": "Средняя"
+      "abv": 22,
+      "strengthTag": "strong",
+      "difficulty": "Средняя",
+      "sourceUrl": "https://iba-world.com/iba-cocktail/hemingway-special/",
+      "costUnverified": true
     },
     {
       "id": "manhattan-classic",
       "name": "Classic Manhattan",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "martini-rosso",
       "liqueurs": [
         "martini-rosso",
@@ -6294,7 +6296,7 @@
     {
       "id": "americano-classic",
       "name": "Americano",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "martini-rosso",
       "liqueurs": [
         "martini-rosso",
@@ -6441,7 +6443,7 @@
     {
       "id": "boulevardier-campari",
       "name": "Classic Boulevardier",
-      "status": "Классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "campari",
       "liqueurs": [
         "campari",
@@ -6553,7 +6555,7 @@
     {
       "id": "jungle-bird",
       "name": "Jungle Bird",
-      "status": "Современная классика IBA",
+      "status": "Версия Atlas",
       "mainLiqueur": "campari",
       "liqueurs": [
         "campari",

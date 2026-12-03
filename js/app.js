@@ -934,7 +934,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
                 <p class="text-xs text-[#6B655E] mt-1">${c.flavor}</p>
               </div>
               <div class="pt-2.5 border-t border-[#EDE6DA] flex items-center justify-between text-[11px] text-[#524C46]">
-                <span>${c.glass}${c.status === 'Рецептура Atlas' ? '' : ' · ~' + calcCocktailCostAndVolume(c, 1).perGlassCost + ' ₽'}</span>
+                <span>${c.glass}${c.status === 'Рецептура Atlas' || c.costUnverified ? '' : ' · ~' + calcCocktailCostAndVolume(c, 1).perGlassCost + ' ₽'}</span>
                 <span class="font-medium text-[#1A1816]">Рецепт и расчёт →</span>
               </div>
             </div>
