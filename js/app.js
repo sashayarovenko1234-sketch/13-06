@@ -952,7 +952,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               </div>
               <div class="pt-2.5 border-t border-[#EDE6DA] flex items-center justify-between text-[11px] text-[#524C46]">
                 <span>${c.glass}${c.status === 'Рецептура Atlas' || c.costUnverified ? '' : ' · ~' + calcCocktailCostAndVolume(c, 1).perGlassCost + ' ₽'}</span>
-                <span class="font-medium text-[#1A1816]">Рецепт и расчёт →</span>
+                <a class="font-medium text-[#1A1816]" href="#cocktail/${c.id}" aria-label="Рецепт: ${c.name}">Рецепт и расчёт →</a>
               </div>
             </div>
           </article>`;
@@ -995,10 +995,19 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       const modal = document.getElementById('cocktailModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      const wasOpen = !!currentModalCocktailId;
+      const closedId = currentModalCocktailId;
+      const wasOpen = !!closedId;
       currentModalCocktailId = null;
       document.body.classList.remove('cocktail-modal-open');
-      if (wasOpen && cocktailReturnFocus?.isConnected) cocktailReturnFocus.focus({ preventScroll: true });
+      if (wasOpen) {
+        let target = cocktailReturnFocus;
+        // Favorites and journal updates can replace the original recipe card while the modal is open.
+        if (target && !target.isConnected && state.view === 'cocktails') {
+          target = document.querySelector('#cocktailsGrid a[href="#cocktail/' + CSS.escape(closedId) + '"]') ||
+            document.getElementById('fLiqueur');
+        }
+        target?.focus({ preventScroll: true });
+      }
       cocktailReturnFocus = null;
       if (wasOpen && !opts.skipHash && window.location.hash.startsWith('#cocktail/')) {
         const backHash = state.view === 'detail' && state.detailId ? '#liqueur/' + state.detailId : '#' + (state.view || 'cocktails');

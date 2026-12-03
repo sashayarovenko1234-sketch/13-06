@@ -1229,7 +1229,13 @@ function renderQuickPicker() {
       }
 
       const cockBtn = e.target.closest('[data-open-cocktail]');
-      if (cockBtn) { openCocktailModal(cockBtn.dataset.openCocktail); return; }
+      if (cockBtn) {
+        const link = e.target.closest('a');
+        if (link && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.__ATLAS_READY__)) return;
+        e.preventDefault();
+        openCocktailModal(cockBtn.dataset.openCocktail);
+        return;
+      }
 
       const zoomImg = e.target.closest('.img-zoomable');
       if (zoomImg) { openLightbox(zoomImg.src, zoomImg.dataset.zoomCaption || zoomImg.alt); return; }

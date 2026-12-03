@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v30';
+const CACHE_NAME = CACHE_PREFIX + 'v31';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,8 +7,8 @@ const CORE_ASSETS = [
   './css/styles.css?v=30',
   './data/catalog.json',
   './data/expansion.json?v=30',
-  './js/app.js?v=30',
-  './js/bar-tools.js?v=30',
+  './js/app.js?v=31',
+  './js/bar-tools.js?v=31',
   './js/vendor/chart-4.4.1.min.js',
   './js/vendor/atlas-icons.min.js',
   './assets/fonts/inter-cyrillic.woff2',
@@ -74,7 +74,25 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Stale-while-revalidate for app shell & catalog.json
+  // A share URL may use tracking parameters even when the app shell is already cached.
+  const scope = new URL(self.registration.scope);
+  const isAtlasEntry = isScoped && (url.pathname === scope.pathname ||
+    url.pathname === new URL('./index.html', scope).pathname);
+  if (event.request.mode === 'navigate' && isAtlasEntry) {
+    event.respondWith(
+      fetch(event.request).then(resp => {
+        if (!resp.ok) throw new Error('Atlas entry unavailable');
+        return resp;
+      }).catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        return (await cache.match(event.request, { ignoreSearch: true })) ||
+          (await cache.match('./index.html')) || Response.error();
+      })
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for app assets.
   event.respondWith(
     caches.match(event.request, { cacheName: CACHE_NAME }).then(cached => {
       const network = fetch(event.request).then(resp => {
