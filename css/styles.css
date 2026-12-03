@@ -955,10 +955,14 @@ body.cocktail-modal-open { overflow: hidden; }
 .atlas-drink-card-link { display: grid; grid-template-rows: auto 1fr; height: 100%; color: inherit; }
 .atlas-drink-card-link:focus-visible { outline: 2px solid #54725b; outline-offset: -3px; border-radius: inherit; }
 .atlas-bottle-tile {
-  position: relative; display: grid; place-items: center; min-width: 0; height: clamp(140px, 23vw, 234px);
+  position: relative; min-width: 0; height: clamp(140px, 23vw, 234px); overflow: hidden;
   background: radial-gradient(ellipse at 50% 30%, #faf6ef 0%, var(--bottle-tint, #eae2d4) 100%);
 }
-.atlas-bottle-tile img { width: 78%; height: 86%; max-height: 203px; object-fit: contain; filter: drop-shadow(3px 6px 5px #312c2824); }
+.atlas-bottle-tile img {
+  position: absolute; inset: 7% 0 auto; display: block; width: 84%; height: 86%;
+  max-height: 203px; margin-inline: auto; object-fit: contain; filter: drop-shadow(3px 6px 5px #312c2824);
+}
+.atlas-photo-credit { margin-top: 5px; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .atlas-bottle-proof {
   position: absolute; top: 8px; right: 8px; padding: 3px 7px;
   border-radius: 999px; color: #24211d; background: #faf7f2; font-size: 10px; font-weight: 600;

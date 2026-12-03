@@ -9,6 +9,20 @@ root = Path(__file__).resolve().parents[1]
 base = json.loads((root / 'data/catalog.json').read_text())
 raw = (root / 'data/atlas-expansion.txt').read_text()
 unknown = 'Не подтверждено'
+# Official bottle packshots; Hennessy's is from the brand's press release.
+bottle_photo_sources = {
+    'kahlua': 'https://www.pernod-ricard.com/en/brands/kahlua',
+    'malibu': 'https://www.pernod-ricard.com/en/brands/malibu',
+    'disaronno': 'https://disaronno.com/en-gb/products/disaronno-originale/',
+    'midori': 'https://www.midori-world.com/',
+    'molinari-sambuca': 'https://www.molinari.it/en/the-new-bottle',
+    'frangelico': 'https://frangelico.com/en-us/',
+    'st-germain': 'https://www.shopuk.stgermainliqueur.com/products/st-germain-elderflower-liqueur',
+    'bacardi-carta-blanca': 'https://www.bacardi.com/de/de/our-rums/Carta-Blanca-rum/',
+    'tanqueray-london-dry': 'https://www.tanqueray.com/en-gb/tanqueray-london-dry-gin',
+    'jameson': 'https://www.pernod-ricard.com/en/brands/jameson',
+    'hennessy-vs': 'https://www.prnewswire.com/news-releases/hennessy-introduces-new-packaging-for-very-special-marque-302230034.html',
+}
 profiles = {
   'kahlua': ('Кофейный ликёр с ромовой основой.', 'Чёрный кофе, тростниковый сахар и ромовая основа.', ['Какао', 'Сливки', 'Эспрессо'], 'Кофейный акцент подходит для коротких десертных коктейлей.'),
   'malibu': ('Кокосовый ликёр на ромовой основе.', 'Ромовая основа и кокосовый вкусовой профиль.', ['Ананас', 'Лайм', 'Имбирь'], 'Кокосовая сладость хорошо заметна даже в длинном миксе.'),
@@ -42,8 +56,8 @@ for line in raw.splitlines():
         did, cat, name, short, producer, country, abv, style, aroma, color, official = parts
         lead, source_notes, pairs, use = profiles[did]
         new[did] = dict(id=did, category=cat, name=name, shortName=short, subtitle=lead+' '+aroma+'.',
-            accent=color, accentDark=color, accentSoft='#F2ECE1', editorialNote=use, editorialImage=True,
-            img='./assets/drink-editorial-bottle.webp', bottleImg='./assets/drink-editorial-bottle.webp',
+            accent=color, accentDark=color, accentSoft='#F2ECE1', editorialNote=use, bottlePhotoSource=bottle_photo_sources[did],
+            img=f'./assets/bottle_{did}.webp', bottleImg=f'./assets/bottle_{did}.webp',
             general=dict(producer=producer, country=country, type=style, rawMaterial=source_notes,
                          abv=float(abv), abvLabel=abv.replace('.',',')+'% об. · зависит от рынка',
                          sugar=None, sugarLabel=unknown, kcal=None, kcalLabel=unknown,

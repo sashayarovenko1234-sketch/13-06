@@ -39,7 +39,7 @@ let REAL_LABELS = {};
 
 async function bootAtlas() {
   try {
-    const responses = await Promise.all(['./data/catalog.json', './data/expansion.json'].map(url => fetch(url)));
+    const responses = await Promise.all(['./data/catalog.json', './data/expansion.json?v=30'].map(url => fetch(url)));
     if (responses.some(resp => !resp.ok)) throw new Error('Не удалось получить файлы каталога');
     const [catalog, expansion] = await Promise.all(responses.map(resp => resp.json()));
     LIQUEURS = [...(catalog.liqueurs || []), ...expansion.liqueurs];
@@ -357,11 +357,11 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
             <!-- Winelab-style Real Bottle Photo Showcase -->
             <div class="lg:col-span-6 relative bg-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E5DDD0] winelab-bottle-card">
-              <button type="button" id="studioToggle" ${l.editorialImage ? 'hidden' : ''} class="px-4 py-3 font-medium">Открыть 3D</button>
+              <button type="button" id="studioToggle" ${l.editorialImage || l.bottlePhotoSource ? 'hidden' : ''} class="px-4 py-3 font-medium">Открыть 3D</button>
               <div id="studioPanel" hidden><div id="threeContainer" style="height:360px"></div></div>
               <div class="relative flex-1 flex items-center justify-center p-5 sm:p-7 min-h-[320px] sm:min-h-[380px] bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] overflow-hidden winelab-stage">
                 <svg aria-hidden="true" viewBox="0 0 320 220" class="winelab-ribbon-bg pointer-events-none select-none"><path d="M24 148 C 12 72, 128 32, 196 108 C 248 166, 306 132, 294 64 C 282 12, 178 26, 134 114 C 98 184, 38 192, 24 148 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-                <img decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация подачи' : 'бутылка'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
+                <img decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация бутылки' : 'фото бутылки'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
                 <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[10px] font-medium bg-white/90 border border-[#E5DDD0] text-[#524C46] pointer-events-none">
                   ${l.editorialImage ? 'Иллюстрация · не фото бренда' : 'Нажмите для увеличения'}
                 </span>
@@ -370,6 +370,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
                 <div>
                   <div class="text-[10px] uppercase tracking-[0.14em] text-[#6B655E]">Ориентир цены · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}</div>
                   <div class="font-serif-ed text-2xl font-bold text-[#1A1816] leading-tight">${bottlePrice(l.general.priceNum, 'от ')}</div>
+                  ${l.bottlePhotoSource ? `<a class="atlas-photo-credit" href="${l.bottlePhotoSource}" target="_blank" rel="noopener noreferrer">Источник фото</a>` : ''}
                 </div>
                 <button type="button" id="detailToggleMyBarBtn" class="px-4 py-2 rounded-full text-xs font-medium transition-colors ${state.myBar && state.myBar.liqueurs && state.myBar.liqueurs.includes(l.id) ? 'bg-[#1B4D3E] text-white' : 'bg-[#1A1816] text-white hover:opacity-90'}">
                   ${state.myBar && state.myBar.liqueurs && state.myBar.liqueurs.includes(l.id) ? '✓ В моём баре' : '+ В мой бар'}
