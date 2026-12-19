@@ -1,0 +1,167 @@
+const nightEl = id => document.getElementById(id);
+const normalizeText = s => s.toLowerCase().replaceAll('ё', 'е').trim();
+const drinkWords = l => normalizeText([l.name, l.shortName, l.general.country, l.general.type, ATLAS_CATEGORIES[l.category]].join(' '));
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function paintCatalog(list) {
+  const q = normalizeText(nightEl('drinkSearch').value);
+  const mode = nightEl('drinkOrder').value;
+  const items = list.filter(l => drinkWords(l).includes(q) &&
+    (mode !== 'bar' || state.myBar.liqueurs.includes(l.id)));
+  if (mode === 'az') items.sort((a,b) => a.name.localeCompare(b.name));
+  if (['light','strong'].includes(mode)) items.sort((a,b) =>
+    (mode === 'light' ? 1 : -1) * (a.general.abv - b.general.abv));
+  nightEl('catalogGrid').innerHTML = items.map(buildLiqueurCard).join('') ||
+    '<p>Нет совпадений. Измените категорию или параметры поиска.</p>';
+}
+
+function recipeRows(items) {
+  return items.map(c => `<button class="night-recipe" data-open-cocktail="${c.id}">
+    <img loading="lazy" src="${c.img}" alt=""><span>${c.name}<small>${c.flavor}</small></span>›</button>`).join('');
+}
+
+function discover() {
+  const box = nightEl('matches');
+  const q = normalizeText(nightEl('discover').value);
+  box.hidden = !q;
+  box.scrollTop = 0;
+  if (!q) { box.replaceChildren(); return; }
+  const drinks = LIQUEURS.filter(l => drinkWords(l).includes(q));
+  const recipes = COCKTAILS.filter(c => normalizeText([c.name,c.flavor,...c.ingredients.map(i=>i.name)].join(' ')).includes(q));
+  box.innerHTML = `<p role="status">Напитки · ${drinks.length}　 Рецепты · ${recipes.length}</p>
+    ${drinks.map(l=>`<button class="night-recipe" data-open-detail="${l.id}"><img src="${l.bottleImg || l.img}" alt=""><span>${l.name}</span>›</button>`).join('')}
+    ${recipeRows(recipes)}`;
+}
+
+function stockSufficient(id, ing) {
+  const ml = state.myBar.stock?.[id];
+  if (!Number.isFinite(ml)) return true;
+  const amount = parseAmount(ing.amount);
+  return ml >= (amount.unit === 'мл' ? amount.val || amount.min : 1);
+}
+
+let selectedBottle;
+function refreshShelf(owned) {
+  nightEl('homeShelf').innerHTML = `<span>Мой бар　›</span><div>${owned.slice(0,6).map(l =>
+    `<img alt="" src="${l.bottleImg || l.img}">`).join('') || 'Добавить напитки'}</div>`;
+  const ready = COCKTAILS.filter(c => evaluateCocktailForBar(c).canMakeNow);
+  const day = Math.floor(Date.now()/86400000);
+  const picks = ready.length ? ready : COCKTAILS;
+  nightEl('homePicks').innerHTML = `<h2 class="font-serif-ed">${ready.length && !state.myBar.demo ? 'Из вашего бара' : 'Коктейль дня'}</h2>${recipeRows([picks[day % picks.length]])}`;
+  renderStock(owned.find(l=>l.id === selectedBottle));
+}
+
+function renderStock(l) {
+  const panel = nightEl('stock');
+  panel.hidden = !l;
+  if (!l) { panel.replaceChildren(); selectedBottle = null; return; }
+  selectedBottle = l.id;
+  const ml = state.myBar.stock?.[l.id];
+  const known = Number.isFinite(ml);
+  const recipes = COCKTAILS.filter(c => c.mainLiqueur === l.id);
+  const ready = recipes.filter(c => evaluateCocktailForBar(c).canMakeNow);
+  panel.innerHTML = `<button class="stock-profile" data-open-detail="${l.id}"><img src="${l.bottleImg || l.img}" alt="">${l.shortName} ›</button>
+    <form><label>Осталось, мл <input type="number" inputmode="numeric" min="1" max="10000" placeholder="Не задано" value="${known ? ml : ''}"></label>
+    <button class="gold">Сохранить</button></form>
+    ${known ? `<meter value="${ml}" max="${Math.max(1000,ml)}"></meter><p>${ml} мл · по 50 мл × ${Math.floor(ml/50)}</p>` : ''}
+    <p>Подходит по составу · ${ready.length} из ${recipes.length}</p>
+    <small>Остаток учитывается для одной порции, когда в рецепте указана конкретная бутылка. Обновляйте его вручную.</small>
+    ${recipeRows(ready.slice(0,3))}
+    <button class="stock-link" data-open-detail="${l.id}">Все рецепты и обзор ›</button>
+    <button class="stock-link" data-bar-liq="${l.id}">Убрать с полки</button>`;
+  panel.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const field = panel.querySelector('input');
+    state.myBar.stock ||= {};
+    if (field.value) state.myBar.stock[l.id] = field.valueAsNumber;
+    else delete state.myBar.stock[l.id];
+    saveMyBarState();
+    renderMyBar();
+    showToast('Остаток обновлён');
+  };
+}
+
+window.addEventListener('atlas-ready', () => {
+  nightEl('discover').addEventListener('input', discover);
+  nightEl('drinkSearch').addEventListener('input', renderHomeAndCatalog);
+  nightEl('drinkOrder').addEventListener('change', renderHomeAndCatalog);
+  discover();
+});
+
+document.addEventListener('click', event => {
+  const shelf = event.target.closest('[data-stock]');
+  if (shelf) {
+    renderStock(getLiqueur(shelf.dataset.stock));
+    nightEl('stock').scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+  const detailAdd = event.target.closest('#detailToggleMyBarBtn');
+  const add = event.target.closest('[data-bar-liq]');
+  const addingId = detailAdd ? state.detailId : add?.dataset.barLiq;
+  if (addingId && !state.myBar.liqueurs.includes(addingId) && !reducedMotion.matches) {
+    flyBottle(addingId, detailAdd || add);
+  }
+  if (add && !state.myBar.liqueurs.includes(add.dataset.barLiq)) {
+    const id = add.dataset.barLiq;
+    requestAnimationFrame(() => {
+      const bottle = document.querySelector('[data-stock="'+id+'"]');
+      if (!bottle) return;
+      bottle.parentElement.scrollLeft = bottle.offsetLeft - bottle.parentElement.offsetLeft;
+      if (!reducedMotion.matches) bottle.animate([{opacity:0,transform:'translateY(-28px)'},{opacity:1,transform:'none'}],450);
+      showToast(getLiqueur(id).shortName + ' · на полке');
+    });
+  }
+}, true);
+
+window.addEventListener('atlas-navigate', ({detail}) => {
+  if (reducedMotion.matches || switchingDrink) return;
+  const section = nightEl('view-'+detail.view);
+  section?.animate([{opacity:.3,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+    {duration:320,easing:'cubic-bezier(.2,.8,.2,1)'});
+  if (detail.view === 'detail') {
+    section.querySelector('.winelab-bottle-img')?.animate([
+      {transform:'translateY(20px) scale(.8)',opacity:.2},{transform:'none',opacity:1}
+    ],{duration:570,easing:'cubic-bezier(.2,.8,.2,1)'});
+  }
+});
+
+let switchingDrink = false;
+function openDrink(button) {
+  const img = button.querySelector('img');
+  const open = () => navigateTo('detail', button.dataset.openDetail);
+  if (!img || !document.startViewTransition || reducedMotion.matches || switchingDrink) {
+    open();
+    return;
+  }
+  switchingDrink = true;
+  img.style.viewTransitionName = 'bottle';
+  let target;
+  const transition = document.startViewTransition(() => {
+    img.style.viewTransitionName = '';
+    open();
+    target = document.querySelector('.winelab-bottle-img');
+    if (target) target.style.viewTransitionName = 'bottle';
+  });
+  transition.finished.finally(() => {
+    img.style.viewTransitionName = '';
+    if (target) target.style.viewTransitionName = '';
+    switchingDrink = false;
+  });
+}
+
+function flyBottle(id, source) {
+  const drink = getLiqueur(id);
+  const from = source.getBoundingClientRect();
+  const to = nightEl('quickMyBarTopBtn').getBoundingClientRect();
+  const img = new Image();
+  img.alt = '';
+  img.src = drink.bottleImg || drink.img;
+  img.className = 'flying-bottle';
+  document.body.append(img);
+  const position = (r, scale) => `translate(${r.x+r.width/2}px,${r.y+r.height/2}px) scale(${scale})`;
+  const flight = img.animate([
+    {transform:position(from,.4),opacity:0},
+    {transform:position(from,1),opacity:1,offset:.24},
+    {transform:position(to,.24),opacity:.7}
+  ],{duration:650,easing:'cubic-bezier(.36,.1,.35,1)'});
+  flight.onfinish = flight.oncancel = () => img.remove();
+}

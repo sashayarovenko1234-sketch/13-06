@@ -165,6 +165,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         renderDetail(state.detailId);
       } else {
       }
+      if (view === 'catalog') renderHomeAndCatalog();
       if (view === 'compare') renderCompare();
       if (view === 'cocktails') renderCocktails();
       if (view === 'prices') renderPrices();
@@ -273,7 +274,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       const list = state.catalogCategory === 'all' ? LIQUEURS : LIQUEURS.filter(l => l.category === state.catalogCategory);
       const html = list.map(buildLiqueurCard).join('');
       document.getElementById('homeLiqueurGrid').innerHTML = html;
-      document.getElementById('catalogGrid').innerHTML = html;
+      paintCatalog(list);
       document.querySelectorAll('.cat-pill').forEach(b => {
         const active = b.dataset.catFilter === state.catalogCategory;
         b.classList.toggle('bg-[#1A1816]', active);
@@ -362,7 +363,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
             </div>
 
             <!-- Winelab-style Real Bottle Photo Showcase -->
-            <div class="lg:col-span-6 relative bg-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E5DDD0] winelab-bottle-card">
+            <div style="--drink-accent:${l.accent}" class="lg:col-span-6 relative bg-white flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#E5DDD0] winelab-bottle-card">
               <button type="button" id="studioToggle" ${l.editorialImage || l.bottlePhotoSource ? 'hidden' : ''} class="px-4 py-3 font-medium">Открыть 3D</button>
               <div id="studioPanel" hidden><div id="threeContainer" style="height:360px"></div></div>
               <div class="relative flex-1 flex items-center justify-center p-5 sm:p-7 min-h-[320px] sm:min-h-[380px] bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] overflow-hidden winelab-stage">
@@ -598,13 +599,14 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           const idx = state.myBar.liqueurs.indexOf(l.id);
           if (idx >= 0) {
             state.myBar.liqueurs.splice(idx, 1);
+            if (state.myBar.stock) delete state.myBar.stock[l.id];
             if (typeof showToast === 'function') showToast(`${l.shortName} убран из «Моего бара»`);
           } else {
             state.myBar.liqueurs.push(l.id);
             if (typeof showToast === 'function') showToast(`${l.shortName} добавлен в «Мой бар»`);
           }
           saveMyBarState();
-          if (typeof updateMyBarHeaderBadge === 'function') updateMyBarHeaderBadge();
+          renderMyBar();
           renderDetail(l.id);
         });
       }

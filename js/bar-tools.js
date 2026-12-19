@@ -21,6 +21,7 @@
           { id: 'prosecco', label: 'Просекко / Шампанское', match: ['просекко', 'prosecco', 'шампанское', 'брют'] },
           { id: 'white_wine', label: 'Белое сухое вино', match: ['белое вино'] },
           { id: 'vermouth', label: 'Вермут / Lillet', match: ['вермут', 'lillet'] },
+          { id: 'grapefruit_soda', label: 'Грейпфрутовая содовая', match: ['грейпфрутовая содовая', 'грейпфрутовая газировка'] },
           { id: 'soda', label: 'Содовая (газировка)', match: ['содовая', 'газированная вода'] },
           { id: 'tonic', label: 'Тоник', match: ['тоник'] },
           { id: 'ginger_beer', label: 'Имбирное пиво / эль', match: ['имбирное пиво', 'имбирный эль'] },
@@ -67,6 +68,7 @@
 
     function loadMyBarState() {
       const defaults = {
+        demo: true,
         liqueurs: ['jagermeister', 'cointreau', 'aperol', 'olmeca-silver', 'jack-daniels'],
         pantry: ['lime', 'lemon', 'soda', 'tonic', 'prosecco', 'syrup', 'cola']
       };
@@ -82,6 +84,7 @@
     }
 
     function saveMyBarState() {
+      delete state.myBar.demo;
       try {
         localStorage.setItem(BAR_STORAGE_KEY, JSON.stringify(state.myBar));
       } catch (e) { /* ignore */ }
@@ -102,8 +105,9 @@
 
       for (const ing of c.ingredients) {
         const low = ing.name.toLowerCase();
+        const enough = key => ownedLiq.has(key) && stockSufficient(key, ing);
         if (ing.drinkId) {
-          if (!ownedLiq.has(ing.drinkId)) missing.push(ing.name);
+          if (!enough(ing.drinkId)) missing.push(ing.name);
           continue;
         }
         if (low.includes('лёд') || low.includes('опц') || low.includes('белок') || low.includes('биттер') || low.includes('цедра') || low.includes('абсент') || low.includes('соль') || low.includes('корица')) {
@@ -120,10 +124,10 @@
         }
         if (matchedLiqueurKey) {
           if (low.includes('cointreau') && low.includes('bols triple sec')) {
-            if (!ownedLiq.has('cointreau') && !ownedLiq.has('bols-triple-sec')) {
+            if (!enough('cointreau') && !enough('bols-triple-sec')) {
               missing.push('Cointreau или Bols Triple Sec');
             }
-          } else if (!ownedLiq.has(matchedLiqueurKey)) {
+          } else if (!enough(matchedLiqueurKey)) {
             missing.push(getLiqueur(matchedLiqueurKey).shortName);
           }
           continue;
@@ -1227,7 +1231,7 @@ function renderQuickPicker() {
       if (detBtn) {
         if (detBtn.matches('a') && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.__ATLAS_READY__)) return;
         e.preventDefault();
-        navigateTo('detail', detBtn.dataset.openDetail);
+        openDrink(detBtn);
         return;
       }
 
@@ -1276,7 +1280,10 @@ function renderQuickPicker() {
       const barLiqBtn = e.target.closest('[data-bar-liq]');
       if (barLiqBtn) {
         const id = barLiqBtn.dataset.barLiq;
-        if (state.myBar.liqueurs.includes(id)) state.myBar.liqueurs = state.myBar.liqueurs.filter(x => x !== id);
+        if (state.myBar.liqueurs.includes(id)) {
+          state.myBar.liqueurs = state.myBar.liqueurs.filter(x => x !== id);
+          if (state.myBar.stock) delete state.myBar.stock[id];
+        }
         else state.myBar.liqueurs.push(id);
         saveMyBarState();
         renderMyBar();
@@ -1396,61 +1403,25 @@ function renderQuickPicker() {
     // ==================== STAGE 5: GRAPHICS, SHELF, STEP POUR, 2D TASTE MAP, SPEAKEASY & PNG MENU ====================
 
     // 1. Illuminated Bar Shelf Showcase in "My Bar"
-    function buildShelfBottleSVG(l) {
-      const b = l.bottle3d || { shape: 'round', glassColor: l.accent, liquidColor: l.accent, capColor: '#1A1816', labelBg: '#FAF7F2', labelText: l.shortName };
-      const glass = b.glassColor || l.accent;
-      const liq = b.liquidColor || l.accent;
-      const cap = b.capColor || '#1A1816';
-      const lblBg = b.labelBg || '#FAF7F2';
-      const isDarkLbl = ['#121214', '#231A15', '#1E4E8C', '#7C1D1A', '#E63950'].includes(lblBg);
-      const txtCol = isDarkLbl ? '#FAF7F2' : '#1A1816';
-      const isWide = b.shape === 'square' || b.shape === 'flask';
-      const bodyW = isWide ? 36 : 28;
-      const bodyX = (60 - bodyW) / 2;
-      const bodyH = b.shape === 'tall' ? 74 : 66;
-      const bodyY = 112 - bodyH;
-      return `
-        <svg viewBox="0 0 60 116" class="w-12 sm:w-14 h-24 sm:h-28 overflow-visible">
-          <defs>
-            <linearGradient id="sh_${l.id}" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32"/>
-              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.06"/>
-              <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
-            </linearGradient>
-          </defs>
-          <!-- Cap & Neck -->
-          <rect x="24" y="10" width="12" height="10" rx="2" fill="${cap}"/>
-          <path d="M25 20 L25 34 Q25 40 ${bodyX} ${bodyY + 8} L${bodyX + bodyW} ${bodyY + 8} Q35 40 35 34 L35 20 Z" fill="${glass}" opacity="0.92"/>
-          <!-- Body + Liquid -->
-          <rect x="${bodyX}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="${isWide ? 4 : 8}" fill="${glass}" opacity="0.94"/>
-          <rect x="${bodyX + 2}" y="${bodyY + 8}" width="${bodyW - 4}" height="${bodyH - 12}" rx="${isWide ? 3 : 6}" fill="${liq}" opacity="0.65"/>
-          <!-- Label -->
-          <rect x="${bodyX + 3}" y="${bodyY + 18}" width="${bodyW - 6}" height="28" rx="2.5" fill="${lblBg}" stroke="${l.accent}" stroke-width="1"/>
-          <text x="30" y="${bodyY + 35}" text-anchor="middle" font-size="6.2" font-weight="700" font-family="Inter, sans-serif" fill="${txtCol}">${(l.shortName || l.name).slice(0, 9).toUpperCase()}</text>
-          <!-- Specular sheen -->
-          <rect x="${bodyX}" y="${bodyY}" width="${bodyW}" height="${bodyH}" rx="${isWide ? 4 : 8}" fill="url(#sh_${l.id})"/>
-          <line x1="${bodyX + 5}" y1="${bodyY + 6}" x2="${bodyX + 5}" y2="${bodyY + bodyH - 8}" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
-        </svg>`;
-    }
-
     function renderMyBarShelf(ownedLiq) {
       const box = document.getElementById('myBarShelfBottles');
       const cnt = document.getElementById('shelfCountBadge');
       if (!box) return;
       const owned = LIQUEURS.filter(l => ownedLiq.has(l.id));
+      refreshShelf(owned);
       if (cnt) {
         const n = owned.length;
-        cnt.textContent = `${n} ${n === 1 ? 'бутылка' : (n >= 2 && n <= 4 ? 'бутылки' : 'бутылок')}`;
+        cnt.textContent = state.myBar.demo ? 'Пример · 5' : 'На полке · ' + n;
       }
       if (!owned.length) {
         box.innerHTML = `<div class="w-full text-center py-6 text-xs text-[#C7B9A6]">Полка пока пуста — отметьте бутылки ниже, и они появятся на витрине с подсветкой.</div>`;
         return;
       }
       box.innerHTML = owned.map(l => `
-        <button type="button" data-open-detail="${l.id}" title="Открыть обзор ${l.name}" class="shelf-bottle-btn flex flex-col items-center gap-1 shrink-0 group">
+        <button type="button" data-stock="${l.id}" title="Остаток и рецепты · ${l.name}" class="shelf-bottle-btn flex flex-col items-center gap-1 shrink-0 group">
           <div class="relative">
             <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-10 h-2.5 rounded-full blur-md opacity-70" style="background:${l.accent};"></div>
-            ${buildShelfBottleSVG(l)}
+            <img src="${l.bottleImg || l.img}" alt="" />
           </div>
           <span class="text-[10px] font-medium text-[#EBDCC8] group-hover:text-white truncate max-w-[66px]">${l.shortName}</span>
         </button>`).join('');
@@ -1483,7 +1454,7 @@ function renderQuickPicker() {
       }
       out = out.replace(
         '<span>Повторить налив ↻</span>',
-        `<span>Шаг 1 → ${totalSteps} (налив ${Math.round(ratio * 100)}%) ↻</span>`
+        `<span>Шаг ${curStep} из ${totalSteps} (налив ${Math.round(ratio * 100)}%) ↻</span>`
       );
       return out;
     }
@@ -1807,7 +1778,7 @@ function renderQuickPicker() {
     window.addEventListener('atlas-ready', () => {
       // Restore Speakeasy preference
       try {
-        if (localStorage.getItem(THEME_KEY) === '1') applySpeakeasyTheme(true, false);
+        if (localStorage.getItem(THEME_KEY) !== '0') applySpeakeasyTheme(true, false);
       } catch (e) {}
 
       const themeBtn = document.getElementById('themeToggleBtn');
