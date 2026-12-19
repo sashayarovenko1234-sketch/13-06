@@ -1015,3 +1015,29 @@ html.speakeasy-mode .atlas-recipe-link { border-color: #574e43; }
   .atlas-header-row { padding-inline: 9px; gap: 6px; }
   .atlas-bar-label { display: none; }
 }
+
+/* Keep both controls reachable while scrolling a long recipe. */
+.recipe-actions { position: sticky; top: 0; height: 64px; z-index: 5; background: inherit; display: flex; align-items: center; padding: 0 120px 0 18px; }
+#shareCocktailBtn { right: 64px; }
+@media (max-width: 639px) {
+  .atlas-featured-label strong { font-size: clamp(22px, 7vw, 28px); }
+  #myBarSummaryStats { gap: 6px; }
+  #myBarSummaryStats > div { padding: 10px 6px; overflow-wrap: anywhere; }
+  #myBarSummaryStats .font-serif-ed { font-size: clamp(21px, 6vw, 28px); }
+  #cocktailModalBody :is(#stepPrevBtn, #stepNextBtn, #servMinusBtn, #servPlusBtn, [data-serv-set], [data-unit-set]) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+#cocktailModalBody { background: inherit; overflow-wrap: anywhere; }
+.recipe-actions strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.recipe-actions button { top: 10px; width: 44px; height: 44px; }
+@media (max-width: 639px) {
+  .serving-controls { display: grid; grid-template-columns: repeat(5, 1fr); justify-items: center; width: 100%; gap: 2px; }
+  #servMinusBtn { grid-column: 2; }
+  #cocktailModalBody .flex:has(> div > [data-unit-set]),
+  #cocktailModalBody .flex:has(> div > #stepPrevBtn) { flex-wrap: wrap; }
+  #cocktailModalBody .flex:has(> [data-unit-set]) { flex-wrap: wrap; }
+  #copyRecipeListBtn { min-height: 44px; }
+  #cocktailModalBody > .space-y-5 { padding-inline: 14px; }
+}

@@ -1,14 +1,16 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v31';
+const CACHE_NAME = CACHE_PREFIX + 'v32';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './css/styles.css?v=30',
+  './js/three-studio.js',
+  './js/vendor/three.module.min.js',
+  './css/styles.css?v=32',
   './data/catalog.json',
   './data/expansion.json?v=30',
-  './js/app.js?v=31',
-  './js/bar-tools.js?v=31',
+  './js/app.js?v=32',
+  './js/bar-tools.js?v=32',
   './js/vendor/chart-4.4.1.min.js',
   './js/vendor/atlas-icons.min.js',
   './assets/fonts/inter-cyrillic.woff2',
@@ -37,9 +39,70 @@ const CORE_ASSETS = [
   './assets/jagermeister_back.webp'
 ];
 
+// Missing artwork must never block an update of the app shell.
+const EXTRA_IMAGES = [
+  './assets/bottle_absolut-vodka.webp',
+  './assets/bottle_aperol.webp',
+  './assets/bottle_baileys.webp',
+  './assets/bottle_beefeater-gin.webp',
+  './assets/bottle_bols-cassis.webp',
+  './assets/bottle_bols-triple-sec.webp',
+  './assets/bottle_campari.webp',
+  './assets/bottle_cointreau.webp',
+  './assets/bottle_espolon-blanco.webp',
+  './assets/bottle_havana-club-3.webp',
+  './assets/bottle_jack-daniels.webp',
+  './assets/bottle_jim-beam-apple.webp',
+  './assets/bottle_jim-beam-bourbon.webp',
+  './assets/bottle_jim-beam-honey.webp',
+  './assets/bottle_martini-rosso.webp',
+  './assets/bottle_olmeca-gold.webp',
+  './assets/bottle_olmeca-silver.webp',
+  './assets/bottle_passoa.webp',
+  './assets/img_0.webp',
+  './assets/img_1.webp',
+  './assets/img_10.webp',
+  './assets/img_11.webp',
+  './assets/img_12.webp',
+  './assets/img_13.webp',
+  './assets/img_14.webp',
+  './assets/img_15.webp',
+  './assets/img_16.webp',
+  './assets/img_17.webp',
+  './assets/img_18.webp',
+  './assets/img_19.webp',
+  './assets/img_2.webp',
+  './assets/img_20.webp',
+  './assets/img_21.webp',
+  './assets/img_22.webp',
+  './assets/img_23.webp',
+  './assets/img_24.webp',
+  './assets/img_25.webp',
+  './assets/img_26.webp',
+  './assets/img_27.webp',
+  './assets/img_3.webp',
+  './assets/img_4.webp',
+  './assets/img_5.webp',
+  './assets/img_6.webp',
+  './assets/img_7.webp',
+  './assets/img_8.webp',
+  './assets/img_9.webp',
+  './assets/img_s6_campari.webp',
+  './assets/img_s6_gin.webp',
+  './assets/img_s6_manhattan.webp',
+  './assets/img_s6_martini.webp',
+  './assets/img_s6_mojito.webp',
+  './assets/img_s6_negroni.webp',
+  './assets/img_s6_rum.webp',
+  './assets/img_s6_vermouth.webp',
+];
+
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async cache => {
+      await cache.addAll(CORE_ASSETS);
+      await Promise.allSettled(EXTRA_IMAGES.map(url => cache.add(url)));
+    }).then(() => self.skipWaiting())
   );
 });
 

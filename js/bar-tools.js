@@ -689,20 +689,23 @@ function renderQuickPicker() {
 
     function renderCocktailModalContent(c, servings, activeStep) {
       const totalSteps = c.steps.length;
-      const curStep = (typeof activeStep === 'number' && activeStep >= 1 && activeStep <= totalSteps) ? activeStep : totalSteps;
+      const curStep = (typeof activeStep === 'number' && activeStep >= 1 && activeStep <= totalSteps) ? activeStep : 1;
       const badgeColor = c.mainLiqueur === 'multi' ? '#1A1816' : getLiqueur(c.mainLiqueur).accent;
       const calc = calcCocktailCostAndVolume(c, servings);
       const volText = calc.totalMl >= 1000 ? `${(calc.totalMl / 1000).toFixed(2)} л` : `${calc.totalMl} мл`;
 
       document.getElementById('cocktailModalBody').innerHTML = `
-        <div class="relative aspect-[16/10] bg-[#EFE9DF]">
-          <img loading="lazy" decoding="async" src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}" class="w-full h-full object-cover" />
+        <div class="recipe-actions">
+          <strong>${c.name}</strong>
           <button type="button" id="shareCocktailBtn" aria-label="Поделиться ссылкой на коктейль" title="Поделиться рецептом" class="absolute top-3 right-14 w-10 h-10 rounded-full bg-[#1A1816]/75 text-white flex items-center justify-center hover:bg-[#1A1816] backdrop-blur-sm">
             <i data-lucide="share-2" class="w-4 h-4"></i>
           </button>
           <button type="button" id="closeCocktailModalBtn" aria-label="Закрыть рецепт" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-[#1A1816]/80 text-white flex items-center justify-center">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
+        </div>
+        <div class="relative aspect-[16/10] bg-[#EFE9DF]">
+          <img loading="lazy" decoding="async" src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}" class="w-full h-full object-cover" />
           <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:${badgeColor};">${c.status}${c.editorialImage ? ' · иллюстрация подачи' : ''}</span>
         </div>
         <div class="p-5 sm:p-7 space-y-5">
@@ -728,13 +731,13 @@ function renderQuickPicker() {
           <div class="p-4 rounded-2xl bg-white border border-[#E5DDD0] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs uppercase tracking-wider font-semibold text-[#6B655E]">Калькулятор порций и стоимости</div>
-              <div class="flex items-center gap-1">
+              <div class="serving-controls flex items-center gap-1">
                 ${[1, 2, 4, 6, 8].map(n => `
                   <button type="button" data-serv-set="${n}" class="w-8 h-8 rounded-full text-xs font-semibold transition-colors ${servings === n ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46] hover:bg-[#E5DDD0]'}">${n}</button>
                 `).join('')}
-                <button type="button" id="servMinusBtn" class="w-8 h-8 rounded-full border border-[#D7CEC0] text-xs font-bold hover:border-[#1A1816]">−</button>
-                <span class="w-7 text-center text-xs font-bold">${servings}</span>
-                <button type="button" id="servPlusBtn" class="w-8 h-8 rounded-full border border-[#D7CEC0] text-xs font-bold hover:border-[#1A1816]">+</button>
+                <button type="button" id="servMinusBtn" aria-label="Уменьшить число порций" class="w-8 h-8 rounded-full border border-[#D7CEC0] text-xs font-bold hover:border-[#1A1816]">−</button>
+                <span aria-live="polite" class="w-7 text-center text-xs font-bold">${servings}</span>
+                <button type="button" id="servPlusBtn" aria-label="Увеличить число порций" class="w-8 h-8 rounded-full border border-[#D7CEC0] text-xs font-bold hover:border-[#1A1816]">+</button>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2 pt-1">
@@ -757,7 +760,7 @@ function renderQuickPicker() {
           ${c.multiNote ? `<div class="p-3.5 rounded-xl bg-[#FBF5E6] border border-[#E7D3A3] text-xs text-[#5C4516]"><b>Почему сочетание работает:</b> ${c.multiNote}</div>` : ''}
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-xs uppercase tracking-wider font-semibold text-[#6B655E]">Ингредиенты на ${servings} ${servings === 1 ? 'порцию' : (servings < 5 ? 'порции' : 'порций')}</div>
+              <div class="text-xs uppercase tracking-wider font-semibold text-[#6B655E]">Ингредиенты на ${servings} ${servings % 10 === 1 && servings !== 11 ? 'порцию' : (servings < 5 || servings > 21 ? 'порции' : 'порций')}</div>
               <div class="flex items-center gap-1">
                 <button type="button" data-unit-set="ml" class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${(state.unitMode||'ml')==='ml' ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]'}">мл</button>
                 <button type="button" data-unit-set="oz" class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${state.unitMode==='oz' ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]'}">oz</button>

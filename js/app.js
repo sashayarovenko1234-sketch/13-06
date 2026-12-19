@@ -107,12 +107,12 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     let currentModalCocktailId = null;
     let cocktailReturnFocus = null;
 
-    function updateUrlHash(hashStr) {
+    function updateUrlHash(hashStr, entry = null) {
       if (isApplyingHash) return;
       const target = hashStr.startsWith('#') ? hashStr : '#' + hashStr;
       if (window.location.hash !== target) {
         try {
-          history.pushState(null, '', target);
+          history.pushState(entry, '', target);
         } catch (e) {
           window.location.hash = target;
         }
@@ -192,6 +192,12 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     function applyHashRoute(isInitial = false) {
       if (!window.__ATLAS_READY__) return;
       const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      // Returning from a recipe should keep filters, focus and scroll position.
+      const parent = state.view === 'detail' ? 'liqueur/' + state.detailId : state.view;
+      if (currentModalCocktailId && (raw === parent || (!raw && parent === 'home'))) {
+        closeCocktailModal({ skipHash: true });
+        return;
+      }
       isApplyingHash = true;
       try {
         if (!raw || raw === 'home' || raw === 'home-collection') {
@@ -984,15 +990,20 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       renderCocktailModalContent(c, 1);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      modal.firstElementChild.scrollTop = 0;
       document.body.classList.add('cocktail-modal-open');
       document.getElementById('closeCocktailModalBtn')?.focus({ preventScroll: true });
       if (!opts.skipHash) {
-        updateUrlHash('#cocktail/' + c.id);
+        updateUrlHash('#cocktail/' + c.id, { atlasRecipe: c.id });
       }
     }
 
     function closeCocktailModal(opts = {}) {
       const modal = document.getElementById('cocktailModal');
+      if (!opts.skipHash && currentModalCocktailId && history.state?.atlasRecipe === currentModalCocktailId) {
+        history.back();
+        return;
+      }
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       const closedId = currentModalCocktailId;
@@ -1011,7 +1022,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       cocktailReturnFocus = null;
       if (wasOpen && !opts.skipHash && window.location.hash.startsWith('#cocktail/')) {
         const backHash = state.view === 'detail' && state.detailId ? '#liqueur/' + state.detailId : '#' + (state.view || 'cocktails');
-        updateUrlHash(backHash);
+        history.replaceState(null, '', backHash);
       }
     }
 
