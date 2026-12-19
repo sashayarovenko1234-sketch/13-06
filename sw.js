@@ -1,20 +1,21 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v33';
+const CACHE_NAME = CACHE_PREFIX + 'v34';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './js/night.js?v=33',
-  './css/night.css?v=33',
-  './assets/tabs.webp',
+  './js/night.js?v=34',
+  './css/night.css?v=34',
+  './assets/stone.webp',
+  './assets/negroni.webp',
   './assets/midnight.webp',
   './js/three-studio.js',
   './js/vendor/three.module.min.js',
-  './css/styles.css?v=33',
+  './css/styles.css?v=34',
   './data/catalog.json',
   './data/expansion.json?v=30',
-  './js/app.js?v=33',
-  './js/bar-tools.js?v=33',
+  './js/app.js?v=34',
+  './js/bar-tools.js?v=34',
   './js/vendor/chart-4.4.1.min.js',
   './js/vendor/atlas-icons.min.js',
   './assets/fonts/inter-cyrillic.woff2',

@@ -2,22 +2,7 @@
 html.speakeasy-mode { --brass:#e9c38b; --edge:#483729; --surface:#211b17; color-scheme:dark; }
 html.speakeasy-mode body { background:#100e0d; color:#fff1dc; }
 html.speakeasy-mode .glass-nav { background:#16120ff2!important; border-color:var(--edge)!important; }
-.atlas-brand>span:first-child { border:1px solid #ba8c52; color:#f4cd94!important; background:radial-gradient(#493222,#120d09)!important; }
-.atlas-wordmark { color:var(--brass); }
-#view-home>*+* { margin-top:22px; }
-.night-cover {
- position:relative; isolation:isolate; overflow:hidden; padding:clamp(18px,5vw,68px);
- border-radius:24px; border:1px solid #775030; color:#fff5e3;
- background:#140b05; min-height:clamp(224px,61vw,435px);
- display:flex; flex-direction:column; align-items:flex-start; justify-content:center;
-}
-.night-cover:before { content:""; position:absolute; inset:0; z-index:-1;
- background:linear-gradient(90deg,#090604cf,transparent 71%),url('../assets/midnight.webp') center 53%/cover; }
-.night-cover p { font:600 clamp(9px,2.4vw,12px) Inter,sans-serif; letter-spacing:.14em; color:#f4c27d; }
-.night-cover h1 { font-size:clamp(42px,12vw,100px); line-height:1; letter-spacing:-.045em; margin:9px 0; }
-.night-cover div { font-size:clamp(12px,3vw,16px); line-height:1.55; color:#f2dec7; }
 .gold { background:linear-gradient(120deg,#f9dfae,#d9a362); color:#251607; border-radius:24px; min-height:44px; padding:0 20px; font-size:13px; font-weight:650; }
-.night-cover .gold { margin-top:20px; }
 .night-search,#drinkOrder,#stock input { display:flex; align-items:center; gap:10px; min-height:50px; border:1px solid var(--edge); border-radius:16px; padding:0 15px; background:var(--surface); color:inherit; }
 .night-search svg { width:20px; color:var(--brass); }
 .night-search input { background:transparent!important; color:inherit; min-width:0; width:100%; outline:none; }
@@ -38,8 +23,6 @@ html.speakeasy-mode .glass-nav { background:#16120ff2!important; border-color:va
 html.speakeasy-mode .atlas-bottle-tile { background:radial-gradient(ellipse at 50% 56%,#75583d,#2e2119 65%,#191511); }
 html.speakeasy-mode .atlas-bottle-proof { background:#18120daa; color:#ffdfab; }
 html.speakeasy-mode .cat-pill[aria-pressed=true] { background:#eac48b!important; color:#251709!important; }
-#homeLiqueurGrid { display:flex; overflow:auto; scroll-snap-type:x mandatory; scrollbar-width:thin; padding-bottom:9px; }
-#homeLiqueurGrid article { flex:0 0 clamp(146px,43vw,216px); scroll-snap-align:start; }
 #homeShelf { width:100%; text-align:left; padding:22px; color:#f9ddaf; font-family:'Cormorant Garamond',serif; }
 #homeShelf div { display:flex; justify-content:space-evenly; padding-top:14px; border-bottom:4px solid #bc8447; box-shadow:0 6px 6px -4px #ffc17a; }
 #homeShelf img { width:16%; height:120px; object-fit:contain; }
@@ -55,22 +38,6 @@ html.speakeasy-mode .cat-pill[aria-pressed=true] { background:#eac48b!important;
 #stock input { width:130px; }
 #stock meter { width:100%; accent-color:var(--brass); }
 .stock-link { color:var(--brass); min-height:44px; margin-right:12px; }
-@media(max-width:1023px) {
- body>nav.glass-nav { margin:0 6px max(6px,var(--safe-bottom)); border-radius:23px; border:1px solid var(--edge); padding:3px 0!important; box-shadow:0 8px 32px #0005; }
- .tab-btn-mobile>svg,.tab-dot { display:none!important; }
- .tab-btn-mobile:before { content:""; display:block; width:34px; height:34px; background:url('../assets/tabs.webp') 0 0/300% 200%; border-radius:10px; transition:transform .28s; }
- .tab-btn-mobile:nth-child(2):before { background-position:50% 0; }
- .tab-btn-mobile:nth-child(3):before { background-position:100% 0; }
- .tab-btn-mobile:nth-child(4):before { background-position:0 100%; }
- .tab-btn-mobile:nth-child(5):before { background-position:50% 100%; }
- .tab-btn-mobile:nth-child(6):before { background-position:100% 100%; }
- .tab-btn-mobile.active:before { transform:translateY(-3px) scale(1.13); filter:drop-shadow(0 3px 6px #ffba634a); }
- .tab-btn-mobile.active { color:var(--brass)!important; }
- .tab-btn-mobile span { font-size:clamp(9px,2.6vw,11px); }
-}
-@media(min-width:750px) {
- .night-cover:before { background-size:100% 100%,auto 155%; background-position:center,right 55%; background-repeat:no-repeat; }
-}
 @media(prefers-reduced-motion:no-preference) {
  .night-cover:before { animation:night-focus 1.4s ease-out; }
  @keyframes night-focus { from { transform:scale(1.07); opacity:.5; } }
@@ -84,7 +51,6 @@ html.speakeasy-mode .cat-pill[aria-pressed=true] { background:#eac48b!important;
 @media(prefers-reduced-motion:reduce) {
  *,*:before,*:after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
 }
-html.speakeasy-mode .atlas-brand>span:first-child { color:#ffd797!important; }
 html.speakeasy-mode .winelab-stage {
  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--drink-accent),#96774c 46%),#191411 73%)!important;
 }
@@ -97,3 +63,84 @@ html.speakeasy-mode .winelab-stage {
 ::view-transition-old(bottle),::view-transition-new(bottle) { object-fit:contain; height:100%; }
 .flying-bottle { position:fixed; z-index:60; top:-55px; left:-31px; width:62px; height:110px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 6px 12px #bc8743); }
 #myBarShelfBottles .shelf-bottle-btn:focus-visible { outline:2px solid #efcd92; }
+
+/* Ivory edition */
+:root { --paper:#fbf8f3; --ink:#201710; --rule:#b6ab9f; --brass:#432d1f; --surface:#fffdf9; }
+html.speakeasy-mode { --paper:#151210; --rule:#655647; }
+html:not(.speakeasy-mode) body { background:var(--paper); color:var(--ink); }
+#atlasHeader, .mobile-dock { background:var(--paper)!important; border-color:var(--rule); }
+.atlas-brand .atlas-wordmark { font-size:clamp(17px,4.9vw,24px); font-weight:700; letter-spacing:.14em; }
+#atlasHeader #themeToggleBtn,#atlasHeader #quickMyBarTopBtn {
+ width:44px; height:44px; padding:0; justify-content:center; border:0!important;
+ color:inherit!important; background:transparent!important; position:relative;
+}
+#myBarHeaderCount { position:absolute; font-size:11px; top:17px; line-height:15px; }
+#atlasHeader .atlas-header-row { height:clamp(48px,12vw,66px); }
+main:has(#view-home.active) { padding-top:0; }
+#view-home { --gutter:16px; }
+#view-home>* { margin-top:0; }
+.night-cover {
+ position:relative; isolation:isolate; overflow:hidden; padding-left:5.25%;
+ width:calc(100% + 2 * var(--gutter)); margin-inline:calc(-1 * var(--gutter)); aspect-ratio:1.9; display:flex; flex-direction:column;
+ align-items:flex-start; justify-content:center; color:#24150c; background:#f6e1ca;
+}
+.night-cover:before { content:""; position:absolute; inset:0; z-index:-1; background:center/cover url('../assets/negroni.webp'); }
+.speakeasy-mode .night-cover { color:#fff6e3; background:#16120f; }
+.speakeasy-mode .night-cover:before { background-image:url('../assets/midnight.webp'); }
+.night-cover p { font-size:clamp(9px,2.4vw,14px); font-weight:500; letter-spacing:.28em; }
+.night-cover h1 { font-size:clamp(46px,13.4vw,118px); font-weight:600; line-height:1; letter-spacing:-.04em; margin:2% 0 3%; }
+.cover-link,#allDrinks { display:inline-flex; align-items:center; gap:9px; font-size:clamp(14px,3.55vw,19px); }
+.cover-link { padding:8px 0 3px; border-bottom:1px solid; }
+#view-home>.night-search { background:transparent; min-height:clamp(50px,12vw,72px); border:0; border-radius:0; padding:0 6px; border-bottom:1px solid var(--rule); }
+#discover::placeholder { color:inherit; opacity:.65; }
+#view-home>.night-search:focus-within { border-color:currentColor; }
+#view-home #home-collection { margin-top:clamp(14px,4vw,34px); }
+#home-collection>* { margin-top:0; }
+.collection-heading { display:flex; align-items:center; justify-content:space-between; }
+#homeCollectionTitle { font-size:clamp(32px,8.7vw,56px); letter-spacing:-.035em; }
+#allDrinks { min-height:44px; }
+#home-collection [data-categories] { border-bottom:1px solid var(--rule); gap:0; margin:4px 0 16px; }
+#home-collection .cat-pill { background:transparent!important; color:inherit!important; padding:0 4.3%; height:44px; font-size:clamp(13px,3.48vw,17px); font-weight:400; }
+#home-collection .cat-pill[aria-pressed=true] { box-shadow:inset 0 -2px currentColor; }
+#homeLiqueurGrid,#catalogGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 12px; }
+.atlas-drink-card { position:relative; }
+.atlas-bottle-tile { height:auto; aspect-ratio:.875; background:linear-gradient(#fff9f437,#fff9f437),url('../assets/stone.webp') center top/100% 106%; }
+.atlas-bottle-tile:before { content:''; position:absolute; bottom:9%; left:-8%; width:78%; height:6%; background:radial-gradient(ellipse,#57260970,transparent 68%); transform:rotate(5deg); }
+.atlas-bottle-tile img { height:86%; max-height:none; top:5%; filter:drop-shadow(-4px 4px 3px #44241130); }
+.atlas-drink-card-copy { padding:8px 0 0; gap:4px; }
+.atlas-drink-card-copy h3 { font-weight:600; font-size:clamp(21px,5.75vw,32px); }
+.atlas-drink-card-copy p { font-size:clamp(12px,3vw,15px); opacity:.8; }
+.save-drink { position:absolute; top:0; right:0; width:44px; height:44px; display:grid; place-items:center; }
+.save-drink svg { width:20px; stroke:currentColor; stroke-width:1.35; fill:none; }
+.save-drink[aria-pressed=true] svg { stroke:#992c21; fill:#be3927; }
+#view-home #homePicks,#view-home #homeShelf,#view-home #homeShelf+div { margin-top:32px; }
+#homeShelf { background:var(--surface); color:inherit; border:1px solid var(--edge); border-radius:4px; }
+#homeShelf div { box-shadow:none; border-color:var(--rule); border-width:1px; }
+html:not(.speakeasy-mode) .winelab-stage { background:url('../assets/stone.webp') center/cover; }
+.winelab-ribbon-bg { display:none; }
+.card-ed,.night-recipe,#stock,.bar-shelf-stage { border-radius:8px; box-shadow:none; }
+#view-home .night-recipe { border-radius:0; padding:12px 0; border-width:1px 0; background:none; }
+#view-home .night-recipe img { border-radius:0; }
+#view-home #matches { margin-top:10px; }
+@media(min-width:640px) {
+ #view-home { --gutter:24px; }
+ #homeLiqueurGrid,#catalogGrid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+ .night-cover { max-height:550px; }
+}
+@media(max-width:1023px) {
+ .mobile-dock { display:grid; grid-template-columns:repeat(4,1fr); padding-bottom:var(--safe-bottom); border-top:1px solid var(--rule); }
+ .mobile-dock .tab-btn-mobile { display:grid; justify-items:center; align-content:center; gap:4px; height:64px; font-size:12px; color:inherit; }
+ .mobile-dock svg { width:23px; height:23px; fill:none; stroke:currentColor; stroke-linejoin:round; stroke-width:1.25; }
+ .mobile-dock .active { font-weight:650; }
+ .mobile-dock .active svg { stroke-width:1.9; }
+}
+@media(min-width:1024px) and (max-width:1180px) { .atlas-brand .atlas-wordmark { font-size:19px; } }
+@media(max-width:639px) {
+ #home-collection .cat-pill { flex:0 0 20%; padding:0 2px; min-width:0; font-size:clamp(12px,3.55vw,16px); }
+ #home-collection .cat-pill:nth-child(n+6) { flex-basis:auto; padding-inline:16px; }
+ #home-collection [data-categories] { scroll-snap-type:x proximity; }
+ #home-collection .cat-pill { scroll-snap-align:start; }
+}
+@media(min-width:640px) {
+ #home-collection .cat-pill { flex:1 0 auto; padding:0 14px; }
+}

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <script>try { if (localStorage.getItem('liqueur_atlas_speakeasy_v1') !== '0') document.documentElement.classList.add('speakeasy-mode') } catch {}</script>
+  <script>try { if (localStorage.getItem('liqueur_atlas_speakeasy_v1') === '1') document.documentElement.classList.add('speakeasy-mode') } catch {}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LIQUEUR ATLAS — Мобильная энциклопедия напитков</title>
@@ -24,8 +24,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%231A1816'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' fill='%23FAF7F2'%3EL%3C/text%3E%3C/svg%3E" />
   <script defer src="./js/vendor/chart-4.4.1.min.js"></script>
   <script defer src="./js/vendor/atlas-icons.min.js"></script>
-  <link rel="stylesheet" href="./css/styles.css?v=33" />
-  <link rel="stylesheet" href="./css/night.css?v=33">
+  <link rel="stylesheet" href="./css/styles.css?v=34" />
+  <link rel="stylesheet" href="./css/night.css?v=34">
 </head>
 <body class="antialiased selection:bg-[#E5DDD0] selection:text-[#1A1816]">
   <canvas id="webglAmbientCanvas" aria-hidden="true"></canvas>
@@ -36,11 +36,7 @@
   <header id="atlasHeader" class="glass-nav sticky top-0 z-40 border-b border-[#E5DDD0]" style="padding-top: var(--safe-top);">
     <div class="atlas-header-row max-w-6xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-3">
       <button type="button" data-nav="home" class="atlas-brand flex items-center gap-2.5 text-left group shrink-0">
-        <span class="w-8 h-8 rounded-full bg-[#1A1816] text-[#FAF7F2] flex items-center justify-center font-serif-ed text-lg font-semibold tracking-tight shrink-0">L</span>
-        <div class="whitespace-nowrap">
-          <div class="atlas-wordmark font-serif-ed text-xl sm:text-2xl font-semibold tracking-[0.06em] leading-none">LIQUEUR ATLAS</div>
-          <div class="text-[10px] uppercase tracking-[0.16em] text-[#6B655E] hidden xl:block mt-0.5">Цифровой журнал · 30 напитков</div>
-        </div>
+        <span class="atlas-wordmark font-serif-ed">LIQUEUR ATLAS</span>
       </button>
 
       <!-- Desktop Navigation -->
@@ -55,13 +51,11 @@
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button type="button" id="themeToggleBtn" aria-label="Переключить вечерний режим Speakeasy" title="Переключить вечерний режим Speakeasy" class="px-2.5 py-1.5 rounded-full border border-[#D7CEC0] bg-white/85 text-xs font-medium hover:border-[#1A1816] transition-colors flex items-center gap-1.5 whitespace-nowrap">
-          <i id="themeToggleIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
-          <span id="themeToggleLabel" class="hidden sm:inline">Speakeasy</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg>
         </button>
         <button type="button" id="quickMyBarTopBtn" aria-label="Мой бар" data-nav="mybar" class="px-3 py-1.5 rounded-full border border-[#1A1816] bg-[#1A1816] text-[#FAF7F2] text-xs font-medium hover:bg-[#332F2B] transition-colors flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
-          <span class="atlas-bar-label">Мой бар</span>
-          <span id="myBarHeaderCount" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] font-semibold">0/30</span>
+          <svg width="25" height="27" viewBox="0 0 25 27" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M4 7h17l2 18H2zM8 9V6a4.5 4.5 0 0 1 9 0v3"/></svg>
+          <span id="myBarHeaderCount">0</span>
         </button>
         <button type="button" id="quickCompareTopBtn" data-nav="compare" class="hidden xl:flex px-3 py-1.5 rounded-full border border-[#1A1816] text-xs font-medium hover:bg-[#1A1816] hover:text-[#FAF7F2] transition-colors items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
@@ -76,20 +70,19 @@
     <!-- ==================== SECTION 1: HOME ==================== -->
     <section id="view-home" class="view-section active space-y-10 sm:space-y-14">
       <div class="night-cover">
-        <p>✦ &nbsp; ВЫБОР БАРМЕНА</p>
+        <p>КОКТЕЙЛЬ ДНЯ</p>
         <h1 class="font-serif-ed">Negroni</h1>
-        <div>Джин · Кампари<br>Красный вермут</div>
-        <button class="gold" data-open-cocktail="negroni-classic">Рецепт &nbsp; ›</button>
+        <button class="cover-link" data-open-cocktail="negroni-classic">Рецепт <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg></button>
       </div>
       <label class="night-search"><i data-lucide="search"></i><input id="discover" type="search" aria-label="Поиск по атласу" placeholder="Поиск по атласу"></label>
       <div id="matches" hidden></div>
-      <div id="homePicks"></div>
       <div id="home-collection" class="space-y-4" aria-labelledby="homeCollectionTitle">
-        <h2 id="homeCollectionTitle" tabindex="-1" class="font-serif-ed text-3xl sm:text-4xl font-semibold">Коллекция</h2>
+        <div class="collection-heading"><h2 id="homeCollectionTitle" tabindex="-1" class="font-serif-ed text-3xl sm:text-4xl font-semibold">Коллекция</h2><button id="allDrinks">Все 30 <svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M0 8h19M12 1l7 7-7 7"/></svg></button></div>
         <div class="flex flex-wrap gap-2" data-categories="cat-filter"></div>
         <div id="homeLiqueurGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
       </div>
 
+      <div id="homePicks"></div>
       <button id="homeShelf" data-nav="mybar" class="bar-shelf-stage"></button>
       <!-- Quick Editorial Cards -->
       <div class="grid sm:grid-cols-3 gap-4">
@@ -134,7 +127,7 @@
 
         </div>
       <div class="catalog-tools"><label class="night-search"><i data-lucide="search"></i><input id="drinkSearch" type="search" placeholder="Название, страна или тип" aria-label="Найти напиток"></label>
-        <select id="drinkOrder" aria-label="Сортировка"><option value="">По умолчанию</option><option value="az">По названию</option><option value="light">Сначала лёгкие</option><option value="strong">Сначала крепкие</option><option value="bar">Только мой бар</option></select></div>
+        <select id="drinkOrder" aria-label="Сортировка"><option value="">По умолчанию</option><option value="az">По названию</option><option value="light">Сначала лёгкие</option><option value="strong">Сначала крепкие</option><option value="saved">Избранное</option><option value="bar">Только мой бар</option></select></div>
       <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
@@ -659,40 +652,11 @@
 
   </main>
 
-  <!-- MOBILE BOTTOM TAB BAR (iPhone 15 Pro Max optimized) -->
-  <nav aria-label="Навигация на телефоне" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-[#E5DDD0]" style="padding-bottom: var(--safe-bottom);">
-    <div class="grid grid-cols-6 h-16 max-w-lg mx-auto">
-      <button type="button" data-nav="home" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="home" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Главная</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-      <button type="button" data-nav="catalog" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="book-open" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Напитки</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-      <button type="button" data-nav="compare" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Сравнить</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-      <button type="button" data-nav="cocktails" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="wine" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Коктейли</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-      <button type="button" data-nav="prices" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="tag" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Цены</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-      <button type="button" data-nav="guide" class="tab-btn-mobile flex flex-col items-center justify-center gap-0.5 text-[#7A736B]">
-        <i data-lucide="compass" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">Гид</span>
-        <span class="tab-dot w-1 h-1 rounded-full bg-[#1A1816]"></span>
-      </button>
-    </div>
+  <nav aria-label="Навигация на телефоне" class="mobile-dock lg:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav">
+    <button data-nav="home" class="tab-btn-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 2l9 8v12h-7v-8h-4v8H3Z"/></svg>Главная</button>
+    <button data-nav="catalog" class="tab-btn-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h4v6l2 4v10H2V12l2-4ZM15 4h4v6l2 4v8h-8v-8l2-4Z"/></svg>Напитки</button>
+    <button data-nav="cocktails" class="tab-btn-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20L12 14ZM12 14v8m-6 0h12M6 7h12"/></svg>Коктейли</button>
+    <button data-nav="mybar" class="tab-btn-mobile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 22h22M3 22V10h4v12M9 22V3h4v19M18 22 15 7l4-1 3 15Z"/></svg>Мой бар</button>
   </nav>
 
   <!-- COCKTAIL RECIPE MODAL -->
@@ -882,8 +846,8 @@
     </div>
   </div>
 
-  <script src="./js/app.js?v=33"></script>
-  <script src="./js/bar-tools.js?v=33"></script>
-  <script src="./js/night.js?v=33"></script>
+  <script src="./js/app.js?v=34"></script>
+  <script src="./js/bar-tools.js?v=34"></script>
+  <script src="./js/night.js?v=34"></script>
 </body>
 </html>

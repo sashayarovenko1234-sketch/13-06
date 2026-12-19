@@ -7,7 +7,7 @@ function paintCatalog(list) {
   const q = normalizeText(nightEl('drinkSearch').value);
   const mode = nightEl('drinkOrder').value;
   const items = list.filter(l => drinkWords(l).includes(q) &&
-    (mode !== 'bar' || state.myBar.liqueurs.includes(l.id)));
+    (mode !== 'saved' || savedDrinks.has(l.id)) && (mode !== 'bar' || state.myBar.liqueurs.includes(l.id)));
   if (mode === 'az') items.sort((a,b) => a.name.localeCompare(b.name));
   if (['light','strong'].includes(mode)) items.sort((a,b) =>
     (mode === 'light' ? 1 : -1) * (a.general.abv - b.general.abv));
@@ -47,7 +47,7 @@ function refreshShelf(owned) {
   const ready = COCKTAILS.filter(c => evaluateCocktailForBar(c).canMakeNow);
   const day = Math.floor(Date.now()/86400000);
   const picks = ready.length ? ready : COCKTAILS;
-  nightEl('homePicks').innerHTML = `<h2 class="font-serif-ed">${ready.length && !state.myBar.demo ? 'Из вашего бара' : 'Коктейль дня'}</h2>${recipeRows([picks[day % picks.length]])}`;
+  nightEl('homePicks').innerHTML = `<h2 class="font-serif-ed">${ready.length && !state.myBar.demo ? 'Из вашего бара' : 'Попробуйте ещё'}</h2>${recipeRows([picks[day % picks.length]])}`;
   renderStock(owned.find(l=>l.id === selectedBottle));
 }
 
@@ -165,3 +165,24 @@ function flyBottle(id, source) {
   ],{duration:650,easing:'cubic-bezier(.36,.1,.35,1)'});
   flight.onfinish = flight.oncancel = () => img.remove();
 }
+
+const favoriteKey = 'atlas_drinks_saved_v1';
+let savedDrinks = new Set();
+try { savedDrinks = new Set(JSON.parse(localStorage.getItem(favoriteKey) || '[]')); } catch {}
+document.addEventListener('click', event => {
+  const button = event.target.closest('[data-save-drink]');
+  if (!button) return;
+  const id = button.dataset.saveDrink;
+  if (savedDrinks.has(id)) savedDrinks.delete(id);
+  else savedDrinks.add(id);
+  document.querySelectorAll('[data-save-drink="'+id+'"]').forEach(el =>
+    el.setAttribute('aria-pressed',String(savedDrinks.has(id))));
+  if (nightEl('drinkOrder').value === 'saved') renderHomeAndCatalog();
+  try { localStorage.setItem(favoriteKey,JSON.stringify([...savedDrinks])); }
+  catch { showToast('Избранное доступно только до перезагрузки'); }
+});
+nightEl('allDrinks').onclick = () => {
+  state.catalogCategory = 'all';
+  nightEl('drinkSearch').value = nightEl('drinkOrder').value = '';
+  navigateTo('catalog');
+};

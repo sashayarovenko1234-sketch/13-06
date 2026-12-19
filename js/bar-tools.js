@@ -179,7 +179,7 @@
       const totalBottles = LIQUEURS.length;
 
       const badge = document.getElementById('myBarHeaderCount');
-      if (badge) badge.textContent = `${ownedLiq.size}/${totalBottles}`;
+      if (badge) badge.textContent = String(ownedLiq.size);
       if (typeof renderMyBarShelf === 'function') renderMyBarShelf(ownedLiq);
 
       // 1. Bottles selector grouped by category
@@ -1621,11 +1621,7 @@ function renderQuickPicker() {
       document.documentElement.classList.toggle('speakeasy-mode', isDark);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121110' : '#FAF7F2');
-      const lbl = document.getElementById('themeToggleLabel');
-      const ico = document.getElementById('themeToggleIcon');
-      if (lbl) lbl.textContent = isDark ? 'Журнал' : 'Speakeasy';
-      if (ico) ico.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-      if (window.lucide) lucide.createIcons();
+      document.getElementById('themeToggleBtn').setAttribute('aria-pressed', String(isDark));
       setAmbientAccent(state.view === 'detail' && state.activeLiqueurId ? (getLiqueur(state.activeLiqueurId)?.accent || null) : null);
       if (rerender) {
         if (state.view === 'compare') renderCompare();
@@ -1778,7 +1774,7 @@ function renderQuickPicker() {
     window.addEventListener('atlas-ready', () => {
       // Restore Speakeasy preference
       try {
-        if (localStorage.getItem(THEME_KEY) !== '0') applySpeakeasyTheme(true, false);
+        if (localStorage.getItem(THEME_KEY) === '1') applySpeakeasyTheme(true, false);
       } catch (e) {}
 
       const themeBtn = document.getElementById('themeToggleBtn');

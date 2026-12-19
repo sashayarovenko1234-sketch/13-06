@@ -25,6 +25,13 @@ function buildCatalogControls() {
   document.querySelectorAll('[data-categories]').forEach(box => {
     const attr = box.dataset.categories;
     const css = { 'cat-filter': 'cat-pill px-3.5 py-1.5', 'cmp-cat': 'cmp-cat-btn px-3 py-1', 'price-cat': 'price-cat-btn px-3 py-1' }[attr];
+    if (box.closest('#view-home')) {
+      const categories = {all:'Все', liqueur:'Ликёры', gin:'Джин', whiskey:'Виски', rum:'Ром',
+        tequila:'Текила', vodka:'Водка', aperitif:'Аперитивы', brandy:'Бренди'};
+      box.innerHTML = Object.entries(categories).map(([id,title]) =>
+        `<button class="cat-pill" data-cat-filter="${id}">${title}</button>`).join('');
+      return;
+    }
     box.innerHTML = create(attr, css + ' rounded-full text-xs font-medium', attr === 'price-cat');
   });
   const opt = document.getElementById('fLiqueur');
@@ -242,20 +249,19 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
     // ==================== HOME & CATALOG CARDS ====================
     function buildLiqueurCard(l) {
-      return `
-        <article class="card-ed atlas-drink-card group">
-          <a href="#liqueur/${l.id}" data-open-detail="${l.id}" class="atlas-drink-card-link">
-            <div class="atlas-bottle-tile" style="--bottle-tint:${l.accentSoft};">
-              <img src="${l.bottleImg || l.img}" alt="" loading="lazy" decoding="async" />
-              <span class="atlas-bottle-proof">${l.editorialImage ? 'Иллюстрация' : knownNumber(l.general.abv, '%')}</span>
-            </div>
-            <div class="atlas-drink-card-copy">
-              <p class="atlas-eyebrow">${ATLAS_CATEGORIES[l.category]} · ${l.general.country.split(' ')[0]}</p>
-              <h3 class="font-serif-ed">${l.name}</h3>
-              <span class="atlas-card-action">Обзор <i data-lucide="arrow-up-right" aria-hidden="true"></i></span>
-            </div>
-          </a>
-        </article>`;
+      const country = l.general.country.split(' (')[0];
+      return `<article class="atlas-drink-card">
+        <a href="#liqueur/${l.id}" data-open-detail="${l.id}" class="atlas-drink-card-link">
+          <div class="atlas-bottle-tile"><img src="${l.bottleImg || l.img}" alt="" loading="lazy" decoding="async" /></div>
+          <div class="atlas-drink-card-copy">
+            <h3 class="font-serif-ed">${l.shortName}</h3>
+            <p>${country} · ${knownNumber(l.general.abv,'%')}${l.editorialImage ? ' · иллюстрация' : ''}</p>
+          </div>
+        </a>
+        <button class="save-drink" data-save-drink="${l.id}" aria-label="Избранное · ${l.shortName}" aria-pressed="${savedDrinks.has(l.id)}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-3 5 6-1 12 6 18-1 27 5 21 12Z"/></svg>
+        </button>
+      </article>`;
     }
 
     function focusAtlasSection(id) {
@@ -265,14 +271,11 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       section.querySelector('h2')?.focus({ preventScroll: true });
     }
 
-    document.getElementById('homeCollectionLink')?.addEventListener('click', event => {
-      event.preventDefault();
-      focusAtlasSection('home-collection');
-    });
-
     function renderHomeAndCatalog() {
       const list = state.catalogCategory === 'all' ? LIQUEURS : LIQUEURS.filter(l => l.category === state.catalogCategory);
-      const html = list.map(buildLiqueurCard).join('');
+      const featured = ['cointreau','aperol','jagermeister','baileys'];
+      const home = state.catalogCategory === 'all' ? featured.map(getLiqueur) : list;
+      const html = home.map(buildLiqueurCard).join('');
       document.getElementById('homeLiqueurGrid').innerHTML = html;
       paintCatalog(list);
       document.querySelectorAll('.cat-pill').forEach(b => {
