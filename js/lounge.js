@@ -133,32 +133,10 @@ function bindShowcase() {
   }
 }
 
-// Timelines describe each house, not a purported recipe release date.
-const bolsHistory = ['https://bols.com/de/pages/bols-heritage',
-  ['1575','Семья Болс открыла винокурню в Амстердаме и начала выпускать ликёры.'],
-  ['1652','Родился Лукас Болс, внук основателя дома.'],
-  ['1664','Семья начала производить женевер.']];
-const histories={
-  jagermeister:['https://pressemappe.mast-jaegermeister.de/historie/',
-    ['1878','Вильгельм Маст основал в Вольфенбюттеле предприятие по производству уксуса и торговле вином.'],
-    ['1934','Его сын Курт подобрал сочетание 56 растительных компонентов для Jägermeister.']],
-  cointreau:['https://www.cointreau.com/int/en/discover-cointreau/history',
-    ['1849','Кондитер Адольф Куантро занялся производством ликёров в Анже.'],
-    ['1875','Эдуар и Луиза присоединились к семейному делу. Эдуар сосредоточился на апельсиновых ликёрах.']],
-  aperol:['https://www.aperol.com/our-story/',
-    ['1919','После семи лет экспериментов братья Барбьери представили Aperol.'],
-    ['1950-е','Сложился известный сегодня рецепт Aperol Spritz.']],
-  baileys:['https://www.baileys.com/de-de/geschichte/die-geschichte-von-baileys',
-    ['1974','После двух лет экспериментов создателям удалось соединить ирландский виски и сливки в ликёре Baileys.'],
-    ['2022','Бренд сообщил о получении сертификата B Corp.','https://www.diageo.com/en/news-and-media/press-releases/2022/baileys-is-b-corp-certified-the-largest-global-spirits-brand-to-join-the-b-corp-movement-to-date']],
-  passoa:['https://www.remy-cointreau.com/app/uploads/2016/12/Half-Year-Financial-Report-September-2016.pdf#page=9',
-    ['1986','По данным Rémy Cointreau, в этом году появилась марка Passoã.'],
-    ['2016','Rémy Cointreau и Lucas Bols договорились создать совместное предприятие для развития марки.']],
-  'bols-cassis':bolsHistory,'bols-triple-sec':bolsHistory
-};
+// Timeline events may link to their own source or the shared house history.
 function historyPanel(l) {
-  if(!histories[l.id]) return '';
-  const [url,...events]=histories[l.id];
+  if(!l.history) return '';
+  const [url,...events]=l.history;
   return `<section class="history-panel card-ed">
     <h2 class="font-serif-ed">История марки</h2>
     <div>${events.map(([year,body,source],i)=>`<details name="timeline" ${i?'':'open'}>
@@ -166,18 +144,10 @@ function historyPanel(l) {
     </details>`).join('')}</div></section>`;
 }
 
-// Fruit character is an editorial estimate based on the tasting descriptions.
-// Unrated expansion entries are deliberately omitted rather than scored as zero.
-const fruit = {
-  cointreau:9,baileys:1,passoa:10,aperol:8,jagermeister:3,'bols-triple-sec':9,'bols-cassis':10,
-  'olmeca-silver':3,'olmeca-gold':3,'espolon-blanco':4,'absolut-vodka':1,'jim-beam-bourbon':3,
-  'jim-beam-apple':9,'jim-beam-honey':3,'jack-daniels':3,'beefeater-gin':4,'havana-club-3':3,
-  'martini-rosso':5,campari:6
-};
 const axes=['Сладость','Кислотность','Горечь','Крепость','Фруктовость','Пряность'];
-const valuesFor=l=>[l.taste.scores.sweetness,l.taste.scores.acidity,l.taste.scores.bitterness,l.general.abv/5,fruit[l.id],l.taste.scores.spiciness];
+const valuesFor=l=>[l.taste.scores.sweetness,l.taste.scores.acidity,l.taste.scores.bitterness,l.general.abv/5,l.taste.fruitiness,l.taste.scores.spiciness];
 const hasProfile=l=>valuesFor(l).every(Number.isFinite);
-const profileNote='Оценки атласа от 0 до 10. Фруктовость оценена по описанию вкуса. Для крепости 10 баллов соответствуют 50% об.';
+const profileNote='Редакционные оценки Atlas по описаниям вкуса, от 0 до 10. Для крепости 10 баллов соответствуют 50% об.';
 function profilePanel(l) {
   return `<section id="tasteProfile" class="card-ed profile-panel">
     <div><h2 class="font-serif-ed">Профиль вкуса</h2><p>${l.taste.aroma}</p>
@@ -266,7 +236,7 @@ function favoriteRecipeButton(c) {
   return `<button class="recipe-heart" data-fav-recipe="${c.id}" aria-pressed="${isCocktailFav(c.id)}" aria-label="Избранное · ${c.name}">${heart}</button>`;
 }
 function recipeCard(c) {
-  const price=c.status==='Рецептура Atlas'||c.costUnverified?'':' · ≈ '+calcCocktailCostAndVolume(c,1).perGlassCost+' ₽';
+  const price=c.costUnverified?'':' · ≈ '+calcCocktailCostAndVolume(c,1).perGlassCost+' ₽';
   return `<article class="recipe-card" data-open-cocktail="${c.id}">
     <div class="recipe-thumb"><img loading="lazy" decoding="async" src="${c.img}" alt="${c.editorialImage?'Иллюстрация подачи':''}">
       <span>${c.liqueurs.map(id=>getLiqueur(id).shortName).join(' + ')}</span>

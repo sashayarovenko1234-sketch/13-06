@@ -35,7 +35,14 @@
         "volumes": "0,375 л · 0,5 л · 0,7 л · 0,75 л · 1,0 л",
         "priceRu": "1 700 ₽ (акция) / 3 332 ₽ (баз.) за 0,7 л",
         "priceNum": 1700,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1002566",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Четыре базовых компонента без искусственных ароматизаторов, красителей, глютена и аллергенов: дистилляты кожуры сладких и горьких апельсинов, очищенная вода, сахар и нейтральный спирт. Подходит для веганов.",
@@ -61,7 +68,8 @@
           "aftertasteLen": 8,
           "freshness": 9,
           "complexity": 9
-        }
+        },
+        "fruitiness": 9
       },
       "serving": {
         "neat": "Возможен как дижестив небольшими глотками — раскрывает весь спектр эфирных масел, но 40% ABV требуют привычки к крепким ликёрам.",
@@ -141,9 +149,24 @@
         {
           "title": "Cointreau — Официальная пищевая ценность",
           "url": "https://www.cointreau.com/int/en/nutritional-information"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1002566"
         }
       ],
-      "bottleImg": "./assets/bottle_cointreau.webp"
+      "bottleImg": "./assets/bottle_cointreau.webp",
+      "history": [
+        "https://www.cointreau.com/int/en/discover-cointreau/history",
+        [
+          "1849",
+          "Кондитер Адольф Куантро занялся производством ликёров в Анже."
+        ],
+        [
+          "1875",
+          "Эдуар и Луиза присоединились к семейному делу. Эдуар сосредоточился на апельсиновых ликёрах."
+        ]
+      ]
     },
     {
       "id": "baileys",
@@ -179,7 +202,14 @@
         "volumes": "0,05 л · 0,2 л · 0,375 л · 0,7 л · 1,0 л · 1,75 л",
         "priceRu": "1 490–1 550 ₽ (акция) / 2 222–2 450 ₽ (баз.) за 0,7 л",
         "priceNum": 1490,
-        "vegan": false
+        "vegan": false,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "Бристоль",
+          "url": "https://bristol.ru/product/13181",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Ирландские молочные сливки, ирландский виски и спирты, сахар, какао и ванильные ароматизаторы. Содержит молоко и лактозу (не подходит веганам и людям с непереносимостью лактозы).",
@@ -205,7 +235,8 @@
           "aftertasteLen": 7,
           "freshness": 2,
           "complexity": 6
-        }
+        },
+        "fruitiness": 1
       },
       "serving": {
         "neat": "Один из лучших ликёров для употребления в чистом виде — мягкий, десертный, без спиртовой резкости.",
@@ -289,9 +320,25 @@
         {
           "title": "Baileys FAQ — Хранение и состав",
           "url": "https://www.baileys.com/en/frequently-asked-questions"
+        },
+        {
+          "title": "Цена · Бристоль",
+          "url": "https://bristol.ru/product/13181"
         }
       ],
-      "bottleImg": "./assets/bottle_baileys.webp"
+      "bottleImg": "./assets/bottle_baileys.webp",
+      "history": [
+        "https://www.baileys.com/de-de/geschichte/die-geschichte-von-baileys",
+        [
+          "1974",
+          "После двух лет экспериментов создателям удалось соединить ирландский виски и сливки в ликёре Baileys."
+        ],
+        [
+          "2022",
+          "Бренд сообщил о получении сертификата B Corp.",
+          "https://www.diageo.com/en/news-and-media/press-releases/2022/baileys-is-b-corp-certified-the-largest-global-spirits-brand-to-join-the-b-corp-movement-to-date"
+        ]
+      ]
     },
     {
       "id": "passoa",
@@ -327,7 +374,15 @@
         "volumes": "0,05 л · 0,7 л · 0,75 л · 1,0 л",
         "priceRu": "2 300 ₽ (акция) / 2 778 ₽ (баз.) за 0,7 л",
         "priceNum": 2300,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009250",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Натуральный сок бразильской маракуйи, натуральные ароматизаторы, нейтральный спирт, сахар, регуляторы кислотности (лимонная кислота, E331) и пищевые красители E122/E102, дающие характерный рубиново-розовый цвет. Веганский продукт.",
@@ -353,7 +408,8 @@
           "aftertasteLen": 6,
           "freshness": 8,
           "complexity": 6
-        }
+        },
+        "fruitiness": 10
       },
       "serving": {
         "neat": "В чистом виде охлаждённым ощущается довольно просто и фруктово, лучше раскрывается со льдом или в миксах.",
@@ -442,9 +498,24 @@
         {
           "title": "Difford's Guide — Дегустация и состав",
           "url": "https://www.diffordsguide.com/beer-wine-spirits/209/passoa-liqueur"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009250"
         }
       ],
-      "bottleImg": "./assets/bottle_passoa.webp"
+      "bottleImg": "./assets/bottle_passoa.webp",
+      "history": [
+        "https://www.remy-cointreau.com/app/uploads/2016/12/Half-Year-Financial-Report-September-2016.pdf#page=9",
+        [
+          "1986",
+          "По данным Rémy Cointreau, в этом году появилась марка Passoã."
+        ],
+        [
+          "2016",
+          "Rémy Cointreau и Lucas Bols договорились создать совместное предприятие для развития марки."
+        ]
+      ]
     },
     {
       "id": "aperol",
@@ -480,7 +551,15 @@
         "volumes": "0,7 л · 0,75 л · 1,0 л · 1,5 л",
         "priceRu": "1 700 ₽ (акция) / 2 000 ₽ (баз.) за 0,7 л",
         "priceNum": 1700,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1000570",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Тайный купаж настоев фруктов, трав и кореньев (известно о наличии горького и сладкого апельсина, ревеня, горечавки и коры хинного дерева), вода, сахар, спирт, соль и красители (E110). Без глютена, сульфитов и кофеина; веганский.",
@@ -506,7 +585,8 @@
           "aftertasteLen": 7,
           "freshness": 8,
           "complexity": 7
-        }
+        },
+        "fruitiness": 8
       },
       "serving": {
         "neat": "Охлаждённым до 6–8 °C — приятный лёгкий аперитив, хотя в чистом виде ощущается довольно сладким.",
@@ -590,9 +670,24 @@
         {
           "title": "Vinmonopolet — Лабораторный анализ (сахар)",
           "url": "https://www.vinmonopolet.no/Land/Italia/Aperol/p/4377301"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1000570"
         }
       ],
-      "bottleImg": "./assets/bottle_aperol.webp"
+      "bottleImg": "./assets/bottle_aperol.webp",
+      "history": [
+        "https://www.aperol.com/our-story/",
+        [
+          "1919",
+          "После семи лет экспериментов братья Барбьери представили Aperol."
+        ],
+        [
+          "1950-е",
+          "Сложился известный сегодня рецепт Aperol Spritz."
+        ]
+      ]
     },
     {
       "id": "jagermeister",
@@ -628,7 +723,14 @@
         "volumes": "0,02 л · 0,35 л · 0,5 л · 0,7 л · 1,0 л · 1,75 л",
         "priceRu": "1 390–1 600 ₽ (акция) / 2 100–2 433 ₽ (баз.) за 0,7 л",
         "priceNum": 1390,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "Бристоль",
+          "url": "https://bristol.ru/product/230756658",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "56 натуральных растительных компонентов (травы, цветы, коренья и плоды — точный список засекречен, но в профиле чётко звучат бадьян, корица, гвоздика, кардамон, цитрусовая цедра), вода, спирт, сахар и жжёный сахар. Веганский.",
@@ -654,7 +756,8 @@
           "aftertasteLen": 9,
           "freshness": 5,
           "complexity": 10
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "Фирменный стандарт производителя — ледяной шот из морозильной камеры при -18 °C в предварительно охлаждённой рюмке. При +16 °C раскрывается как сложный травяной дижестив.",
@@ -733,9 +836,24 @@
         {
           "title": "Jägermeister DE — Официальная страница продукта",
           "url": "https://de.jagermeister.com/jagermeister-produkte/jagermeister"
+        },
+        {
+          "title": "Цена · Бристоль",
+          "url": "https://bristol.ru/product/230756658"
         }
       ],
-      "bottleImg": "./assets/bottle_jagermeister.webp"
+      "bottleImg": "./assets/bottle_jagermeister.webp",
+      "history": [
+        "https://pressemappe.mast-jaegermeister.de/historie/",
+        [
+          "1878",
+          "Вильгельм Маст основал в Вольфенбюттеле предприятие по производству уксуса и торговле вином."
+        ],
+        [
+          "1934",
+          "Его сын Курт подобрал сочетание 56 растительных компонентов для Jägermeister."
+        ]
+      ]
     },
     {
       "id": "bols-triple-sec",
@@ -771,7 +889,15 @@
         "volumes": "0,5 л · 0,7 л · 0,75 л · 1,0 л",
         "priceRu": "2 000 ₽ (акция) / 2 667 ₽ (баз.) за 0,7 л",
         "priceNum": 2000,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1000053",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Вода, этиловый спирт сельскохозяйственного происхождения, сахар, дистилляты и экстракты кожуры апельсинов Кюрасао и других цитрусовых, натуральные ароматизаторы. Веганский продукт.",
@@ -797,7 +923,8 @@
           "aftertasteLen": 7,
           "freshness": 7,
           "complexity": 7
-        }
+        },
+        "fruitiness": 9
       },
       "serving": {
         "neat": "В чистом виде ощущается проще и чуть спиртуознее Cointreau — создавался прежде всего как коктейльный инструмент.",
@@ -882,9 +1009,28 @@
         {
           "title": "Delicando — Пищевая ценность (версия 38%)",
           "url": "https://www.delicando.com/en/products/727-bols-triple-sec-liqueur-38-vol-07l-en"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1000053"
         }
       ],
-      "bottleImg": "./assets/bottle_bols-triple-sec.webp"
+      "bottleImg": "./assets/bottle_bols-triple-sec.webp",
+      "history": [
+        "https://bols.com/de/pages/bols-heritage",
+        [
+          "1575",
+          "Семья Болс открыла винокурню в Амстердаме и начала выпускать ликёры."
+        ],
+        [
+          "1652",
+          "Родился Лукас Болс, внук основателя дома."
+        ],
+        [
+          "1664",
+          "Семья начала производить женевер."
+        ]
+      ]
     },
     {
       "id": "bols-cassis",
@@ -913,17 +1059,26 @@
         "rawMaterial": "Инфузия/сок французской чёрной смородины, сахар, вода, нейтральный спирт, натуральные ароматизаторы (на части партий ЕС указаны красители E122, E102, E133)",
         "abv": 17,
         "abvLabel": "17,0% об.",
-        "sugar": 45,
-        "sugarLabel": "Офиц. не раскрыт (норма ЕС для Crème de Cassis ≥ 45 г / 100 мл)",
+        "sugar": 40,
+        "sugarLabel": "Более 40 г / 100 мл в пересчёте на инвертный сахар. Указана граница для категории Crème de Cassis в ЕС.",
         "kcal": 313,
         "kcalLabel": "~313 ккал / 100 мл (данные ритейла Alcozon; офиц. не раскрыта)",
         "volumes": "0,5 л · 0,7 л · 1,0 л",
         "priceRu": "1 400 ₽ (акция) / 2 667 ₽ (баз.) за 0,7 л",
         "priceNum": 1400,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "sugarQualifier": ">",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1005028",
+          "date": "19.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
-        "ingredients": "Основа — настой чёрной смородины, выращенной в окрестностях Дижона (Франция), сахар, вода и нейтральный спирт. Термин «Crème» означает не сливки, а высокую концентрацию сахара (≥450 г/л по нормам ЕС) и густую текстуру. Продукт веганский.",
+        "ingredients": "Основа — настой чёрной смородины, выращенной в окрестностях Дижона (Франция), сахар, вода и нейтральный спирт. Термин «Crème» означает не сливки, а высокую концентрацию сахара (более 400 г/л по нормам ЕС) и густую текстуру. Продукт веганский.",
         "keyFlavorDrivers": "Концентрированная спелая чёрная смородина с характерной природной кислотностью и тонкой зелёной ноткой смородинового листа.",
         "technology": "Мацерация/инфузия ягод в нейтральном спирте, фильтрация и купажирование с высоким количеством сахара и водой до крепости 17% ABV.",
         "uniqueness": "Самый густой и сладкий (по нормативу категории) ягодный ликёр в семёрке, который при этом не теряет яркой живой кислотности чёрной смородины.",
@@ -946,7 +1101,8 @@
           "aftertasteLen": 8,
           "freshness": 5,
           "complexity": 6
-        }
+        },
+        "fruitiness": 10
       },
       "serving": {
         "neat": "Слишком сладкий и концентрированный для питья большими порциями в чистом виде — допустим лишь мини-глотками (20–30 мл) как жидкий десерт.",
@@ -983,7 +1139,7 @@
           "Веганский продукт, идеальный для Kir Royale и аперитивов"
         ],
         "cons": [
-          "Экстремально высокая сладость (≥45 г/100 мл) и калорийность (~313 ккал)",
+          "Экстремально высокая сладость (более 40 г/100 мл) и калорийность (~313 ккал)",
           "Малопригоден для употребления в чистом виде",
           "Отсутствует в К&Б и Бристоль",
           "Ограниченная роль в баре — скорее модификатор, чем основа"
@@ -1029,15 +1185,34 @@
           "url": "https://www.diffordsguide.com/beer-wine-spirits/2412/bols-creme-de-cassis"
         },
         {
-          "title": "Bols — Нормативы сахара для Crème de Cassis (≥450 г/л)",
-          "url": "https://bols.com/blogs/news/history-and-production-of-liqueurs"
+          "title": "Crème de Cassis · требования ЕС",
+          "url": "https://eur-lex.europa.eu/eli/reg/2019/787/oj/eng"
         },
         {
           "title": "Alcozon — Данные калорийности (313 ккал/100 мл)",
           "url": "https://www.alcozon.ge/products/bols-creme-de-cassis-liqueur-70cl-17-netherlands"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1005028"
         }
       ],
-      "bottleImg": "./assets/bottle_bols-cassis.webp"
+      "bottleImg": "./assets/bottle_bols-cassis.webp",
+      "history": [
+        "https://bols.com/de/pages/bols-heritage",
+        [
+          "1575",
+          "Семья Болс открыла винокурню в Амстердаме и начала выпускать ликёры."
+        ],
+        [
+          "1652",
+          "Родился Лукас Болс, внук основателя дома."
+        ],
+        [
+          "1664",
+          "Семья начала производить женевер."
+        ]
+      ]
     },
     {
       "id": "olmeca-silver",
@@ -1063,7 +1238,14 @@
         "volumes": "0,5 л · 0,7 л · 1,0 л",
         "priceRu": "1 480–1 600 ₽ (акция) / 3 060–3 111 ₽ (баз.) за 0,7 л",
         "priceNum": 1480,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "Бристоль",
+          "url": "https://bristol.ru/product/85587736",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Голубая агава (не менее 51% сбраживаемых сахаров), сахарный сироп, дрожжи и вода. Без красителей и без добавления сахара после дистилляции.",
@@ -1089,7 +1271,8 @@
           "aftertasteLen": 5,
           "freshness": 7,
           "complexity": 5
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "Охлаждённой до 8–12 °C в классическом шоте кабаллито с солью и долькой лайма.",
@@ -1172,9 +1355,24 @@
         {
           "title": "Pernod Ricard — Профиль Olmeca",
           "url": "https://www.pernod-ricard.com/en/brands/olmeca"
+        },
+        {
+          "title": "Цена · Бристоль",
+          "url": "https://bristol.ru/product/85587736"
         }
       ],
-      "bottleImg": "./assets/bottle_olmeca-silver.webp"
+      "bottleImg": "./assets/bottle_olmeca-silver.webp",
+      "history": [
+        "https://olmecatequila.com/our-story/",
+        [
+          "1967",
+          "В долине Текилы в штате Халиско открылась первая винокурня Olmeca."
+        ],
+        [
+          "1990",
+          "Производство перенесли в высокогорную часть Халиско, Лос-Альтос."
+        ]
+      ]
     },
     {
       "id": "olmeca-gold",
@@ -1200,7 +1398,14 @@
         "volumes": "0,5 л · 0,7 л · 0,75 л · 1,0 л",
         "priceRu": "1 650–2 000 ₽ (акция) / 3 333 ₽ (баз.) за 0,7 л",
         "priceNum": 1650,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "Бристоль",
+          "url": "https://bristol.ru/collections/tekila-olmeka",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Основа миксто (≥51% сахаров из голубой агавы и сахарный сироп), дрожжи и вода. Важно не путать с Olmeca Reposado (выдержка от 5 месяцев) и Olmeca Altos (100% агавы).",
@@ -1226,7 +1431,8 @@
           "aftertasteLen": 6,
           "freshness": 5,
           "complexity": 5
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "Классический шот (10–14 °C) с долькой свежего апельсина, посыпанной молотой корицей.",
@@ -1306,9 +1512,24 @@
         {
           "title": "Olmeca — Пищевая ценность (0 г сахара)",
           "url": "https://olmecatequila.com/nutritional-informations/"
+        },
+        {
+          "title": "Цена · Бристоль",
+          "url": "https://bristol.ru/collections/tekila-olmeka"
         }
       ],
-      "bottleImg": "./assets/bottle_olmeca-gold.webp"
+      "bottleImg": "./assets/bottle_olmeca-gold.webp",
+      "history": [
+        "https://olmecatequila.com/our-story/",
+        [
+          "1967",
+          "В долине Текилы в штате Халиско открылась первая винокурня Olmeca."
+        ],
+        [
+          "1990",
+          "Производство перенесли в высокогорную часть Халиско, Лос-Альтос."
+        ]
+      ]
     },
     {
       "id": "espolon-blanco",
@@ -1334,7 +1555,15 @@
         "volumes": "0,375 л · 0,7 л · 0,75 л · 1,0 л · 1,75 л",
         "priceRu": "2 900 ₽ (акция) / 4 000 ₽ (баз.) за 0,75 л",
         "priceNum": 2900,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 750,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1021948",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Исключительно 100% голубая агава Вебера из высокогорья Лос-Альтос де Халиско, без добавления тростникового сахара и красителей.",
@@ -1360,7 +1589,8 @@
           "aftertasteLen": 8,
           "freshness": 9,
           "complexity": 8
-        }
+        },
+        "fruitiness": 4
       },
       "serving": {
         "neat": "Достойна неспешного питья в чистом виде при 16–18 °C из тюльпановидного бокала — не требует ни соли, ни лайма!",
@@ -1443,9 +1673,24 @@
         {
           "title": "Campari Group — Espolòn",
           "url": "https://www.camparigroup.com/en/spiritheque/espolon"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1021948"
         }
       ],
-      "bottleImg": "./assets/bottle_espolon-blanco.webp"
+      "bottleImg": "./assets/bottle_espolon-blanco.webp",
+      "history": [
+        "https://www.espolontequila.com/en-us/our-story/",
+        [
+          "1995",
+          "Мастер Сири́ло Оропеса встретил предпринимателя, который помог ему воплотить идею собственной текилы."
+        ],
+        [
+          "Этикетка",
+          "Петух на этикетке отсылает к мексиканской символике. На оформление повлияли гравюры Хосе Гуадалупе Посады."
+        ]
+      ]
     },
     {
       "id": "absolut-vodka",
@@ -1471,7 +1716,14 @@
         "volumes": "0,5 л · 0,7 л · 0,75 л · 1,0 л · 1,75 л",
         "priceRu": "1 000–1 490 ₽ (акция) / 2 444 ₽ (баз.) за 0,7 л",
         "priceNum": 1000,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "Бристоль",
+          "url": "https://bristol.ru/collections/absoljut-0-7",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Только два компонента — зерновой дистиллят из шведской озимой пшеницы (выращенной в южной Швеции) и чистая вода из собственных глубоких артезианских скважин. Ноль добавленного сахара.",
@@ -1497,7 +1749,8 @@
           "aftertasteLen": 5,
           "freshness": 8,
           "complexity": 5
-        }
+        },
+        "fruitiness": 1
       },
       "serving": {
         "neat": "Охлаждённой до 4–6 °C (из холодильника, не перемороженной в камень, чтобы не убить пшеничную мягкость).",
@@ -1576,9 +1829,25 @@
         {
           "title": "Pernod Ricard — Пищевая ценность Absolut (221 ккал, 0 г сахара)",
           "url": "https://www.pernod-ricard.com/en/brands/absolut"
+        },
+        {
+          "title": "Цена · Бристоль",
+          "url": "https://bristol.ru/collections/absoljut-0-7"
         }
       ],
-      "bottleImg": "./assets/bottle_absolut-vodka.webp"
+      "bottleImg": "./assets/bottle_absolut-vodka.webp",
+      "history": [
+        "https://www.absolut.com/en/faq/",
+        [
+          "1879",
+          "Ларс Ульссон Смит внедрил непрерывную перегонку при производстве шведской водки."
+        ],
+        [
+          "1979",
+          "Absolut вышла на рынок Нью-Йорка. Форму бутылки подсказала старинная аптечная посуда.",
+          "https://www.absolut.com/en-us/products/absolut-vodka/"
+        ]
+      ]
     },
     {
       "id": "jim-beam-bourbon",
@@ -1604,7 +1873,15 @@
         "volumes": "0,5 л · 0,7 л · 0,75 л · 1,0 л · 1,75 л",
         "priceRu": "1 400 ₽ (акция) / 2 889 ₽ (баз.) за 0,7 л",
         "priceNum": 1400,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1001187",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Зерновое сусло (кукуруза, рожь, ячмень — точные пропорции семейный секрет), известняковая родниковая вода Кентукки и фирменные дрожжи. Без добавления сахара и красителей.",
@@ -1630,7 +1907,8 @@
           "aftertasteLen": 7,
           "freshness": 4,
           "complexity": 7
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "При комнатной температуре (18–20 °C) в роксе или тюльпане — простой, честный классический бурбон.",
@@ -1709,9 +1987,24 @@
         {
           "title": "Jim Beam FAQ — Выдержка, КБЖУ и 0 г сахара",
           "url": "https://www.jimbeam.com/faqs"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1001187"
         }
       ],
-      "bottleImg": "./assets/bottle_jim-beam-bourbon.webp"
+      "bottleImg": "./assets/bottle_jim-beam-bourbon.webp",
+      "history": [
+        "https://www.jimbeam.com/our-story/beam-history",
+        [
+          "1933",
+          "После отмены сухого закона Джим Бим заново отстроил семейную винокурню в Кентукки."
+        ],
+        [
+          "1935",
+          "Вышла первая партия восстановленного производства. Бурбон получил имя Jim Beam."
+        ]
+      ]
     },
     {
       "id": "jim-beam-apple",
@@ -1737,7 +2030,14 @@
         "volumes": "0,7 л · 0,75 л · 1,0 л",
         "priceRu": "1 450 ₽ (акция) / 2 778 ₽ (баз.) за 0,7 л",
         "priceNum": 1450,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009571",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Купаж 4-летнего Kentucky Straight Bourbon Whiskey с яблочным ликёром (сахар, натуральные и вкусовые ароматизаторы хрустящего зелёного яблока, лимонная кислота E330, сахарный колер E150a).",
@@ -1763,7 +2063,8 @@
           "aftertasteLen": 6,
           "freshness": 9,
           "complexity": 5
-        }
+        },
+        "fruitiness": 9
       },
       "serving": {
         "neat": "Охлаждённым (8–12 °C) в шоте или небольшом роксе — пьётся очень мягко и легко.",
@@ -1847,9 +2148,24 @@
         {
           "title": "Heinemann — Калорийность 232 ккал/100 мл",
           "url": "https://www.heinemann-shop.com/en/global/jim-beam/jim-beam-apple-liqueur-32-5vol-1l/p/000000000001477477/"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009571"
         }
       ],
-      "bottleImg": "./assets/bottle_jim-beam-apple.webp"
+      "bottleImg": "./assets/bottle_jim-beam-apple.webp",
+      "history": [
+        "https://www.jimbeam.com/our-story/beam-history",
+        [
+          "1933",
+          "После отмены сухого закона Джим Бим заново отстроил семейную винокурню в Кентукки."
+        ],
+        [
+          "1935",
+          "Вышла первая партия восстановленного производства. Бурбон получил имя Jim Beam."
+        ]
+      ]
     },
     {
       "id": "jim-beam-honey",
@@ -1868,14 +2184,22 @@
         "rawMaterial": "4-летний бурбон Jim Beam, натуральный золотистый мёд, сахар, вода, медовый ароматизатор",
         "abv": 32.5,
         "abvLabel": "32,5% об. (актуальная ЕС/РФ/США; ранние партии 35%)",
-        "sugar": 11.6,
-        "sugarLabel": "~11,6 г / 100 г (этикетки СНГ; офиц. не раскрыт)",
+        "sugar": 11,
+        "sugarLabel": "≈11 г / 100 мл · оценка по 223 ккал и крепости 32,5%. В расчёте вся энергия, оставшаяся после вычета спирта, отнесена к сахару.",
         "kcal": 223,
         "kcalLabel": "223 ккал / 100 мл (маркировка ЕС 32,5%)",
         "volumes": "0,7 л · 0,75 л · 1,0 л",
         "priceRu": "1 600 ₽ (акция) / 2 444 ₽ (баз.) за 0,7 л",
         "priceNum": 1600,
-        "vegan": false
+        "vegan": false,
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009567",
+          "date": "21.11.2026",
+          "detail": "архив"
+        },
+        "sugarQualifier": "≈"
       },
       "production": {
         "ingredients": "4-летний Kentucky Straight Bourbon Whiskey, натуральный мёд, сахар, подготовленная вода и медовый ароматизатор. (Содержит натуральный мёд — не является веганским.)",
@@ -1901,7 +2225,8 @@
           "aftertasteLen": 7,
           "freshness": 4,
           "complexity": 6
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "Охлаждённым (10–14 °C) небольшими глотками — отличный согревающий дижестив.",
@@ -1984,9 +2309,28 @@
         {
           "title": "Metro — Этикетка СНГ (углеводы 11,6 г/100 г)",
           "url": "https://metro.zakaz.ua/en/products/viski-dzhim-bim-700ml--05060045582843/"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1009567"
+        },
+        {
+          "title": "Коэффициенты расчёта энергии · ЕС",
+          "url": "https://www.legislation.gov.uk/eur/2011/1169"
         }
       ],
-      "bottleImg": "./assets/bottle_jim-beam-honey.webp"
+      "bottleImg": "./assets/bottle_jim-beam-honey.webp",
+      "history": [
+        "https://www.jimbeam.com/our-story/beam-history",
+        [
+          "1933",
+          "После отмены сухого закона Джим Бим заново отстроил семейную винокурню в Кентукки."
+        ],
+        [
+          "1935",
+          "Вышла первая партия восстановленного производства. Бурбон получил имя Jim Beam."
+        ]
+      ]
     },
     {
       "id": "jack-daniels",
@@ -2012,7 +2356,15 @@
         "volumes": "0,5 л · 0,7 л · 0,75 л · 1,0 л · 1,75 л",
         "priceRu": "1 830 ₽ (акция) / 4 332 ₽ (баз.) за 0,7 л",
         "priceNum": 1830,
-        "vegan": true
+        "vegan": true,
+        "priceMl": 700,
+        "kcalQualifier": "≈",
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1001014",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Официальный зерновой состав (mash bill): 80% кукурузы, 12% соложёного ячменя и 8% ржи; родниковая вода без железа из источника Cave Spring Hollow. Ноль добавленного сахара.",
@@ -2038,7 +2390,8 @@
           "aftertasteLen": 8,
           "freshness": 4,
           "complexity": 8
-        }
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "При 18–20 °C — максимально раскрывает карамель, ваниль и лёгкий угольный дымок.",
@@ -2121,9 +2474,25 @@
         {
           "title": "Brown-Forman — Официальная пищевая ценность (0 г сахара, 220 ккал)",
           "url": "https://nutrition.brown-forman.com/en-gb/jack_daniels"
+        },
+        {
+          "title": "Цена · ВинЛаб",
+          "url": "https://www.winelab.ru/product/1001014"
         }
       ],
-      "bottleImg": "./assets/bottle_jack-daniels.webp"
+      "bottleImg": "./assets/bottle_jack-daniels.webp",
+      "history": [
+        "https://pressroom.jackdaniels.com/wp-content/uploads/2015/05/TN-FIRE-Release-Updated-2-27-15-FINAL-1.pdf#page=2",
+        [
+          "1866",
+          "По истории марки, в этом году винокурню зарегистрировали в США."
+        ],
+        [
+          "1904",
+          "На Всемирной выставке в Сент-Луисе виски Джека Дэниела получил высшую награду.",
+          "https://pressroom.jackdaniels.com/products/"
+        ]
+      ]
     },
     {
       "id": "beefeater-gin",
@@ -2157,7 +2526,15 @@
         "kcal": 222,
         "volume": "0,7 л (также 0,5 л и 1 л)",
         "priceRange": "2 190 – 2 590 ₽ (0,7 л)",
-        "priceNum": 2290
+        "priceNum": 2290,
+        "compositionNote": "В числе девяти ароматических компонентов есть миндаль.",
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/catalog/dzhin-beefeater",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "9 натуральных ботаникалов: итальянский и македонский можжевельник, цедра испанских апельсинов и лимонов, семена кориандра, корень дягиля, корень фиалки, миндаль и лакрица.",
@@ -2184,8 +2561,12 @@
           "spiciness": 6,
           "body": 6,
           "aromaIntensity": 8,
-          "flavorIntensity": 8
-        }
+          "flavorIntensity": 8,
+          "aftertasteLen": 7,
+          "freshness": 9,
+          "complexity": 8
+        },
+        "fruitiness": 4
       },
       "serving": {
         "neat": "Обычно не пьют согретым — раскрывается лучше всего в ледяном Dry Martini или со льдом.",
@@ -2266,7 +2647,18 @@
           "url": "https://www.winelab.ru/catalog/dzhin-beefeater"
         }
       ],
-      "bottleImg": "./assets/bottle_beefeater-gin.webp"
+      "bottleImg": "./assets/bottle_beefeater-gin.webp",
+      "history": [
+        "https://www.beefeatergin.com/en/history/",
+        [
+          "1863",
+          "Джеймс Берроу купил лондонскую винокурню в Челси, где впоследствии появился Beefeater."
+        ],
+        [
+          "1876",
+          "В ассортименте винокурни впервые появился джин под именем Beefeater."
+        ]
+      ]
     },
     {
       "id": "havana-club-3",
@@ -2300,7 +2692,15 @@
         "kcal": 222,
         "volume": "0,7 л (также 0,5 л и 1 л)",
         "priceRange": "1 790 – 2 190 ₽ (0,7 л)",
-        "priceNum": 1990
+        "priceNum": 1990,
+        "compositionNote": "Основу получают из мелассы кубинского сахарного тростника.",
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1000073",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Дистилляты из кубинской тростниковой мелассы (aguardientes и лёгкие спирты).",
@@ -2327,8 +2727,12 @@
           "spiciness": 4,
           "body": 6,
           "aromaIntensity": 7,
-          "flavorIntensity": 7
-        }
+          "flavorIntensity": 7,
+          "aftertasteLen": 6,
+          "freshness": 8,
+          "complexity": 7
+        },
+        "fruitiness": 3
       },
       "serving": {
         "neat": "Можно пить охлаждённым, но главный талант раскрывается с лаймом и льдом.",
@@ -2408,7 +2812,19 @@
           "url": "https://www.winelab.ru/product/1000073"
         }
       ],
-      "bottleImg": "./assets/bottle_havana-club-3.webp"
+      "bottleImg": "./assets/bottle_havana-club-3.webp",
+      "history": [
+        "https://www.pernod-ricard.com/en/brands/havana-club",
+        [
+          "1993",
+          "Cuba Ron и Pernod Ricard создали совместное предприятие для развития Havana Club."
+        ],
+        [
+          "3 Años",
+          "Число на бутылке указывает на минимальную выдержку рома. Весь купаж проводит в бочках не меньше трёх лет.",
+          "https://havana-club.com/en-gb/product/havana-club-3/"
+        ]
+      ]
     },
     {
       "id": "martini-rosso",
@@ -2442,7 +2858,15 @@
         "kcal": 145,
         "volume": "0,75 л / 1 л",
         "priceRange": "1 190 – 1 590 ₽ (0,75 л)",
-        "priceNum": 1390
+        "priceNum": 1390,
+        "compositionNote": "Винная основа с травами и пряностями. При чувствительности к сульфитам сверьте этикетку.",
+        "priceMl": 750,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1001090",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Купаж светлых итальянских вин, настой полыни, тимьяна, кориандра, цитрусовой цедры, пряностей и жжёного сахара (карамели) для глубокого рубинового цвета.",
@@ -2469,8 +2893,12 @@
           "spiciness": 6,
           "body": 6,
           "aromaIntensity": 8,
-          "flavorIntensity": 7
-        }
+          "flavorIntensity": 7,
+          "aftertasteLen": 8,
+          "freshness": 6,
+          "complexity": 8
+        },
+        "fruitiness": 5
       },
       "serving": {
         "neat": "Охлаждённым до 6–8 °C в небольшом бокале на аперитив.",
@@ -2551,7 +2979,18 @@
           "url": "https://www.winelab.ru/product/1001090"
         }
       ],
-      "bottleImg": "./assets/bottle_martini-rosso.webp"
+      "bottleImg": "./assets/bottle_martini-rosso.webp",
+      "history": [
+        "https://www.martini.com/our-heritage/?PID=17&SID=13&culture=en-us",
+        [
+          "1863",
+          "Алессандро Мартини и Теофило Сола возглавили предприятие. Луиджи Росси создал рецепт Rosso."
+        ],
+        [
+          "1864",
+          "Для новой производственной площадки выбрали Пессьоне в Пьемонте."
+        ]
+      ]
     },
     {
       "id": "campari",
@@ -2585,7 +3024,15 @@
         "kcal": 250,
         "volume": "0,7 л (также 0,5 л и 1 л)",
         "priceRange": "2 190 – 2 690 ₽ (0,7 л)",
-        "priceNum": 2290
+        "priceNum": 2290,
+        "compositionNote": "Горький аперитив на травах. Состав красителей зависит от рынка.",
+        "priceMl": 700,
+        "priceRef": {
+          "title": "ВинЛаб",
+          "url": "https://www.winelab.ru/product/1028210",
+          "date": "21.11.2026",
+          "detail": "архив"
+        }
       },
       "production": {
         "ingredients": "Настой десятков горьких кореньев, трав, специй и цедры горького апельсина (точная формула 1860 года держится в секрете).",
@@ -2612,8 +3059,12 @@
           "spiciness": 7,
           "body": 7,
           "aromaIntensity": 9,
-          "flavorIntensity": 10
-        }
+          "flavorIntensity": 10,
+          "aftertasteLen": 9,
+          "freshness": 7,
+          "complexity": 9
+        },
+        "fruitiness": 6
       },
       "serving": {
         "neat": "В чистом виде пьют редко — ценители предпочитают со льдом или в миксах.",
@@ -2698,7 +3149,18 @@
           "url": "https://www.weinquelle.com/artikel/Campari_Bitter_1_0_Liter_514_e.html"
         }
       ],
-      "bottleImg": "./assets/bottle_campari.webp"
+      "bottleImg": "./assets/bottle_campari.webp",
+      "history": [
+        "https://www.campari.com/our-history/",
+        [
+          "1860",
+          "Гаспаре Кампари создал горький красный аперитив, который получил его фамилию."
+        ],
+        [
+          "1904",
+          "Производство переехало на завод в Сесто-Сан-Джованни под Миланом."
+        ]
+      ]
     }
   ],
   "cocktails": [
@@ -6235,7 +6697,11 @@
         },
         {
           "name": "Ликёр Luxardo Maraschino",
-          "amount": "15 мл"
+          "amount": "15 мл",
+          "priceNum": 3366,
+          "priceMl": 750,
+          "priceUrl": "https://www.cru.ru/liquor/luxardo-marascino/",
+          "priceDate": "20.12.2026"
         }
       ],
       "steps": [
@@ -6251,8 +6717,7 @@
       "abv": 22,
       "strengthTag": "strong",
       "difficulty": "Средняя",
-      "sourceUrl": "https://iba-world.com/iba-cocktail/hemingway-special/",
-      "costUnverified": true
+      "sourceUrl": "https://iba-world.com/iba-cocktail/hemingway-special/"
     },
     {
       "id": "manhattan-classic",

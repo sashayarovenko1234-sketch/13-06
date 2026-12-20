@@ -114,7 +114,7 @@
           continue;
         }
 
-        // 1. Check specific bottle from our 15-bottle atlas
+        // 1. Check specific bottle from the atlas
         let matchedLiqueurKey = null;
         for (const [k, kws] of Object.entries(LIQUEUR_MATCH_MAP)) {
           if (kws.some(kw => low.includes(kw))) {
@@ -437,10 +437,10 @@ function renderQuickPicker() {
                 <div class="text-[11px] uppercase tracking-[0.14em]" style="color:${l.accentDark};">Идеальный выбор на сегодня</div>
                 <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold">${l.name}</h3>
                 <p class="text-xs sm:text-sm text-[#4A453F] leading-relaxed">${l.taste.mainProfile}</p>
-                <div class="text-xs text-[#524C46]"><b>Подача:</b> ${l.serving.temp} · ${l.general.abv}% ABV · ${bottlePrice(l.general.priceNum, 'от ')}</div>
+                <div class="text-xs text-[#524C46]"><b>Подача:</b> ${l.serving.temp} · ${l.general.abv}% ABV · ${bottlePrice(l.general.priceNum,'≈ ') + priceCaveat(l)}</div>
                 <div class="flex flex-wrap gap-2 pt-1">
                   <button type="button" data-open-detail="${l.id}" class="px-4 py-2 rounded-full text-xs font-medium text-white" style="background:${l.accent};">Открыть 3D и обзор →</button>
-                  <button type="button" data-nav="prices" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Цены во Владивостоке</button>
+                  <button type="button" data-nav="prices" data-price-for="${l.id}" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Цены в России</button>
                 </div>
               </div>
             </div>
@@ -509,31 +509,26 @@ function renderQuickPicker() {
 
 
         // ==================== STAGE 3: PORTION & COST CALCULATOR ====================
-    // Verified promo prices per 700 ml bottle (Winelab / Bristol, 19.11.2026) -> RUB per ml
-    const LIQUEUR_RUB_PER_ML = {
-      cointreau: 1700 / 700,
-      baileys: 1490 / 700,
-      passoa: 2300 / 700,
-      aperol: 1700 / 700,
-      jagermeister: 1390 / 700,
-      'bols-triple-sec': 2000 / 700,
-      'bols-cassis': 1400 / 700,
-      'olmeca-silver': 1480 / 700,
-      'olmeca-gold': 1650 / 700,
-      'espolon-blanco': 2900 / 750,
-      'absolut-vodka': 1490 / 700,
-      'jim-beam-bourbon': 1400 / 700,
-      'jim-beam-apple': 1450 / 700,
-      'jim-beam-honey': 1600 / 700,
-      'jack-daniels': 1830 / 700,
-      'beefeater-gin': 2290 / 700,
-      'havana-club-3': 1990 / 700,
-      'martini-rosso': 1390 / 750,
-      'campari': 2290 / 700
-    };
+    // Use the same price and volume as the drink's profile.
+    function bottleCost(id, ml){
+      const info = LIQUEURS.find(l => l.id===id)?.general;
+      return info ? Math.round(ml * info.priceNum / info.priceMl) : null;
+    }
 
     // Approximate RF retail reference rates for non-liqueur bar ingredients (RUB per ml or per unit)
     const BASE_ING_RATES = [
+      { keys: ['bénédictine'], rubPerMl: 5.5 },
+      { keys: ['мараскино'], rubPerMl: 4.5 },
+      { keys: ['абрикосовый ликёр','ежевичный ликёр','мятный ликёр','ликёр какао'], rubPerMl: 2.8 },
+      { keys: ['херес'], rubPerMl: 1.8 },
+      { keys: ['игристое'], rubPerMl: 1.35 },
+      { keys: ['сидр'], rubPerMl: 0.35 },
+      { keys: ['сок лимона'], rubPerMl: 0.55 },
+      { keys: ['нектар','грушевый сок','гранатовый сок','мандариновый сок','морс','сок красного апельсина'], rubPerMl: 0.28 },
+      { keys: ['молоко'], rubPerMl: 0.12 },
+      { keys: ['каркаде'], rubPerMl: 0.1 },
+      { keys: ['колд-брю','горячий кофе','какао'], rubPerMl: 0.45 },
+      { keys: ['пюре'], rubPerMl: 0.8 },
       { keys: ['мескаль'], rubPerMl: 5.0 },
       { keys: ['шартрез', 'chartreuse'], rubPerMl: 7.5 },
       { keys: ['amaro', 'амаро'], rubPerMl: 4.5 },
@@ -625,16 +620,22 @@ function renderQuickPicker() {
       const low = ing.name.toLowerCase();
       const p = parseAmount(ing.amount);
       if (low.includes('лёд')) return 0;
-      if (low.includes('биттер')) return Math.round(12 * mult);
-      if (low.includes('мята') || low.includes('цедра')) return Math.round(15 * mult);
+      if (low.includes('биттер') || low.includes('ангостура')) return Math.round(12 * mult);
+      if (/мята|цедра|базилик|розмарин/.test(low)) return Math.round(15 * mult);
 
       const qty = p.type === 'single' ? p.val : (p.type === 'range' ? (p.min + p.max) / 2 : 0);
       if (!qty) return 0;
 
-      // Check our 7 liqueurs first (verified prices!)
+      if (ing.priceMl && ing.priceNum && p.unit==='мл') return Math.round(qty * mult * ing.priceNum / ing.priceMl);
+      if (ing.drinkId && p.unit==='мл') {
+        const price=bottleCost(ing.drinkId, qty * mult);
+        if(price!==null) return price;
+      }
+      // Original recipes use the ingredient name instead of a drink ID.
       for (const [k, kws] of Object.entries(LIQUEUR_MATCH_MAP)) {
         if (kws.some(kw => low.includes(kw))) {
-          return Math.round(qty * LIQUEUR_RUB_PER_ML[k] * mult);
+          const price=bottleCost(k,qty * mult);
+          if(price!==null) return price;
         }
       }
       // Fallback to RF retail reference rates
@@ -656,7 +657,7 @@ function renderQuickPicker() {
           totalMl += p.val * servings;
         }
       }
-      return { totalCost, unverifiedCost: c.status === 'Рецептура Atlas' || c.costUnverified === true, perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
+      return { totalCost, unverifiedCost: c.costUnverified === true, perGlassCost: Math.round(totalCost / Math.max(1, servings)), totalMl: Math.round(totalMl) };
     }
 
     function showToast(msg) {
@@ -760,7 +761,7 @@ function renderQuickPicker() {
                 <div class="font-serif-ed text-xl font-bold text-[#1A1816]">${volText}</div>
               </div>
             </div>
-            <p class="text-[10px] text-[#6B655E] leading-snug">${calc.unverifiedCost ? 'Для этого рецепта цены ингредиентов не проверены.' : 'Цены на напитки: срез 19.11.2026; остальные ингредиенты — ориентировочно.'}</p>
+            <p class="text-[10px] text-[#6B655E] leading-snug">${calc.unverifiedCost ? 'Для этого рецепта цены ингредиентов не проверены.' : 'Примерная стоимость по ценам каталога за ноябрь и декабрь 2026 г. Для прочих ингредиентов использованы средние ориентиры.' + (c.ingredients.some(i=>i.drinkId==='molinari-sambuca') ? ' Цена Molinari взята для версии 40%.' : '')}</p>
           </div>
 
           ${c.multiNote ? `<div class="p-3.5 rounded-xl bg-[#FBF5E6] border border-[#E7D3A3] text-xs text-[#5C4516]"><b>Почему сочетание работает:</b> ${c.multiNote}</div>` : ''}
@@ -975,7 +976,7 @@ function renderQuickPicker() {
       'bols-cassis': [
         { title: 'Чёрная смородина', note: 'Ягоды из Бургундии (близ Дижона)', vis: 'cassis' },
         { title: 'Смородиновый лист', note: 'Тонкая свежая зелёная нотка', vis: 'herbs' },
-        { title: 'Густой Crème', note: 'Сиропная плотность (≥450 г/л)', vis: 'cream' },
+        { title: 'Густой Crème', note: 'Сиропная плотность (более 400 г/л)', vis: 'cream' },
         { title: 'Пара к шампанскому', note: 'Классическая основа Kir Royale', vis: 'sparkling' }
       ],
       'olmeca-silver': [
@@ -1279,14 +1280,14 @@ function renderQuickPicker() {
           ${c.ingredients.map(i => {
             const vis = pickIngredientVisual(i.name);
             const scaled = formatScaledAmount(i.amount, servings);
-            const cost = (c.status === 'Рецептура Atlas' || c.costUnverified) ? 0 : estimateIngredientCost(i, servings);
+            const cost = c.costUnverified ? 0 : estimateIngredientCost(i, servings);
             return `
               <div class="soft-bg-tile p-3 rounded-2xl border border-[#EDE6DA] flex flex-col justify-between gap-2" style="background:${vis.bg};">
                 <div class="flex items-start justify-between gap-1">
                   <div class="w-11 h-11 rounded-xl bg-white/85 border border-black/5 flex items-center justify-center shrink-0">${vis.svg}</div>
                   <div class="text-right">
                     <div class="font-bold text-xs sm:text-sm text-[#1A1816]">${scaled}</div>
-                    ${cost > 0 ? `<div class="text-[10px] text-[#6B655E]">~${cost} ₽</div>` : ''}
+                    ${cost > 0 ? `<div class="text-[10px] text-[#6B655E]">~${cost} ₽${i.priceUrl ? ` <a href="${i.priceUrl}" target="_blank" rel="noopener noreferrer" aria-label="Источник цены · ${i.priceDate}">↗</a>` : ''}</div>` : ''}
                   </div>
                 </div>
                 <div class="text-[11px] font-medium text-[#2E2A26] leading-tight">${i.name}</div>
@@ -1299,7 +1300,20 @@ function renderQuickPicker() {
     // ==================== GLOBAL EVENT DELEGATION ====================
     document.addEventListener('click', e => {
       const navBtn = e.target.closest('[data-nav]');
-      if (navBtn) { navigateTo(navBtn.dataset.nav); return; }
+      if (navBtn) {
+        const id=navBtn.dataset.priceFor;
+        if (id) {
+          state.storeFilter='reference';
+          state.priceCat='all';
+        }
+        navigateTo(navBtn.dataset.nav);
+        if (id) {
+          const row=document.getElementById('price-'+id);
+          row?.classList.add('is-current');
+          row?.scrollIntoView({block:'center',behavior:'instant'});
+        }
+        return;
+      }
 
       const detBtn = e.target.closest('[data-open-detail]');
       if (detBtn) {
@@ -1333,12 +1347,6 @@ function renderQuickPicker() {
       const storeBtn = e.target.closest('[data-store-filter]');
       if (storeBtn) {
         state.storeFilter = storeBtn.dataset.storeFilter;
-        document.querySelectorAll('.store-filter-btn').forEach(b => {
-          const active = b.dataset.storeFilter === state.storeFilter;
-          b.classList.toggle('bg-[#1A1816]', active);
-          b.classList.toggle('text-white', active);
-          b.classList.toggle('bg-white', !active);
-        });
         renderPrices();
         return;
       }
@@ -1427,6 +1435,7 @@ function renderQuickPicker() {
       document.querySelectorAll('.cmp-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.compareCat = btn.dataset.cmpCat;
+          document.querySelector('.table-window').scrollTo(0,0);
           document.querySelectorAll('.cmp-cat-btn').forEach(b => {
             const on = b.dataset.cmpCat === state.compareCat;
             b.className = 'cmp-cat-btn px-3 py-1 rounded-full text-xs font-medium ' + (on ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]');
@@ -1437,10 +1446,6 @@ function renderQuickPicker() {
       document.querySelectorAll('.price-cat-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           state.priceCat = btn.dataset.priceCat;
-          document.querySelectorAll('.price-cat-btn').forEach(b => {
-            const on = b.dataset.priceCat === state.priceCat;
-            b.className = 'price-cat-btn px-3 py-1 rounded-full text-xs font-medium ' + (on ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]');
-          });
           renderPrices();
         });
       });

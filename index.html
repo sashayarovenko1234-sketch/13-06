@@ -29,7 +29,7 @@
   <script defer src="./js/vendor/atlas-icons.min.js"></script>
   <link rel="stylesheet" href="./css/styles.css?v=35" />
   <link rel="stylesheet" href="./css/night.css?v=35">
-  <link rel="stylesheet" href="./css/lounge.css?v=35">
+  <link rel="stylesheet" href="./css/lounge.css?v=37">
 </head>
 <body class="antialiased selection:bg-[#E5DDD0] selection:text-[#1A1816]">
   <canvas id="webglAmbientCanvas" aria-hidden="true"></canvas>
@@ -111,8 +111,8 @@
           <div class="w-10 h-10 rounded-full bg-[#F2ECE1] flex items-center justify-center mb-3 group-hover:bg-[#1A1816] group-hover:text-white transition-colors">
             <i data-lucide="tag" class="w-5 h-5"></i>
           </div>
-          <div class="font-serif-ed text-2xl font-semibold">Цены во Владивостоке</div>
-          <p class="text-xs text-[#6B655E] mt-1.5 leading-relaxed">Архив за 19 ноября 2026 года. ВинЛаб, Красное и Белое, Бристоль.</p>
+          <div class="font-serif-ed text-2xl font-semibold">Цены в России</div>
+          <p class="text-xs text-[#6B655E] mt-1.5 leading-relaxed">Ориентиры для 30 напитков с датами и источниками. Архив трёх сетей.</p>
         </button>
         <button type="button" data-nav="guide" class="card-ed p-5 text-left group">
           <div class="w-10 h-10 rounded-full bg-[#F2ECE1] flex items-center justify-center mb-3 group-hover:bg-[#1A1816] group-hover:text-white transition-colors">
@@ -187,7 +187,7 @@
                 <option value="abv">Крепость (% ABV)</option>
                 <option value="kcal">Калорийность (ккал/100 мл)</option>
                 <option value="sugar">Сахар (г/100 мл)</option>
-                <option value="priceNum">Акционная цена (₽ / 0,7 л)</option>
+                <option value="priceNum">Ориентир цены (₽ / 0,7 л)</option>
                 <option value="overall">Итоговый рейтинг (/10)</option>
               </select>
             </div>
@@ -224,32 +224,22 @@
         <div id="headToHeadBox" class="pt-2"></div>
       </div>
 
-      <!-- 15-Criteria Sortable Table -->
-      <div class="card-ed overflow-hidden">
-        <div class="p-5 border-b border-[#E5DDD0] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 class="font-serif-ed text-2xl font-semibold">Полная таблица по 15 критериям</h3>
-            <p class="text-xs text-[#6B655E]">Нажмите на заголовок столбца для сортировки или на название ликёра для перехода к обзору.</p>
-          </div>
-          <span class="text-[11px] text-[#6B655E] bg-[#F2ECE1] px-2.5 py-1 rounded-full self-start sm:self-auto">Прокручивайте таблицу влево/вправо →</span>
-        </div>
-        <div class="overflow-x-auto">
-          <div id="compareCatFilter" data-categories="cmp-cat" class="flex flex-wrap gap-1.5 mb-3">
-
-
-
-
-
-
-
-
-        </div>
-        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[980px]">
+      <section id="tableCard" class="card-ed">
+        <h3 class="font-serif-ed text-2xl font-semibold">Сравнение по 16 показателям</h3>
+        <p>Нажмите на название напитка, чтобы открыть его описание. Заголовки столбцов меняют сортировку.</p>
+        <div id="compareCatFilter" data-categories="cmp-cat" class="flex gap-1.5"></div>
+        <div class="table-window" role="region" aria-label="Сравнение напитков с прокруткой" tabindex="0">
+          <table class="w-full text-left text-xs sm:text-sm min-w-[980px]">
             <thead id="compareTableHead" class="bg-[#F2ECE1]/70 text-[#524C46] text-[11px] uppercase tracking-wider"></thead>
             <tbody id="compareTableBody" class="divide-y divide-[#EDE6DA]"></tbody>
           </table>
         </div>
-      </div>
+        <p>Листайте таблицу вправо, чтобы увидеть все показатели. Баллы от 0 до 10 отражают оценку редакции Atlas.</p>
+        <details class="table-key"><summary>Как читать значения и цены</summary>
+          <p>Калорийность и сахар указаны на 100 мл. Знак ≈ означает оценку или округление, знаки &lt; и &gt; обозначают границы. Для сортировки и графика используется значение на границе.</p>
+          <p>Цены пересчитаны на 0,7 л и округлены до рубля. Для Molinari приведена цена версии 40%, остальные характеристики относятся к версии 42%. В карточках есть даты, исходные объёмы и ссылки.</p>
+        </details>
+      </section>
 
       <!-- Specialized Rankings + Transparent Weighted Overall -->
       <div class="space-y-5">
@@ -261,7 +251,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Прозрачная методика</div>
-            <h3 class="font-serif-ed text-3xl font-semibold mt-0.5">Общий рейтинг LIQUEUR ATLAS</h3>
+            <h3 class="font-serif-ed text-3xl font-semibold mt-0.5">Рейтинг редакции Atlas</h3>
           </div>
           <div class="text-xs text-[#6B655E] bg-[#FAF7F2] border border-[#E5DDD0] px-3 py-2 rounded-xl">
             Формула: Вкус <b>25%</b> + Универсальность <b>20%</b> + Коктейли <b>20%</b> + Аромат <b>15%</b> + В чистом виде <b>10%</b> + Цена/качество <b>10%</b>
@@ -375,23 +365,14 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
           <div class="text-[11px] uppercase tracking-[0.18em] text-[#6B655E]">Раздел IV · Рынок РФ</div>
-          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Цены во Владивостоке</h2>
-          <p class="text-sm text-[#6B655E] mt-1">Сравнение трёх торговых сетей: ВинЛаб, Красное и Белое, Бристоль. Все суммы — в российских рублях (₽).</p>
-        </div>
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-xs font-medium self-start">
-          <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-          <span>Проверка: 19–21 ноября 2026 г.</span>
+          <h2 class="font-serif-ed text-3xl sm:text-4xl font-semibold mt-1">Цены в России</h2>
+          <p class="text-sm text-[#6B655E] mt-1">В каждой строке указаны объём бутылки и дата проверки. Для перехода к описанию нажмите на название.</p>
         </div>
       </div>
-
-      <!-- Honest Regional Notice -->
-      <div class="p-4 rounded-2xl bg-[#FBF5E6] border border-[#E7D3A3] text-xs text-[#5C4516] leading-relaxed">
-        <b>Важное уточнение по региональным витринам:</b> все три сети работают во Владивостоке (<a href="https://2gis.ru/vladivostok/branches/3518974079921789" target="_blank" rel="noopener" class="underline">ВинЛаб в 2ГИС</a>, <a href="https://2gis.ru/vladivostok/branches/70000001066030642" target="_blank" rel="noopener" class="underline">К&amp;Б в 2ГИС</a>, <a href="https://2gis.ru/vladivostok/branches/70000001046730091" target="_blank" rel="noopener" class="underline">Бристоль в 2ГИС</a>). В открытом веб-доступе без авторизации сайты <b>ВинЛаб</b> и <b>Бристоль</b> показывают витрину по умолчанию (Москва/МО), а <b>Красное и Белое</b> скрывает цены импортных ликёров до входа в личный кабинет. Фактические цены и остатки во Владивостоке уточняйте по прямым ссылкам после выбора конкретного магазина в приложении. Цены не выдумывались и отсутствующие товары не подменялись.
-      </div>
-
-      <!-- Store Filter -->
+      <p class="prices-note">Цены из открытых каталогов за ноябрь и декабрь 2026 года округлены до рубля. Стоимость и наличие во Владивостоке зависят от магазина.</p>
       <div class="flex flex-wrap gap-2">
-        <button type="button" data-store-filter="all" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1A1816] text-white">Все 3 сети</button>
+        <button type="button" data-store-filter="reference" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#1A1816] text-white">Вся коллекция</button>
+        <button type="button" data-store-filter="all" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Архив трёх сетей</button>
         <button type="button" data-store-filter="winelab" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">ВинЛаб</button>
         <button type="button" data-store-filter="kb" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Красное и Белое</button>
         <button type="button" data-store-filter="bristol" class="store-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-white border border-[#D7CEC0]">Бристоль</button>
@@ -867,9 +848,9 @@
     </div>
   </div>
 
-  <script src="./js/app.js?v=35"></script>
-  <script src="./js/bar-tools.js?v=36"></script>
+  <script src="./js/app.js?v=37"></script>
+  <script src="./js/bar-tools.js?v=37"></script>
   <script src="./js/night.js?v=35"></script>
-  <script src="./js/lounge.js?v=35"></script>
+  <script src="./js/lounge.js?v=37"></script>
 </body>
 </html>

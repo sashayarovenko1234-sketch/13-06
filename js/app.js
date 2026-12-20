@@ -9,15 +9,20 @@ const ATLAS_CATEGORIES = {
 const knownNumber = (value, suffix = '') =>
   Number.isFinite(value) ? value.toLocaleString('ru-RU') + suffix : '—';
 const bottlePrice = (value, prefix = '') => Number.isFinite(value) ? prefix + knownNumber(value, ' ₽') : 'Цена не проверена';
-const profileScore = value => Number.isFinite(value) ? value.toFixed(2) : '—';
+const nutrition = (l,key,unit='') => (l.general[key+'Qualifier'] || '') + knownNumber(l.general[key],unit);
+const per700 = l => Math.round(l.general.priceNum * 700 / l.general.priceMl);
+const volumeLabel = l => knownNumber(l.general.priceMl / 1000, ' л');
+const priceCaveat = l => l.id === 'molinari-sambuca' ? ' · 40%' : '';
+const comparePrice = l => '≈' + knownNumber(per700(l), ' ₽') + priceCaveat(l);
+const profileScore = value => Number.isFinite(value) ? value.toFixed(2).replace('.', ',') : '—';
 const formatCount = (count, label) => label + ' (' + count + ')';
 function buildCatalogControls() {
   const catOptions = Object.entries(ATLAS_CATEGORIES).map(([id, title]) =>
     [id, title, LIQUEURS.filter(l => l.category === id)]);
-  const create = (attr, css, pricesOnly = false) => {
+  const create = (attr, css) => {
     const rows = [['all', 'Все', LIQUEURS], ...catOptions];
     return rows.filter(([id, , entries]) => id === 'all' || entries.length).map(([id, label, entries]) => {
-      const count = pricesOnly ? entries.filter(x => PRICES_DATA.some(r => r.liqueurId === x.id)).length : entries.length;
+      const count = entries.length;
       const color = id === 'all' ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]';
       return `<button type="button" data-${attr}="${id}" class="${css} ${color}">${formatCount(count,label)}</button>`;
     }).join('');
@@ -32,7 +37,7 @@ function buildCatalogControls() {
         `<button class="cat-pill" data-cat-filter="${id}">${title}</button>`).join('');
       return;
     }
-    box.innerHTML = create(attr, css + ' rounded-full text-xs font-medium', attr === 'price-cat');
+    box.innerHTML = create(attr, css + ' rounded-full text-xs font-medium');
   });
   const opt = document.getElementById('fLiqueur');
   opt.innerHTML = `<option value="all">Все рецепты (${COCKTAILS.length})</option>`
@@ -71,7 +76,7 @@ function normalizeDrinkFields({general,production,taste,serving,prosCons,ratings
 
 async function bootAtlas() {
   try {
-    const responses = await Promise.all(['./data/catalog.json', './data/expansion.json?v=30'].map(url => fetch(url)));
+    const responses = await Promise.all(['./data/catalog.json?v=37', './data/expansion.json?v=37'].map(url => fetch(url)));
     if (responses.some(resp => !resp.ok)) throw new Error('Не удалось получить файлы каталога');
     const [catalog, expansion] = await Promise.all(responses.map(resp => resp.json()));
     LIQUEURS = [...(catalog.liqueurs || []), ...expansion.liqueurs];
@@ -110,7 +115,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       sortCol: 'overall',
       sortDir: 'desc',
       catalogCategory: 'all',
-      storeFilter: 'all',
+      storeFilter: 'reference',
       priceCat: 'all',
       compareCat: 'all',
       guideTask: 'cocktails',
@@ -263,6 +268,9 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         if (validViews.includes(section)) {
           if (currentModalCocktailId) closeCocktailModal({ skipHash: true });
           navigateTo(section, null, { skipHash: true });
+          if (section === 'compare' && param === 'table') {
+            requestAnimationFrame(() => document.getElementById('tableCard').scrollIntoView({behavior:'instant'}));
+          }
         }
       } finally {
         isApplyingHash = false;
@@ -363,18 +371,18 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3">
                   <div class="bg-white/85 rounded-xl p-2.5 border border-black/5">
                     <div class="text-[10px] uppercase text-[#6B655E]">Крепость</div>
-                    <div class="font-semibold text-sm mt-0.5">${l.general.abv}%</div>
+                    <div class="font-semibold text-sm mt-0.5">${knownNumber(l.general.abv,'%')}</div>
                   </div>
                   <div class="bg-white/85 rounded-xl p-2.5 border border-black/5">
-                    <div class="text-[10px] uppercase text-[#6B655E]">Калории</div>
-                    <div class="font-semibold text-sm mt-0.5">${knownNumber(l.general.kcal, ' ккал')}</div>
+                    <div class="text-[10px] uppercase text-[#6B655E]">Ккал / 100 мл</div>
+                    <div class="font-semibold text-sm mt-0.5">${nutrition(l,'kcal')}</div>
                   </div>
                   <div class="bg-white/85 rounded-xl p-2.5 border border-black/5">
-                    <div class="text-[10px] uppercase text-[#6B655E]">Сахар/100мл</div>
-                    <div class="font-semibold text-sm mt-0.5">${l.id === 'bols-cassis' ? '≥45 г' : knownNumber(l.general.sugar, ' г')}</div>
+                    <div class="text-[10px] uppercase text-[#6B655E]">Сахар / 100 мл</div>
+                    <div class="font-semibold text-sm mt-0.5">${nutrition(l,'sugar',' г')}</div>
                   </div>
                   <div class="bg-white/85 rounded-xl p-2.5 border border-black/5">
-                    <div class="text-[10px] uppercase text-[#6B655E]">Рейтинг</div>
+                    <div class="text-[10px] uppercase text-[#6B655E]">Балл Atlas</div>
                     <div class="font-semibold text-sm mt-0.5" style="color:${l.accent};">${Number.isFinite(l.overallScore) ? profileScore(l.overallScore)+' / 10' : '—'}</div>
                   </div>
                 </div>
@@ -384,7 +392,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <button type="button" id="jumpCocktailsBtn" aria-controls="drinkRecipes" class="px-4 py-2 rounded-full text-xs font-medium text-white flex items-center gap-1.5" style="background:${l.accent};">
                   <i data-lucide="wine" class="w-3.5 h-3.5"></i> Коктейли · ${relatedCocktails.length}
                 </button>
-                <button type="button" data-nav="prices" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0] hover:border-[#1A1816]">
+                <button type="button" data-nav="prices" data-price-for="${l.id}" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0] hover:border-[#1A1816]">
                   Цены
                 </button>
                 <button class="detail-profile-link" data-profile>Вкус</button>
@@ -398,14 +406,14 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <div class="relative flex-1 flex items-center justify-center p-5 sm:p-7 min-h-[320px] sm:min-h-[380px] bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] overflow-hidden winelab-stage">
                 <span aria-hidden="true" class="bottle-name" style="--letters:${l.shortName.length}">${l.shortName}</span>
                 <svg aria-hidden="true" viewBox="0 0 320 220" class="winelab-ribbon-bg pointer-events-none select-none"><path d="M24 148 C 12 72, 128 32, 196 108 C 248 166, 306 132, 294 64 C 282 12, 178 26, 134 114 C 98 184, 38 192, 24 148 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-                <img draggable="false" tabindex="0" role="button" decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация бутылки' : 'фото бутылки'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
+                <img draggable="false" tabindex="0" role="button" decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация бутылки' : 'фото бутылки'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${volumeLabel(l)}" />
                 <button data-save-drink="${l.id}" class="save-drink" aria-label="Избранное · ${l.shortName}" aria-pressed="${savedDrinks.has(l.id)}">${heart}</button>
                 <span class="zoom-hint">${l.editorialImage?'Иллюстрация':'Увеличить ↗'}</span>
               </div>
               <div class="px-4 py-3 sm:px-5 bg-white border-t border-[#E5DDD0] flex items-center justify-between gap-3">
                 <div>
-                  <div class="text-[10px] uppercase tracking-[0.14em] text-[#6B655E]">Ориентир цены · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}</div>
-                  <div class="font-serif-ed text-2xl font-bold text-[#1A1816] leading-tight">${bottlePrice(l.general.priceNum, 'от ')}</div>
+                  <div class="text-[10px] uppercase tracking-[0.14em] text-[#6B655E]">Ориентир цены · ${volumeLabel(l)}</div>
+                  <div class="font-serif-ed text-2xl font-bold text-[#1A1816] leading-tight">${bottlePrice(l.general.priceNum, '≈ ') + priceCaveat(l)}</div>
                   ${l.bottlePhotoSource ? `<a class="atlas-photo-credit" href="${l.bottlePhotoSource}" target="_blank" rel="noopener noreferrer">Источник фото</a>` : ''}
                 </div>
                 <button type="button" id="detailToggleMyBarBtn" class="px-4 py-2 rounded-full text-xs font-medium transition-colors ${state.myBar && state.myBar.liqueurs && state.myBar.liqueurs.includes(l.id) ? 'bg-[#1B4D3E] text-white' : 'bg-[#1A1816] text-white hover:opacity-90'}">
@@ -437,14 +445,14 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Производитель</div><div class="font-medium mt-0.5">${l.general.producer}</div></div>
-            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Страна производства</div><div class="font-medium mt-0.5">${l.general.country}</div></div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Происхождение</div><div class="font-medium mt-0.5">${l.general.country}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Категория напитка</div><div class="font-medium mt-0.5">${l.general.type}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Крепость</div><div class="font-medium mt-0.5">${l.general.abvLabel || l.general.abv.toLocaleString('ru-RU') + '% об.'}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Содержание сахара</div><div class="font-medium mt-0.5">${l.general.sugarLabel}</div></div>
             <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Калорийность</div><div class="font-medium mt-0.5">${l.general.kcalLabel}</div></div>
-            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Стандартные объёмы</div><div class="font-medium mt-0.5">${l.general.volumes}</div></div>
-            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Ориентир цены в РФ</div><div class="font-medium mt-0.5">${l.general.priceRu}</div></div>
-            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Диетический статус</div><div class="font-medium mt-0.5">${l.general.vegan == null ? 'Не подтверждён' : l.general.vegan ? 'Без молочных продуктов' : 'Не веганский; проверьте состав'}</div></div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Объёмы в каталогах</div><div class="font-medium mt-0.5">${l.general.volumes}</div></div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Ориентир цены в РФ</div><div class="font-medium mt-0.5">${l.general.priceRu} <small>· ${l.general.priceRef.date}</small></div></div>
+            <div class="p-3 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><div class="text-[11px] text-[#6B655E]">Особенности состава</div><div class="font-medium mt-0.5">${l.general.compositionNote || (l.general.vegan ? 'Без молочных продуктов' : l.id === 'baileys' ? 'Содержит молочные сливки.' : 'Содержит мёд.')}</div></div>
           </div>
           <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA] text-xs sm:text-sm">
             <span class="text-[#6B655E] font-medium">Основное сырьё: </span>${l.general.rawMaterial}
@@ -484,7 +492,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><b>Послевкусие:</b> ${l.taste.aftertaste}</div>
             </div>
             <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EDE6DA] space-y-3">
-              <div class="text-xs font-semibold uppercase tracking-wider text-[#6B655E]">Сенсорные шкалы (0–10)</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#6B655E]">Вкусовые характеристики · оценка Atlas от 0 до 10</div>
               ${hasProfile(l) ? "" : "<p>Числовых оценок пока нет.</p>"}
               ${TASTE_LABELS.map(([key, label]) => {
                 const v = l.taste.scores[key];
@@ -566,7 +574,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="w-6 h-6 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:${l.accent};">Ж</span>
-              <h2 class="font-serif-ed text-2xl sm:text-3xl font-semibold">Итоговая оценка</h2>
+              <h2 class="font-serif-ed text-2xl sm:text-3xl font-semibold">Редакционная оценка Atlas</h2>
             </div>
             <div class="px-4 py-1.5 rounded-full text-sm font-semibold text-white" style="background:${l.accent};">Итого: ${Number.isFinite(l.overallScore) ? profileScore(l.overallScore)+' / 10' : '—'}</div>
           </div>
@@ -579,7 +587,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
                 <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EDE6DA] space-y-1.5">
                   <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold">${label}</span>
-                    <span class="font-serif-ed text-xl font-bold" style="color:var(--tone);">${Number.isFinite(item.score) ? item.score.toFixed(1) : '—'}</span>
+                    <span class="font-serif-ed text-xl font-bold" style="color:var(--tone);">${Number.isFinite(item.score) ? item.score.toFixed(1).replace('.', ',') : '—'}</span>
                   </div>
                   <p class="text-xs text-[#524C46] leading-relaxed">${item.reason}</p>
                 </div>`;
@@ -663,8 +671,8 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     const COMPARE_COLS = [
       { key: 'name', label: 'Напиток' },
       { key: 'abv', label: 'Крепость %', get: l => l.general.abv },
-      { key: 'kcal', label: 'Ккал/100мл', get: l => l.general.kcal },
-      { key: 'sugar', label: 'Сахар г/100', get: l => l.general.sugar, fmt: (v, l) => l.id === 'bols-cassis' ? '≥45' : v },
+      { key: 'kcal', label: 'Ккал / 100 мл', get: l => l.general.kcal, fmt: (_,l) => nutrition(l,'kcal') },
+      { key: 'sugar', label: 'Сахар, г / 100 мл', get: l => l.general.sugar, fmt: (_,l) => nutrition(l,'sugar') },
       { key: 'sweetness', label: 'Сладость', get: l => l.taste.scores.sweetness },
       { key: 'acidity', label: 'Кислотн.', get: l => l.taste.scores.acidity },
       { key: 'bitterness', label: 'Горечь', get: l => l.taste.scores.bitterness },
@@ -675,7 +683,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       { key: 'neat', label: 'Чистым', get: l => l.ratings.neat.score },
       { key: 'cocktails', label: 'Коктейли', get: l => l.ratings.cocktails.score },
       { key: 'gastro', label: 'Гастрон.', get: l => l.ratings.gastroScore },
-      { key: 'priceNum', label: 'Цена (₽)', get: l => l.general.priceNum, fmt: v => knownNumber(v, ' ₽') },
+      { key: 'priceNum', label: 'Цена за 0,7 л', get: per700, fmt: (_,l) => comparePrice(l) },
       { key: 'value', label: 'Цена/кач.', get: l => l.ratings.value.score },
       { key: 'overall', label: 'Итог', get: l => l.overallScore, fmt: profileScore }
     ];
@@ -753,7 +761,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         if (metric === 'abv') return l.general.abv;
         if (metric === 'kcal') return l.general.kcal;
         if (metric === 'sugar') return l.general.sugar;
-        if (metric === 'priceNum') return l.general.priceNum;
+        if (metric === 'priceNum') return per700(l);
         return l.overallScore;
       };
       const barCtx = document.getElementById('barChart').getContext('2d');
@@ -771,7 +779,15 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {callbacks:{label:ctx=>{
+              const l=chosen[ctx.dataIndex];
+              if (metric === 'priceNum') return comparePrice(l);
+              if (metric === 'sugar' || metric === 'kcal') return nutrition(l,metric,metric==='sugar'?' г':' ккал');
+              return knownNumber(ctx.raw,metric==='abv'?'%':' / 10');
+            }}}
+          },
           scales: {
             y: {
               beginAtZero: true,
@@ -795,10 +811,10 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       }
       const [a, b] = chosen;
       const rows = [
-        ['Крепость', a.general.abv + '%', b.general.abv + '%'],
-        ['Калорийность', knownNumber(a.general.kcal, ' ккал'), knownNumber(b.general.kcal, ' ккал')],
-        ['Сахар / 100 мл', (a.id === 'bols-cassis' ? '≥45 г' : knownNumber(a.general.sugar, ' г')), (b.id === 'bols-cassis' ? '≥45 г' : knownNumber(b.general.sugar, ' г'))],
-        ['Акция 0,7 л', knownNumber(a.general.priceNum, ' ₽'), knownNumber(b.general.priceNum, ' ₽')],
+        ['Крепость', knownNumber(a.general.abv,'%'), knownNumber(b.general.abv,'%')],
+        ['На 100 мл', nutrition(a,'kcal',' ккал'), nutrition(b,'kcal',' ккал')],
+        ['Сахар / 100 мл', nutrition(a,'sugar',' г'), nutrition(b,'sugar',' г')],
+        ['Цена за 0,7 л', comparePrice(a), comparePrice(b)],
         ['В чистом виде', knownNumber(a.ratings.neat.score, ' / 10'), knownNumber(b.ratings.neat.score, ' / 10')],
         ['Для коктейлей', knownNumber(a.ratings.cocktails.score, ' / 10'), knownNumber(b.ratings.cocktails.score, ' / 10')],
         ['Итоговый балл', profileScore(a.overallScore), profileScore(b.overallScore)]
@@ -806,9 +822,9 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       box.innerHTML = `
         <div class="rounded-2xl border border-[#E5DDD0] bg-[#FAF7F2] p-4 space-y-3">
           <div class="flex items-center justify-between text-xs uppercase tracking-wider font-semibold">
-            <span style="color:${a.accent};">${a.name}</span>
+            <span style="color:${tint(a)};">${a.name}</span>
             <span class="text-[#6B655E]">VS</span>
-            <span style="color:${b.accent};">${b.name}</span>
+            <span style="color:${tint(b)};">${b.name}</span>
           </div>
           <div class="divide-y divide-[#E5DDD0]">
             ${rows.map(([lbl, va, vb]) => `
@@ -825,8 +841,8 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       document.getElementById('compareTableHead').innerHTML = `
         <tr>
           ${COMPARE_COLS.map(c => `
-            <th class="px-3 py-3 cursor-pointer hover:text-[#1A1816] select-none whitespace-nowrap" data-sort-col="${c.key}">
-              ${c.label} ${state.sortCol === c.key ? (state.sortDir === 'desc' ? '↓' : '↑') : ''}
+            <th scope="col" class="whitespace-nowrap" ${state.sortCol===c.key ? 'aria-sort="'+(state.sortDir==='desc'?'descending':'ascending')+'"' : ''}>
+              <button type="button" data-sort-col="${c.key}">${c.label}${state.sortCol===c.key ? (state.sortDir==='desc'?' ↓':' ↑') : ''}</button>
             </th>`).join('')}
         </tr>`;
 
@@ -850,7 +866,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               return `<td class="px-3 py-3 font-semibold whitespace-nowrap"><button type="button" data-open-detail="${l.id}" class="flex items-center gap-2 hover:underline text-left"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${l.accent};"></span>${l.shortName}</button></td>`;
             }
             const raw = c.get(l);
-            const txt = raw == null ? '—' : c.fmt ? c.fmt(raw, l) : raw;
+            const txt = raw == null ? '—' : c.fmt ? c.fmt(raw, l) : knownNumber(raw);
             return `<td class="px-3 py-3 whitespace-nowrap ${c.key === 'overall' ? 'font-bold text-[#1A1816]' : 'text-[#4A453F]'}">${txt}</td>`;
           }).join('')}
         </tr>`).join('');
@@ -860,7 +876,12 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           const k = th.dataset.sortCol;
           if (state.sortCol === k) state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
           else { state.sortCol = k; state.sortDir = 'desc'; }
+          const tableWindow=document.querySelector('.table-window');
+          const oldLeft=tableWindow.scrollLeft;
           renderCompareTable();
+          tableWindow.scrollTop=0;
+          tableWindow.scrollLeft=oldLeft;
+          document.querySelector('[data-sort-col="'+k+'"]').focus({preventScroll:true});
         });
       });
     }
@@ -869,8 +890,8 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       const awards = [
         { title: 'Лучший по вкусу', id: 'cointreau', score: '9,5 / 10', why: 'Кристальная чистота эфирных масел сладкого и горького апельсина без приторности.' },
         { title: 'Лучшая текила 100% агавы', id: 'espolon-blanco', score: '9,0 / 10', why: 'Эталонный баланс чистой голубой агавы, цитрусов и перца для Paloma и Margarita.' },
-        { title: 'Лучший для коктейлей', id: 'cointreau', score: '10,0 / 10', why: 'Фундамент 500+ классических рецептов при 40% ABV (вместе с Absolut 9,5 и Espolòn 9,5).' },
-        { title: 'Лучший в чистом виде', id: 'baileys', score: '9,5 / 10', why: 'Бархатистая сливочно-шоколадная гармония со льдом; среди крепких — Jägermeister (9,0) и Espolòn (8,5).' },
+        { title: 'Лучший для коктейлей', id: 'cointreau', score: '10,0 / 10', why: 'Апельсиновая цедра подчёркивает лайм в Margarita и коньяк в Sidecar.' },
+        { title: 'Лучший в чистом виде', id: 'baileys', score: '9,5 / 10', why: 'На льду мягкая сливочная текстура хорошо сочетается с какао и ванилью.' },
         { title: 'Лучший по цене и качеству', id: 'jim-beam-bourbon', score: '9,5 / 10', why: '4-летний кентуккийский бурбон от 1 400 ₽ за 0,7 л — делит первое место с Jägermeister (от 1 390 ₽).' },
         { title: 'Самый интересный профиль', id: 'jagermeister', score: '9,5 / 10 аромат', why: '56 растительных компонентов и дубовая выдержка; среди виски выделяется угольная мягкость Jack Daniel’s.' }
       ];
@@ -902,7 +923,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         'bols-triple-sec': 'Сильная барная 38%-я база (9,0 за коктейли), но уступает Cointreau в глубине и акционной цене.',
         'jim-beam-apple': 'Освежающий яблочно-бурбонный хайбол-формат (32,5%) с хорошим балансом цены и качества (8,5).',
         passoa: 'Яркая звезда Pornstar Martini с живой кислинкой маракуйи, но дороже аналогов в РФ (2 300 ₽).',
-        'bols-cassis': 'Классический смородиновый модификатор для Kir Royale, но слишком сладок (≥45 г/100 мл) для соло.',
+        'bols-cassis': 'Классический смородиновый модификатор для Kir Royale, но слишком сладок (более 40 г/100 мл) для соло.',
         'olmeca-gold': 'Доступная миксто-текила с карамельно-дубовым оттенком для вечеринок и шотов.',
         'olmeca-silver': 'Базовая недорогая миксто-текила для массовых коктейлей; проще по букету, чем 100% агава Espolòn.',
         'beefeater-gin': 'Эталонный лондонский сухой джин с ярким можжевельником и цитрусами — база для Negroni и Dry Martini.',
@@ -917,7 +938,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
             <div class="w-9 h-9 rounded-full flex items-center justify-center font-serif-ed text-xl font-bold text-white shrink-0" style="background:${l.accent};">${idx + 1}</div>
             <div>
               <div class="font-semibold text-sm sm:text-base">${l.name}</div>
-              <div class="text-xs text-[#524C46] mt-0.5">${reasons[l.id] || l.subtitle || ''}</div>
+              <div class="text-xs text-[#524C46] mt-0.5">${reasons[l.id] || l.editorialNote || l.subtitle}</div>
             </div>
           </div>
           <div class="flex items-center gap-3 sm:shrink-0 pl-12 sm:pl-0">
@@ -1064,7 +1085,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           <div>
             ${cell.price
               ? `<div class="font-serif-ed text-2xl font-bold text-[#1A1816]">${cell.price}</div>
-                 <div class="text-[11px] text-[#6B655E]">Баз. ${cell.basePrice} · ${cell.volume}</div>`
+                 <div class="text-[11px] text-[#6B655E]">${cell.basePrice ? 'Баз. '+cell.basePrice+' · ' : ''}${cell.volume}</div>`
               : `<div class="text-xs font-medium text-[#524C46]">${cell.statusText}</div>
                  <div class="text-[11px] text-[#6B655E]">Объём: ${cell.volume}</div>`
             }
@@ -1076,6 +1097,44 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
     function renderPrices() {
       const f = state.storeFilter;
+      const available = f === 'reference' ? LIQUEURS : LIQUEURS.filter(l => PRICES_DATA.some(r => r.liqueurId === l.id));
+      if (!available.some(l => l.category === state.priceCat)) state.priceCat = 'all';
+      document.querySelectorAll('[data-store-filter]').forEach(b => {
+        const active = b.dataset.storeFilter === f;
+        b.setAttribute('aria-pressed',active);
+        b.classList.toggle('bg-[#1A1816]',active);
+        b.classList.toggle('text-white',active);
+        b.classList.toggle('bg-white',!active);
+      });
+      document.querySelectorAll('[data-price-cat]').forEach(btn=>{
+        const cat = btn.dataset.priceCat;
+        const count = available.filter(x => cat === 'all' || x.category === cat).length;
+        btn.hidden = !count;
+        btn.textContent = formatCount(count, cat==='all'?'Все':ATLAS_CATEGORIES[cat]);
+        const active = cat===state.priceCat;
+        btn.setAttribute('aria-pressed',active);
+        btn.className = 'price-cat-btn px-3 py-1 rounded-full text-xs font-medium ' +
+          (active ? 'bg-[#1A1816] text-white' : 'bg-[#F2ECE1] text-[#524C46]');
+      });
+      const box = document.getElementById('pricesContainer');
+      box.classList.toggle('price-index', f === 'reference');
+      if(f === 'reference'){
+        box.innerHTML = available.filter(l => state.priceCat==='all'||l.category===state.priceCat).map(l=>{
+          const g=l.general, ref=g.priceRef;
+          return `<article id="price-${l.id}" class="price-row card-ed">
+            <button type="button" data-open-detail="${l.id}">
+              <img src="${l.bottleImg}" alt="" loading="lazy">
+              <strong>${l.shortName}</strong>
+              <span>${bottlePrice(g.priceNum,'≈ ')}</span>
+            </button>
+            <div><span>${volumeLabel(l)}${ref.detail?' · '+ref.detail:''}</span>
+              <a href="${ref.url}" target="_blank" rel="noopener noreferrer">${ref.title} ↗</a>
+              <time>${ref.date}</time>
+            </div>
+          </article>`;
+        }).join('');
+        return;
+      }
       const filteredPrices = PRICES_DATA.filter(row => {
         if (state.priceCat === 'all') return true;
         const l = getLiqueur(row.liqueurId);

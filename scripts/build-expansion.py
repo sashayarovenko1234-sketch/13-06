@@ -8,7 +8,7 @@ import re
 root = Path(__file__).resolve().parents[1]
 base = json.loads((root / 'data/catalog.json').read_text())
 raw = (root / 'data/atlas-expansion.txt').read_text()
-unknown = 'Не подтверждено'
+profiles = json.loads((root / 'data/drink-profiles.json').read_text())
 # Official bottle packshots; Hennessy's is from the brand's press release.
 bottle_photo_sources = {
     'kahlua': 'https://www.pernod-ricard.com/en/brands/kahlua',
@@ -22,19 +22,6 @@ bottle_photo_sources = {
     'tanqueray-london-dry': 'https://www.tanqueray.com/en-gb/tanqueray-london-dry-gin',
     'jameson': 'https://www.pernod-ricard.com/en/brands/jameson',
     'hennessy-vs': 'https://www.prnewswire.com/news-releases/hennessy-introduces-new-packaging-for-very-special-marque-302230034.html',
-}
-profiles = {
-  'kahlua': ('Кофейный ликёр с ромовой основой.', 'Чёрный кофе, тростниковый сахар и ромовая основа.', ['Какао', 'Сливки', 'Эспрессо'], 'Кофейный акцент подходит для коротких десертных коктейлей.'),
-  'malibu': ('Кокосовый ликёр на ромовой основе.', 'Ромовая основа и кокосовый вкусовой профиль.', ['Ананас', 'Лайм', 'Имбирь'], 'Кокосовая сладость хорошо заметна даже в длинном миксе.'),
-  'disaronno': ('Итальянский амаретто.', 'Рецептура закрыта; миндальные ноты описывают вкус, а не подтверждают состав.', ['Лимон', 'Кофе', 'Вишня'], 'В кислом коктейле лимон сдерживает сладость марципанового профиля.'),
-  'midori': ('Яркий дынный ликёр.', 'Дынный вкусовой профиль.', ['Лайм', 'Огурец', 'Ананас'], 'Лайм и лимон дают контраст сладкой дыне.'),
-  'molinari-sambuca': ('Итальянская самбука с анисом.', 'Анисовый вкусовой профиль.', ['Кофе', 'Грейпфрут', 'Имбирь'], 'Анис даёт сильный аромат даже в небольшом количестве.'),
-  'frangelico': ('Итальянский ликёр с профилем лесного ореха.', 'Лесной орех; проверяйте упаковку, если важно содержание аллергенов.', ['Кофе', 'Какао', 'Груша'], 'Фундук и кофе подчёркивают друг друга в десертных рецептах.'),
-  'st-germain': ('Цветочный французский ликёр.', 'Цветки бузины; фруктовые ноты описывают вкусовой профиль.', ['Лимон', 'Огурец', 'Сухое игристое'], 'Сухое игристое и цитрус уравновешивают сладость.'),
-  'bacardi-carta-blanca': ('Белый ром с лёгким профилем.', 'Дистиллят из сахарного тростника.', ['Лайм', 'Ананас', 'Мята'], 'Сдержанный характер оставляет место цитрусам и фруктам.'),
-  'tanqueray-london-dry': ('Сухой джин с выраженным можжевельником.', 'Можжевельник, кориандр и другие ботанические компоненты.', ['Тоник', 'Лайм', 'Огурец'], 'В сухих коктейлях можжевельник остаётся отчётливым.'),
-  'jameson': ('Купажированный ирландский виски.', 'Купаж пот-стилл и зерновых виски.', ['Имбирь', 'Яблоко', 'Кофе'], 'Мягкий зерновой профиль подходит и для хайболов, и для кофе.'),
-  'hennessy-vs': ('Французский коньяк категории VS.', 'Купаж виноградных спиртов, выдержанных в дубе.', ['Апельсин', 'Груша', 'Кофе'], 'Дубовые ноты остаются заметными с цитрусом и имбирём.'),
 }
 flavor_words = {'citrus':'Цитрусовый', 'fruity':'Фруктовый', 'creamy':'Десертный, округлый', 'bitter':'С горьковатым акцентом', 'herbal':'Травяной или пряный'}
 methods = {'B':('Build','Хайбол','Лёгкая','highball'), 'S':('Shake','Купе','Средняя','coupe'), 'T':('Stir','Рокс','Лёгкая','rocks'), 'H':('Build','Термостойкая кружка','Лёгкая','hot')}
@@ -54,34 +41,48 @@ for line in raw.splitlines():
     parts = line.lstrip('!').split('|')
     if len(parts) == 11:
         did, cat, name, short, producer, country, abv, style, aroma, color, official = parts
-        lead, source_notes, pairs, use = profiles[did]
-        new[did] = dict(id=did, category=cat, name=name, shortName=short, subtitle=lead+' '+aroma+'.',
-            accent=color, accentDark=color, accentSoft='#F2ECE1', editorialNote=use, bottlePhotoSource=bottle_photo_sources[did],
+        assert did not in new and did not in base_map, did
+        profile = profiles[did]
+        new[did] = dict(profile, id=did, category=cat, name=name, shortName=short,
+            accent=color, accentDark=color, accentSoft='#F2ECE1', bottlePhotoSource=bottle_photo_sources[did],
             img=f'./assets/bottle_{did}.webp', bottleImg=f'./assets/bottle_{did}.webp',
-            general=dict(producer=producer, country=country, type=style, rawMaterial=source_notes,
-                         abv=float(abv), abvLabel=abv.replace('.',',')+'% об. · зависит от рынка',
-                         sugar=None, sugarLabel=unknown, kcal=None, kcalLabel=unknown,
-                         volumes='Зависит от рынка', priceRu='Нет проверенной цены для Владивостока',
-                         priceNum=None, vegan=None),
-            production=dict(ingredients=source_notes, keyFlavorDrivers=aroma, technology='Подробности: у производителя.',
-                            uniqueness=lead, comparisonDiff=use),
-            taste=dict(aroma=aroma, initial=unknown, mainProfile=aroma, textureDesc=unknown,
-                       aftertaste=unknown, scores=dict.fromkeys(('sweetness','acidity','bitterness','spiciness','body','aromaIntensity','flavorIntensity','aftertasteLen','freshness','complexity'))),
-            serving=dict(neat='Профиль можно оценить без миксеров.', rocks='Лёд меняет концентрацию и температуру напитка.',
-                         mixers=', '.join(pairs), cocktails='', pairingsNote=use, temp='По рецепту', glassware='Подбирается по рецепту.'),
-            gastronomy=[dict(item=pairs[0],why=use)],
-            prosCons=dict(pros=[use], cons=['Нет подтверждённых локальных цен и дегустационной оценки.'],
-                          mayLike=aroma, mayDislike='Профиль может меняться от сочетания ингредиентов.',
-                          audience='Для изучения коктейльной классики и вариаций.'),
-            ratings={**{k:dict(score=None,reason='Ещё не оценён по единой методике Atlas.') for k in ('taste','aroma','versatility','cocktails','neat','value')}, 'gastroScore':None},
-            sources=[dict(title='Сайт производителя', url=official)])
+            general=dict(profile['general'], producer=producer, country=country, type=style,
+                         abv=float(abv), abvLabel=abv.replace('.',',')+'% об.'),
+            taste=dict(profile['taste'], aroma=aroma),
+            sources=[dict(title='Сайт производителя', url=official), *profile['sources']])
     elif len(parts) == 6 and gid:
         groups[gid].append(parts)
     else:
         raise ValueError(f'Некорректная строка: {line}')
 
 assert len(new) == 11, f'new drinks: {len(new)}'
+assert set(profiles) == set(new), set(profiles)^set(new)
 drinks = base_map | new
+
+def check_profile(drink):
+    """Reject missing values, but allow a legitimate zero, e.g. for sugar."""
+    did = drink['id']
+    g, taste, ratings = drink['general'], drink['taste'], drink['ratings']
+    for key in ('abv','kcal','sugar','priceNum','priceMl'):
+        assert isinstance(g[key], (int, float)) and g[key] >= 0, (did, key)
+    assert min(g['abv'], g['kcal'], g['priceNum'], g['priceMl']) > 0, did
+    assert g['priceRef']['url'].startswith('https://') and g['priceRef']['date'], did
+    assert drink['subtitle'] and len(drink['gastronomy']) >= 3 and drink['sources'] and drink['history'], did
+    assert all(taste.get(k) or taste.get(alias) for k, alias in (
+        ('aroma','aroma'), ('initial','attack'), ('mainProfile','profile'),
+        ('textureDesc','texture'), ('aftertaste','finish'))), did
+    scales = ('sweetness','acidity','bitterness','spiciness','body','aromaIntensity',
+              'flavorIntensity','aftertasteLen','freshness','complexity')
+    values = [taste['scores'][k] for k in scales]+[taste['fruitiness'], ratings['gastroScore']]
+    for key in ('taste','aroma','versatility','cocktails','neat','value'):
+        entry = ratings[key]
+        assert entry.get('reason') or entry.get('why'), (did,key)
+        values.append(entry['score'])
+    assert all(isinstance(n, (int,float)) and 0 <= n <= 10 for n in values), did
+
+for drink in drinks.values():
+    check_profile(drink)
+
 assert set(groups) == set(drinks), f'Некорректные группы {set(groups)^set(drinks)}'
 abv_references = [(r'водка|белый ром|выдержанный ром|джин|коньяк|текила|виски|бурбон|bénédictine',40),
                   (r'красный вермут|сухой вермут|сухой херес',16),
