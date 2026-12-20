@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'liqueur-atlas:' + self.registration.scope + ':';
-const CACHE_NAME = CACHE_PREFIX + 'v35';
+const CACHE_NAME = CACHE_PREFIX + 'v36';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ const CORE_ASSETS = [
   './data/catalog.json',
   './data/expansion.json?v=30',
   './js/app.js?v=35',
-  './js/bar-tools.js?v=35',
+  './js/bar-tools.js?v=36',
   './js/vendor/chart-4.4.1.min.js',
   './js/vendor/atlas-icons.min.js',
   './assets/fonts/inter-cyrillic.woff2',

@@ -1088,44 +1088,114 @@ function renderQuickPicker() {
       return 'coupe';
     }
 
-    function buildAnimatedGlassSVG(c) {
+    // The lip and garnish share the same coordinates as the glass outline.
+    const glassRims = {
+      coupe: [168, 75], wine: [154, 54], flute: [134, 42],
+      highball: [148, 44], shot: [140, 92], rocks: [158, 92]
+    };
+
+    function coatedRim(rx, ry, half) {
+      // Draw the near and far sides of the same rim, leaving half bare if requested.
+      const arc = `M0 ${-ry} a${rx} ${ry} 0 0 1 0 ${2*ry}` +
+        (half ? '' : ` a${rx} ${ry} 0 0 1 0 ${-2*ry}`);
+      return `<g data-rim="${half?'half':'full'}" fill="none" stroke-linecap="round">
+        <path d="${arc}" stroke="#82929c" stroke-width="4" opacity=".58"/>
+        <path d="${arc}" stroke="#e0e5e3" stroke-width="3.1" stroke-dasharray=".7 2 .3 1.6 1 2.4"/>
+        <path d="${arc}" stroke="#fff" stroke-width="1.8" stroke-dasharray=".1 3 1.3 2" transform="translate(0 -1.25)"/>
+        <path d="${arc}" stroke="#becacc" stroke-width="1.5" stroke-dasharray=".8 3.5 .2 2.6" transform="translate(0 1.3)"/>
+      </g>`;
+    }
+
+    function rimDecoration(label) {
+      if (!label || /^(нет|без украшения)/.test(label)) return '';
+      const citrus = label.match(/лайм|лимон|грейпфрут|апельсин|мандарин/);
+      if (citrus) {
+        const [rind, flesh] = ({
+          лайм:['#54882c','#b9d766'], лимон:['#da9f18','#ffe077'],
+          грейпфрут:['#e48040','#ff967d']
+        })[citrus[0]] || ['#d66b19','#ffb04c'];
+        if (/цедр|твист/.test(label)) {
+          return `<path d="M-19 6 Q-9 -6 0 0 C12 9 2 15 9 17" stroke="${rind}" stroke-width="4.3" stroke-linecap="round" fill="none"/>
+            <path d="M-19 5 Q-9 -7 0 -1 C12 8 2 14 9 16" stroke="${flesh}" stroke-width="1.6" stroke-linecap="round" fill="none"/>`;
+        }
+        const wheel = /колес|кольц|колеч|чипс/.test(label);
+        const shape = wheel ? '<circle r="15"/>' : '<path d="M-17 1a17 17 0 0 1 34 0Z"/>';
+        return `<g transform="rotate(-27)" fill="${flesh}" stroke-linejoin="round">
+          <g stroke="${rind}" stroke-width="4">${shape}</g>
+          <g stroke="#fff3c9" stroke-width="1.5">${shape}
+            <path d="M0 0V-15 M0 0L-11 -10 M0 0L11 -10 ${wheel?'M-15 0H15 M0 0V15 M0 0L11 10 M0 0L-11 10':''}"/>
+          </g>
+          <circle r="1.7" fill="#fff3c9"/>
+        </g>`;
+      }
+      if (/мят|базилик/.test(label)) {
+        return `<path d="M-4 9L1 -6 M0 -2Q-13 0 -17 -14Q-2 -16 0 -2 M0 -2Q-4 -21 10 -23Q16 -9 0 -2 M0 -2Q9 -12 18 -6Q10 3 0 -2" stroke="#477838" stroke-width="1.8" fill="#7eb15d"/>`;
+      }
+      if (/яблок|груш/.test(label)) {
+        return '<path d="M-16 -9 Q-5 18 14 9Z" fill="#fff2b0" stroke="#90aa49" stroke-width="2.4" stroke-linejoin="round"/>';
+      }
+      if (/вишн|ягод|смородин|малин|клюкв|ежевик|клубник/.test(label)) {
+        return '<circle cx="-4" cy="1" r="8" fill="#a8243a" stroke="#671d2d" stroke-width="1.5"/><path d="M-4 -6Q0 -18 13 -22" fill="none" stroke="#729049" stroke-width="2"/><circle cx="-7" cy="-2" r="1.6" fill="#ffb5a8"/>';
+      }
+      if (/маракуй/.test(label)) {
+        return '<ellipse rx="14" ry="11" fill="#efb039" stroke="#833557" stroke-width="3"/><path d="M-7 0h.1 M0 -4h.1 M4 3h.1 M-3 5h.1 M8 -2h.1" stroke="#5d3925" stroke-linecap="round" stroke-width="3"/>';
+      }
+      // Other garnishes are described in the caption, without a placeholder fruit.
+      return '';
+    }
+
+    function buildGlassRim(label, rimX, rimY, finalStep) {
+      const rx = rimX - 110, ry = Math.max(3, rx * .085);
+      const garnish = (label || '').toLowerCase();
+      const coated = /сол[её]н|соль|ободок из соли|сахарный ободок/.test(garnish);
+      const decoration = finalStep ? rimDecoration(garnish) : '';
+      return `<g transform="translate(110 ${rimY})" aria-hidden="true">
+        <ellipse rx="${rx}" ry="${ry}" fill="none" stroke="#1A1816" opacity=".52" stroke-width="1.45"/>
+        ${coated ? coatedRim(rx,ry,/половин|полуобод/.test(garnish)) : ''}
+        ${decoration ? `<g data-garnish transform="translate(${rx} 0)">${decoration}</g>` : ''}
+      </g>`;
+    }
+
+    function buildAnimatedGlassSVG(c, finalStep) {
       const gType = detectGlassType(c.glass);
+      const [rimX, rimY] = glassRims[gType];
+      const left = `${220-rimX} ${rimY}`, right = `${rimX} ${rimY}`;
       const col = getCocktailLiquidColors(c);
       const uid = 'g_' + c.id.replace(/[^a-z0-9]/gi, '') + '_' + Math.floor(Math.random() * 9999);
 
       let clipPath = '', glassOutline = '', pourX = 110, fillY = 82, fillH = 85, streamH = 115, hasIce = false;
       if (gType === 'coupe') {
         clipPath = `<path d="M54 78 C54 128 84 138 110 138 C136 138 166 128 166 78 Z"/>`;
-        glassOutline = `<path d="M52 75 C52 130 83 141 110 141 C137 141 168 130 168 75" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} C52 130 83 141 110 141 C137 141 168 130 ${right}" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="110" y1="141" x2="110" y2="205" stroke="#1A1816" stroke-width="2.4"/>
           <ellipse cx="110" cy="206" rx="34" ry="5" fill="#1A1816" fill-opacity="0.08" stroke="#1A1816" stroke-width="2"/>`;
         fillY = 84; fillH = 56; streamH = 112;
       } else if (gType === 'wine') {
         clipPath = `<path d="M68 58 C64 112 78 144 110 144 C142 144 156 112 152 58 Z"/>`;
-        glassOutline = `<path d="M66 54 C62 114 77 147 110 147 C143 147 158 114 154 54" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} C62 114 77 147 110 147 C143 147 158 114 ${right}" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="110" y1="147" x2="110" y2="205" stroke="#1A1816" stroke-width="2.4"/>
           <ellipse cx="110" cy="206" rx="32" ry="5" fill="#1A1816" fill-opacity="0.08" stroke="#1A1816" stroke-width="2"/>`;
         fillY = 72; fillH = 74; streamH = 118; hasIce = true;
       } else if (gType === 'flute') {
         clipPath = `<path d="M88 46 L94 140 C95 148 125 148 126 140 L132 46 Z"/>`;
-        glassOutline = `<path d="M86 42 L92 141 C93 151 127 151 128 141 L134 42" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} L92 141 C93 151 127 151 128 141 L${right}" fill="none" stroke="#1A1816" stroke-width="2.2" stroke-linecap="round"/>
           <line x1="110" y1="149" x2="110" y2="205" stroke="#1A1816" stroke-width="2.3"/>
           <ellipse cx="110" cy="206" rx="28" ry="4.5" fill="#1A1816" fill-opacity="0.08" stroke="#1A1816" stroke-width="2"/>`;
         fillY = 56; fillH = 92; streamH = 122;
       } else if (gType === 'highball') {
         clipPath = `<rect x="74" y="48" width="72" height="148" rx="4"/>`;
-        glassOutline = `<path d="M72 44 L72 196 C72 202 77 206 83 206 L137 206 C143 206 148 202 148 196 L148 44" fill="none" stroke="#1A1816" stroke-width="2.3" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} L72 196 C72 202 77 206 83 206 L137 206 C143 206 148 202 148 196 L${right}" fill="none" stroke="#1A1816" stroke-width="2.3" stroke-linecap="round"/>
           <line x1="74" y1="194" x2="146" y2="194" stroke="#1A1816" stroke-width="1.3" opacity="0.35"/>`;
         fillY = 64; fillH = 132; streamH = 148; hasIce = true;
       } else if (gType === 'shot') {
         clipPath = `<path d="M82 96 L88 186 L132 186 L138 96 Z"/>`;
-        glassOutline = `<path d="M80 92 L86 196 C87 202 91 205 97 205 L123 205 C129 205 133 202 134 196 L140 92" fill="none" stroke="#1A1816" stroke-width="2.4" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} L86 196 C87 202 91 205 97 205 L123 205 C129 205 133 202 134 196 L${right}" fill="none" stroke="#1A1816" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="88" y1="186" x2="132" y2="186" stroke="#1A1816" stroke-width="1.5" opacity="0.4"/>`;
         fillY = 104; fillH = 82; streamH = 146;
       } else {
         // rocks
         clipPath = `<rect x="64" y="96" width="92" height="96" rx="4"/>`;
-        glassOutline = `<path d="M62 92 L62 194 C62 201 68 206 75 206 L145 206 C152 206 158 201 158 194 L158 92" fill="none" stroke="#1A1816" stroke-width="2.4" stroke-linecap="round"/>
+        glassOutline = `<path d="M${left} L62 194 C62 201 68 206 75 206 L145 206 C152 206 158 201 158 194 L${right}" fill="none" stroke="#1A1816" stroke-width="2.4" stroke-linecap="round"/>
           <line x1="64" y1="188" x2="156" y2="188" stroke="#1A1816" stroke-width="1.5" opacity="0.35"/>`;
         fillY = 114; fillH = 78; streamH = 152; hasIce = true;
       }
@@ -1186,6 +1256,7 @@ function renderQuickPicker() {
               <path d="M78 ${fillY + 6} L78 ${fillY + fillH - 12}" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
               <!-- Crisp editorial glass outline -->
               ${glassOutline}
+              ${buildGlassRim(c.garnish, rimX, rimY, finalStep)}
             </svg>
           </div>
           <div class="flex-1 text-center sm:text-left space-y-2">
@@ -1434,29 +1505,10 @@ function renderQuickPicker() {
 
     // 2. Step-by-step Interactive Glass Pouring SVG
     function buildStepAwareGlassSVG(c, curStep, totalSteps) {
-      const baseHtml = buildAnimatedGlassSVG(c);
+      const baseHtml = buildAnimatedGlassSVG(c, curStep === totalSteps);
       const ratio = Math.max(0.22, Math.min(1, curStep / Math.max(1, totalSteps)));
-      const stepText = (c.steps[curStep - 1] || '').toLowerCase();
-      const showGarnish = curStep === totalSteps;
-      const garnishLow = (c.garnish || '').toLowerCase();
-      let garnishSvg = '';
-      if (showGarnish) {
-        if (garnishLow.includes('лайм') || garnishLow.includes('мят') || garnishLow.includes('яблок')) {
-          garnishSvg = `<g class="ice-float"><circle cx="144" cy="54" r="14" fill="#84B84E" fill-opacity="0.35" stroke="#4A7C2C" stroke-width="2"/><path d="M144 40v28M130 54h28" stroke="#4A7C2C" stroke-width="1.2"/></g>`;
-        } else if (garnishLow.includes('апельсин') || garnishLow.includes('грейпфрут') || garnishLow.includes('лимон')) {
-          garnishSvg = `<g class="ice-float"><circle cx="144" cy="54" r="15" fill="#F4A261" fill-opacity="0.4" stroke="#D96B27" stroke-width="2"/><path d="M144 39v30M129 54h30" stroke="#D96B27" stroke-width="1.2"/></g>`;
-        } else if (garnishLow.includes('вишн') || garnishLow.includes('ягод') || garnishLow.includes('маракуй')) {
-          garnishSvg = `<g class="ice-float"><circle cx="138" cy="56" r="8" fill="#A41623" stroke="#590D16" stroke-width="1.5"/><path d="M138 48 Q144 34 156 30" fill="none" stroke="#4A7C2C" stroke-width="1.8" stroke-linecap="round"/></g>`;
-        } else {
-          garnishSvg = `<g class="ice-float"><path d="M134 48 Q146 38 156 46" fill="none" stroke="#D98B2B" stroke-width="3" stroke-linecap="round"/></g>`;
-        }
-      }
-      // Patch SVG outline class for dark mode + scale liquid rise smoothly by step ratio + inject garnish on final step
       let out = baseHtml.replace(/stroke="#1A1816"/g, 'stroke="#1A1816" class="svg-glass-stroke"');
       out = out.replace('class="pour-rise"', `class="pour-rise" style="transform:scaleY(${ratio.toFixed(2)});"`);
-      if (garnishSvg) {
-        out = out.replace('</svg>', garnishSvg + '</svg>');
-      }
       out = out.replace(
         '<span>Повторить налив ↻</span>',
         `<span>Шаг ${curStep} из ${totalSteps} · сначала ↻</span>`
