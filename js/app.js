@@ -44,6 +44,31 @@ function buildCatalogControls() {
 let PRICES_DATA = [];
 let REAL_LABELS = {};
 
+// Four original profiles use the earlier catalog field names.
+function normalizeDrinkFields({general,production,taste,serving,prosCons,ratings}) {
+  general.rawMaterial ??= general.raw;
+  general.sugarLabel ??= general.sugarNote ?? knownNumber(general.sugar, ' г / 100 мл');
+  general.kcalLabel ??= knownNumber(general.kcal, ' ккал / 100 мл');
+  general.volumes ??= general.volume;
+  general.priceRu ??= general.priceRange;
+  production.keyFlavorDrivers ??= production.keyDrivers;
+  production.technology ??= production.tech;
+  production.uniqueness ??= production.feature;
+  production.comparisonDiff ??= production.difference;
+  taste.initial ??= taste.attack;
+  taste.mainProfile ??= taste.profile;
+  taste.textureDesc ??= taste.texture;
+  taste.aftertaste ??= taste.finish;
+  serving.rocks ??= serving.ice;
+  serving.glassware ??= serving.glasses;
+  serving.pairingsNote ??= serving.pairings;
+  prosCons.mayLike ??= prosCons.likes?.join(' ');
+  prosCons.mayDislike ??= prosCons.dislikes?.join(' ');
+  for (const rating of Object.values(ratings)) {
+    if (rating && typeof rating === 'object') rating.reason ??= rating.why;
+  }
+}
+
 async function bootAtlas() {
   try {
     const responses = await Promise.all(['./data/catalog.json', './data/expansion.json?v=30'].map(url => fetch(url)));
@@ -57,6 +82,7 @@ async function bootAtlas() {
     REAL_LABELS = catalog.realLabels || {};
     LIQUEURS.forEach(l => {
       if (!l.category) l.category = 'liqueur';
+      normalizeDrinkFields(l);
       l.overallScore = calcOverall(l);
     });
     buildCatalogControls();
@@ -80,7 +106,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       view: 'home',
       detailId: 'cointreau',
       visualMode: '3d', // 'photo' | '3d'
-      selectedCompare: ['cointreau', 'aperol', 'jagermeister'],
+      selectedCompare: ['cointreau', 'jagermeister'],
       sortCol: 'overall',
       sortDir: 'desc',
       catalogCategory: 'all',
@@ -168,10 +194,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         else btn.removeAttribute('aria-current');
       });
 
-      if (view === 'detail') {
-        renderDetail(state.detailId);
-      } else {
-      }
+      if (view === 'detail') renderDetail(state.detailId);
       if (view === 'catalog') renderHomeAndCatalog();
       if (view === 'compare') renderCompare();
       if (view === 'cocktails') renderCocktails();
@@ -190,7 +213,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       }
 
       if (!opts.preserveScroll) {
-        if (window.__LENIS__) { window.__LENIS__.scrollTo(0, { immediate: true }); } window.scrollTo(0, 0);
+        if (window.__LENIS__) { window.__LENIS__.scrollTo(0, { immediate: true }); } window.scrollTo({top:0,left:0,behavior:'instant'});
       }
       if (window.lucide) lucide.createIcons();
       setupReveals();
@@ -199,6 +222,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
     function applyHashRoute(isInitial = false) {
       if (!window.__ATLAS_READY__) return;
+      document.querySelectorAll('dialog.lounge-panel[open]').forEach(dialog=>dialog.close());
       const raw = (window.location.hash || '').replace(/^#\/?/, '').trim();
       // Returning from a recipe should keep filters, focus and scroll position.
       const parent = state.view === 'detail' ? 'liqueur/' + state.detailId : state.view;
@@ -250,7 +274,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
     // ==================== HOME & CATALOG CARDS ====================
     function buildLiqueurCard(l) {
       const country = l.general.country.split(' (')[0];
-      return `<article class="atlas-drink-card">
+      return `<article class="atlas-drink-card" style="--tint:${tint(l)}">
         <a href="#liqueur/${l.id}" data-open-detail="${l.id}" class="atlas-drink-card-link">
           <div class="atlas-bottle-tile"><img src="${l.bottleImg || l.img}" alt="" loading="lazy" decoding="async" /></div>
           <div class="atlas-drink-card-copy">
@@ -273,7 +297,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
     function renderHomeAndCatalog() {
       const list = state.catalogCategory === 'all' ? LIQUEURS : LIQUEURS.filter(l => l.category === state.catalogCategory);
-      const featured = ['cointreau','aperol','jagermeister','baileys'];
+      const featured = ['cointreau','aperol','baileys','passoa'];
       const home = state.catalogCategory === 'all' ? featured.map(getLiqueur) : list;
       const html = home.map(buildLiqueurCard).join('');
       document.getElementById('homeLiqueurGrid').innerHTML = html;
@@ -318,15 +342,16 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
 
       // Switcher pills
       document.getElementById('detailSwitcherPills').innerHTML = LIQUEURS.map(item => `
-        <button type="button" data-open-detail="${item.id}" class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors ${item.id === l.id ? 'text-white' : 'bg-white border border-[#D7CEC0] text-[#524C46]'}" style="${item.id === l.id ? 'background:' + item.accent : ''}">
+        <button type="button" data-open-detail="${item.id}" ${item.id===id?'aria-current="true"':''} class="px-3 py-1.5 rounded-full text-xs font-medium shrink-0 transition-colors ${item.id === l.id ? 'text-white' : 'bg-white border border-[#D7CEC0] text-[#524C46]'}" style="${item.id === l.id ? 'background:' + item.accent : ''}">
           ${item.shortName}
         </button>`).join('');
 
       const relatedCocktails = COCKTAILS.filter(c => c.mainLiqueur === l.id);
+      document.getElementById('view-detail').style.setProperty('--tint',tint(l));
 
       const html = `
         <!-- Hero Banner of Liqueur -->
-        <div class="card-ed overflow-hidden">
+        <div class="card-ed overflow-hidden drink-hero">
           <div class="grid lg:grid-cols-12">
             <div class="lg:col-span-6 p-5 sm:p-8 flex flex-col justify-between soft-bg-tile" data-soft-bg="1" style="background:${l.accentSoft};">
               <div class="space-y-3">
@@ -350,18 +375,19 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
                   </div>
                   <div class="bg-white/85 rounded-xl p-2.5 border border-black/5">
                     <div class="text-[10px] uppercase text-[#6B655E]">Рейтинг</div>
-                    <div class="font-semibold text-sm mt-0.5" style="color:${l.accent};">${profileScore(l.overallScore)} / 10</div>
+                    <div class="font-semibold text-sm mt-0.5" style="color:${l.accent};">${Number.isFinite(l.overallScore) ? profileScore(l.overallScore)+' / 10' : '—'}</div>
                   </div>
                 </div>
               </div>
               <div class="pt-5 flex flex-wrap gap-2">
                 <button type="button" id="shareLiqueurBtn" aria-label="Поделиться ссылкой на напиток" class="px-3.5 py-2 rounded-full border border-[#D7CEC0] bg-white text-xs font-medium hover:border-[#1A1816] transition-colors inline-flex items-center gap-1.5"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>Поделиться</span></button>
               <button type="button" id="jumpCocktailsBtn" aria-controls="drinkRecipes" class="px-4 py-2 rounded-full text-xs font-medium text-white flex items-center gap-1.5" style="background:${l.accent};">
-                  <i data-lucide="wine" class="w-3.5 h-3.5"></i> Коктейли с ${l.shortName} (${relatedCocktails.length})
+                  <i data-lucide="wine" class="w-3.5 h-3.5"></i> Коктейли · ${relatedCocktails.length}
                 </button>
                 <button type="button" data-nav="prices" class="px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#D7CEC0] hover:border-[#1A1816]">
-                  Цены во Владивостоке
+                  Цены
                 </button>
+                <button class="detail-profile-link" data-profile>Вкус</button>
               </div>
             </div>
 
@@ -370,11 +396,11 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <button type="button" id="studioToggle" ${l.editorialImage || l.bottlePhotoSource ? 'hidden' : ''} class="px-4 py-3 font-medium">Открыть 3D</button>
               <div id="studioPanel" hidden><div id="threeContainer" style="height:360px"></div></div>
               <div class="relative flex-1 flex items-center justify-center p-5 sm:p-7 min-h-[320px] sm:min-h-[380px] bg-gradient-to-b from-[#FAF7F2] to-[#F2ECE1] overflow-hidden winelab-stage">
+                <span aria-hidden="true" class="bottle-name" style="--letters:${l.shortName.length}">${l.shortName}</span>
                 <svg aria-hidden="true" viewBox="0 0 320 220" class="winelab-ribbon-bg pointer-events-none select-none"><path d="M24 148 C 12 72, 128 32, 196 108 C 248 166, 306 132, 294 64 C 282 12, 178 26, 134 114 C 98 184, 38 192, 24 148 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-                <img decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация бутылки' : 'фото бутылки'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
-                <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full text-[10px] font-medium bg-white/90 border border-[#E5DDD0] text-[#524C46] pointer-events-none">
-                  ${l.editorialImage ? 'Иллюстрация · не фото бренда' : 'Нажмите для увеличения'}
-                </span>
+                <img draggable="false" tabindex="0" role="button" decoding="async" src="${l.bottleImg || l.img}" alt="${l.name} — ${l.editorialImage ? 'иллюстрация бутылки' : 'фото бутылки'}" class="relative z-10 max-h-[330px] sm:max-h-[360px] w-auto object-contain img-zoomable winelab-bottle-img" data-zoom-caption="${l.name} · ${l.general.abvLabel || (l.general.abv + '% об.')} · ${((l.general.volumes || l.general.volume || '0,7 л').includes('0,7 л') ? '0,7 л' : (l.general.volumes || l.general.volume || '0,7 л').split('·')[0].trim())}" />
+                <button data-save-drink="${l.id}" class="save-drink" aria-label="Избранное · ${l.shortName}" aria-pressed="${savedDrinks.has(l.id)}">${heart}</button>
+                <span class="zoom-hint">${l.editorialImage?'Иллюстрация':'Увеличить ↗'}</span>
               </div>
               <div class="px-4 py-3 sm:px-5 bg-white border-t border-[#E5DDD0] flex items-center justify-between gap-3">
                 <div>
@@ -391,17 +417,17 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         </div>
 
         <section id="drinkRecipes" class="card-ed p-5 sm:p-7 space-y-4" aria-labelledby="drinkRecipesTitle">
-          <div>
-            <h2 id="drinkRecipesTitle" tabindex="-1" class="font-serif-ed text-2xl sm:text-3xl font-semibold">Коктейли: ${l.shortName}</h2>
-            <p class="text-sm text-[#6B655E] mt-1">Откройте рецепт, чтобы посмотреть ингредиенты и шаги приготовления.</p>
-          </div>
-          <ul class="atlas-drink-recipes grid sm:grid-cols-2 gap-2">
-            ${relatedCocktails.map(c => `
-              <li><button type="button" class="atlas-recipe-link" data-open-cocktail="${c.id}">
-                <span>${c.name}</span><i data-lucide="arrow-up-right" aria-hidden="true"></i>
-              </button></li>`).join('')}
-          </ul>
+          <div class="recipes-heading"><div>
+            <h2 id="drinkRecipesTitle" tabindex="-1" class="font-serif-ed text-2xl sm:text-3xl font-semibold">Коктейли с ${l.shortName}</h2>
+            <p class="text-sm text-[#6B655E] mt-1">${relatedCocktails.length} рецептов · от пропорций до подачи</p>
+          </div><div class="rail-controls">
+            <button type="button" aria-label="Предыдущий рецепт" data-rail="-1">‹</button>
+            <button type="button" aria-label="Следующий рецепт" data-rail="1">›</button>
+          </div></div>
+          <div class="recipe-rail">${relatedCocktails.map(recipeCard).join('')}</div>
         </section>
+        ${profilePanel(l)}
+        ${historyPanel(l)}
 
         <!-- A. Общая информация -->
         <div class="card-ed p-5 sm:p-7 space-y-4">
@@ -458,14 +484,16 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <div class="p-3.5 rounded-xl bg-[#FAF7F2] border border-[#EDE6DA]"><b>Послевкусие:</b> ${l.taste.aftertaste}</div>
             </div>
             <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EDE6DA] space-y-3">
-              <div class="text-xs font-semibold uppercase tracking-wider text-[#6B655E]">Сенсорные шкалы (1–10)</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-[#6B655E]">Сенсорные шкалы (0–10)</div>
+              ${hasProfile(l) ? "" : "<p>Числовых оценок пока нет.</p>"}
               ${TASTE_LABELS.map(([key, label]) => {
                 const v = l.taste.scores[key];
+                if (!Number.isFinite(v)) return "";
                 return `
                   <div class="space-y-1">
                     <div class="flex justify-between text-xs">
                       <span class="text-[#3E3934]">${label}</span>
-                      <span class="font-semibold" style="color:${l.accentDark};">${knownNumber(v, ' / 10')}</span>
+                      <span class="font-semibold" style="color:var(--tone);">${knownNumber(v, ' / 10')}</span>
                     </div>
                     <div class="h-2 rounded-full bg-[#E6DFD3] overflow-hidden">
                       <div class="scale-fill h-full rounded-full" style="width:${(v ?? 0) * 10}%; background:${l.accent};"></div>
@@ -540,16 +568,18 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
               <span class="w-6 h-6 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:${l.accent};">Ж</span>
               <h2 class="font-serif-ed text-2xl sm:text-3xl font-semibold">Итоговая оценка</h2>
             </div>
-            <div class="px-4 py-1.5 rounded-full text-sm font-semibold text-white" style="background:${l.accent};">Итого: ${profileScore(l.overallScore)} / 10</div>
+            <div class="px-4 py-1.5 rounded-full text-sm font-semibold text-white" style="background:${l.accent};">Итого: ${Number.isFinite(l.overallScore) ? profileScore(l.overallScore)+' / 10' : '—'}</div>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${Number.isFinite(l.overallScore) ? "" : "<p>Напиток пока не оценён по шкале атласа.</p>"}
             ${RATING_LABELS.map(([key, label]) => {
               const item = l.ratings[key];
+              if (!Number.isFinite(item.score)) return "";
               return `
                 <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#EDE6DA] space-y-1.5">
                   <div class="flex justify-between items-center">
                     <span class="text-xs font-semibold">${label}</span>
-                    <span class="font-serif-ed text-xl font-bold" style="color:${l.accent};">${Number.isFinite(item.score) ? item.score.toFixed(1) : '—'}</span>
+                    <span class="font-serif-ed text-xl font-bold" style="color:var(--tone);">${Number.isFinite(item.score) ? item.score.toFixed(1) : '—'}</span>
                   </div>
                   <p class="text-xs text-[#524C46] leading-relaxed">${item.reason}</p>
                 </div>`;
@@ -565,6 +595,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       `;
 
       document.getElementById('detailContent').innerHTML = html;
+      bindProfile(l);
 
       const toggle = document.getElementById('studioToggle');
       const panel = document.getElementById('studioPanel');
@@ -610,7 +641,10 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
           }
           saveMyBarState();
           renderMyBar();
-          renderDetail(l.id);
+          const inBar=state.myBar.liqueurs.includes(l.id);
+          barToggleBtn.textContent=inBar?'✓ В моём баре':'+ В мой бар';
+          barToggleBtn.classList.toggle('bg-[#1B4D3E]',inBar);
+          barToggleBtn.classList.toggle('bg-[#1A1816]',!inBar);
         });
       }
 
@@ -671,6 +705,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       });
 
       const chosen = LIQUEURS.filter(l => state.selectedCompare.includes(l.id));
+      compareLineup(chosen);
       renderCompareCharts(chosen);
       if (typeof renderTasteMap === 'function') renderTasteMap();
       renderHeadToHead(chosen);
@@ -687,11 +722,11 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       radarChartInst = new Chart(radarCtx, {
         type: 'radar',
         data: {
-          labels: ['Сладость', 'Кислотность', 'Горечь', 'Пряность', 'Плотность', 'Аромат'],
-          datasets: chosen.map(l => ({
+          labels: axes,
+          datasets: chosen.filter(hasProfile).map(l => ({
             label: l.shortName,
-            data: [l.taste.scores.sweetness, l.taste.scores.acidity, l.taste.scores.bitterness, l.taste.scores.spiciness, l.taste.scores.body, l.taste.scores.aromaIntensity],
-            borderColor: l.accent,
+            data: valuesFor(l),
+            borderColor: tint(l),
             backgroundColor: l.accent + '26',
             borderWidth: 2,
             pointRadius: 3
@@ -894,14 +929,14 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         </div>`).join('');
     }
 
-    // ==================== COCKTAILS (79 + FILTERS) ====================
+    // ==================== COCKTAILS AND FILTERS ====================
     function renderCocktails() {
       const fLiq = document.getElementById('fLiqueur').value;
       const fFlav = document.getElementById('fFlavor').value;
       const fStr = document.getElementById('fStrength').value;
       const fDiff = document.getElementById('fDifficulty').value;
       const fMeth = document.getElementById('fMethod').value;
-      const fIng = document.getElementById('fIngredient').value.trim().toLowerCase();
+      const fIng = normalizeText(document.getElementById('fIngredient').value);
 
       const pool = fLiq === 'multi' ? ARCHIVE_COCKTAILS : COCKTAILS;
       const filtered = pool.filter(c => {
@@ -915,14 +950,15 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
         if (fDiff !== 'all' && c.difficulty !== fDiff) return false;
         if (fMeth !== 'all' && c.method !== fMeth) return false;
         if (fIng) {
-          const blob = (c.name + ' ' + c.flavor + ' ' + c.ingredients.map(i => i.name).join(' ')).toLowerCase();
+          const blob = normalizeText([c.name,c.flavor,...c.ingredients.map(i=>i.name)].join(' '));
           if (!blob.includes(fIng)) return false;
         }
         if (state.onlyMyBar && !evaluateCocktailForBar(c).canMakeNow) return false;
         return true;
       });
 
-      document.getElementById('cocktailCountBadge').textContent = `Показано: ${filtered.length} из ${pool.length}`;
+      syncFilters(filtered.length);
+      document.getElementById('cocktailCountBadge').textContent = `Найдено · ${filtered.length} из ${pool.length}`;
 
       if (!filtered.length) {
         document.getElementById('cocktailsGrid').innerHTML = `
@@ -942,33 +978,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       const visible = filtered.slice(0, limit);
       const remaining = filtered.length - visible.length;
 
-      const cardsHtml = visible.map(c => {
-        const badgeColor = c.mainLiqueur === 'multi' ? '#1A1816' : getLiqueur(c.mainLiqueur).accent;
-        const liqNames = c.liqueurs.map(id => getLiqueur(id).shortName).join(' + ');
-        return `
-          <article class="card-ed overflow-hidden flex flex-col cursor-pointer group" data-open-cocktail="${c.id}">
-            <div class="relative aspect-[4/3] overflow-hidden bg-[#EFE9DF]">
-              <img src="${c.img}" alt="${c.editorialImage ? '' : c.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-semibold text-white recipe-image-label" style="background:${badgeColor};">${liqNames}</span>
-              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#FAF7F2]/92 text-[#1A1816]">~${c.abv}% ABV</span>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <div class="text-[10px] uppercase tracking-[0.14em] text-[#6B655E]">${c.status} · ${c.method}</div>
-                  ${typeof renderCardJournalBadges === 'function' ? renderCardJournalBadges(c.id) : ''}
-                </div>
-                <h3 class="font-serif-ed text-2xl font-semibold mt-0.5 leading-tight">${c.name}</h3>
-                <p class="text-xs text-[#6B655E] mt-1">${c.flavor}</p>
-              </div>
-              <div class="pt-2.5 border-t border-[#EDE6DA] flex items-center justify-between text-[11px] text-[#524C46]">
-                <span>${c.glass}${c.status === 'Рецептура Atlas' || c.costUnverified ? '' : ' · ~' + calcCocktailCostAndVolume(c, 1).perGlassCost + ' ₽'}</span>
-                <a class="font-medium text-[#1A1816]" href="#cocktail/${c.id}" aria-label="Рецепт: ${c.name}">Рецепт и расчёт →</a>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-
+      const cardsHtml = visible.map(recipeCard).join('');
       const loadMoreHtml = remaining > 0 ? `
         <div class="col-span-full flex justify-center pt-2">
           <button type="button" id="loadMoreCocktailsBtn" class="px-6 py-3 rounded-full bg-[#1A1816] text-[#FAF7F2] text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity">
@@ -992,6 +1002,7 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       if (!currentModalCocktailId) cocktailReturnFocus = document.activeElement;
       currentModalCocktailId = c.id;
       const modal = document.getElementById('cocktailModal');
+      modal.style.setProperty('--tint',tint(getLiqueur(c.mainLiqueur)));
       renderCocktailModalContent(c, 1);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -1011,6 +1022,9 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       }
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+      if (document.getElementById('bartenderModal').classList.contains('flex')) document.getElementById('closeBartenderBtn')?.click();
+      if (document.getElementById('lightboxModal').classList.contains('flex')) closeLightbox();
+      if (cocktailFxRaf) {cancelAnimationFrame(cocktailFxRaf); cocktailFxRaf=0;}
       const closedId = currentModalCocktailId;
       const wasOpen = !!closedId;
       currentModalCocktailId = null;
@@ -1175,9 +1189,12 @@ window.addEventListener('DOMContentLoaded', bootAtlas);
       document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
     }
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closeCocktailModal();
-        closeLightbox();
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        if (document.getElementById('lightboxModal').classList.contains('flex')) closeLightbox();
+        else if (document.getElementById('bartenderModal').classList.contains('flex')) document.getElementById('closeBartenderBtn')?.click();
+        else if (document.getElementById('rouletteModal').classList.contains('flex')) document.getElementById('closeRouletteBtn').click();
+        else if (document.getElementById('partyPlannerModal').classList.contains('flex')) document.getElementById('closePartyModalBtn').click();
+        else if (currentModalCocktailId) closeCocktailModal();
       }
     });
 

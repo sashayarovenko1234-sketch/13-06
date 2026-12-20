@@ -701,6 +701,7 @@ function renderQuickPicker() {
       document.getElementById('cocktailModalBody').innerHTML = `
         <div class="recipe-actions">
           <strong>${c.name}</strong>
+          ${favoriteRecipeButton(c)}
           <button type="button" id="shareCocktailBtn" aria-label="Поделиться ссылкой на коктейль" title="Поделиться рецептом" class="absolute top-3 right-14 w-10 h-10 rounded-full bg-[#1A1816]/75 text-white flex items-center justify-center hover:bg-[#1A1816] backdrop-blur-sm">
             <i data-lucide="share-2" class="w-4 h-4"></i>
           </button>
@@ -708,10 +709,10 @@ function renderQuickPicker() {
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
-        <div class="relative aspect-[16/10] bg-[#EFE9DF]">
-          <img loading="lazy" decoding="async" src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}" class="w-full h-full object-cover" />
-          <span class="absolute bottom-3 left-4 px-3 py-1 rounded-full text-xs font-semibold text-white" style="background:${badgeColor};">${c.status}${c.editorialImage ? ' · иллюстрация подачи' : ''}</span>
-        </div>
+        <button type="button" class="recipe-photo" data-photo="${c.id}" aria-label="Увеличить изображение подачи">
+          <img decoding="async" src="${c.img}" alt="${c.editorialImage ? 'Иллюстрация подачи' : c.name}">
+          <span>${c.status}${c.editorialImage ? ' · иллюстрация подачи' : ''}</span>${arrowUp}
+        </button>
         <div class="p-5 sm:p-7 space-y-5">
           <div class="flex items-start justify-between gap-3">
             <div>
@@ -719,11 +720,11 @@ function renderQuickPicker() {
               <p class="text-xs text-[#6B655E] mt-1">${c.flavor}</p>
             </div>
             <button type="button" id="openBartenderModeBtn" class="px-3.5 py-2 rounded-full bg-[#1A1816] text-[#FAF7F2] text-xs font-semibold hover:opacity-90 shrink-0 inline-flex items-center gap-1.5">
-              <span>Бармен ⏱</span>
+              <span>Бармен</span>
             </button>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Метод</div><div class="font-semibold">${c.method}</div></div>
+            <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Метод и время</div><div class="font-semibold">${c.method} · ${prepTime(c)}</div></div>
             <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Крепость</div><div class="font-semibold">~${c.abv}% ABV</div></div>
             <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Сложность</div><div class="font-semibold">${c.difficulty}</div></div>
             <div class="p-2.5 rounded-xl bg-white border border-[#E5DDD0]"><div class="text-[10px] text-[#6B655E]">Бокал</div><div class="font-semibold">${c.glass}</div></div>
@@ -731,6 +732,7 @@ function renderQuickPicker() {
 
           ${c.sourceUrl ? `<a href="${c.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex text-sm font-medium underline underline-offset-4">${c.status === 'Рецепт IBA' ? 'Первоисточник: IBA' : 'Для сравнения: оригинал IBA'} ↗</a>` : ''}
 
+          ${mixFromRecipe(c,servings)}
           <!-- STAGE 3: Portion & Cost Calculator Box -->
           <div class="p-4 rounded-2xl bg-white border border-[#E5DDD0] space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1049,6 +1051,7 @@ function renderQuickPicker() {
     }
 
     function getCocktailLiquidColors(c) {
+      if (c.id === 'negroni-classic') return { c1:'#e55a23', c2:'#842409' };
       if (c.id === 'b52-layered') return { layered: true, layers: ['#2A1508', '#D9B996', '#F4A24E'] };
       if (c.mainLiqueur === 'aperol') return { c1: '#FF6B2B', c2: '#E84414', fizz: c.method === 'Build' };
       if (c.mainLiqueur === 'baileys') return { c1: '#D9BC9B', c2: '#8B5E3C', fizz: false };
@@ -1235,6 +1238,8 @@ function renderQuickPicker() {
         return;
       }
 
+      const fav=e.target.closest('[data-fav-recipe]');
+      if(fav){toggleRecipe(fav.dataset.favRecipe);return;}
       const cockBtn = e.target.closest('[data-open-cocktail]');
       if (cockBtn) {
         const link = e.target.closest('a');
@@ -1454,7 +1459,7 @@ function renderQuickPicker() {
       }
       out = out.replace(
         '<span>Повторить налив ↻</span>',
-        `<span>Шаг ${curStep} из ${totalSteps} (налив ${Math.round(ratio * 100)}%) ↻</span>`
+        `<span>Шаг ${curStep} из ${totalSteps} · сначала ↻</span>`
       );
       return out;
     }
@@ -1486,15 +1491,15 @@ function renderQuickPicker() {
         getY = l => l.taste.scores.flavorIntensity;
         quads = ['Лёгкие и яркие', 'Крепкие и насыщенные', 'Лёгкие и мягкие', 'Крепкие и чистые'];
       } else if (mode === 'sweet_acidity') {
-        xLabel = 'Сладость (1–10) →';
-        yLabel = 'Кислотность (1–10) ↑';
+        xLabel = 'Сладость (0–10) →';
+        yLabel = 'Кислотность (0–10) ↑';
         xMin = 0; xMax = 10; yMin = 0; yMax = 10;
         getX = l => l.taste.scores.sweetness;
         getY = l => l.taste.scores.acidity;
         quads = ['Сухие и свежие', 'Кисло-сладкие фруктовые', 'Сухие крепкие', 'Сладкие и плотные'];
       } else {
-        xLabel = 'Сладость (1–10) →';
-        yLabel = 'Горечь (1–10) ↑';
+        xLabel = 'Сладость (0–10) →';
+        yLabel = 'Горечь (0–10) ↑';
         xMin = 0; xMax = 10; yMin = 0; yMax = 10;
         getX = l => l.taste.scores.sweetness;
         getY = l => l.taste.scores.bitterness;
@@ -1516,7 +1521,7 @@ function renderQuickPicker() {
         const r = 6 + (l.general.abv / 45) * 6;
         const isSel = l.id === selectedTasteMapId;
         return `
-          <g class="taste-dot ${isSel ? 'selected-dot' : ''}" data-taste-dot="${l.id}">
+          <g class="taste-dot ${isSel ? 'selected-dot' : ''}" data-taste-dot="${l.id}" role="button" aria-label="${l.shortName}" tabindex="0" aria-pressed="${isSel}">
             ${isSel ? `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="${l.accent}" opacity="0.24"/>` : ''}
             <circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${l.accent}" stroke="${isSel ? labelCol : '#ffffff'}" stroke-width="${isSel ? 2.5 : 1.5}"/>
             <text x="${cx}" y="${cy - r - 4}" text-anchor="middle" font-size="9.5" font-weight="${isSel ? '700' : '600'}" fill="${labelCol}" font-family="Inter, sans-serif">${l.shortName}</text>
@@ -1540,6 +1545,12 @@ function renderQuickPicker() {
         ${dots}`;
 
       svg.querySelectorAll('[data-taste-dot]').forEach(g => {
+        g.onkeydown = event => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          g.onclick();
+          svg.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+        };
         g.onclick = () => {
           selectedTasteMapId = g.dataset.tasteDot;
           renderTasteMap();
@@ -1620,7 +1631,7 @@ function renderQuickPicker() {
     function applySpeakeasyTheme(isDark, rerender) {
       document.documentElement.classList.toggle('speakeasy-mode', isDark);
       const metaTheme = document.querySelector('meta[name="theme-color"]');
-      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#121110' : '#FAF7F2');
+      if (metaTheme) metaTheme.setAttribute('content', isDark ? '#101412' : '#fbf8f3');
       document.getElementById('themeToggleBtn').setAttribute('aria-pressed', String(isDark));
       setAmbientAccent(state.view === 'detail' && state.activeLiqueurId ? (getLiqueur(state.activeLiqueurId)?.accent || null) : null);
       if (rerender) {
@@ -1774,7 +1785,7 @@ function renderQuickPicker() {
     window.addEventListener('atlas-ready', () => {
       // Restore Speakeasy preference
       try {
-        if (localStorage.getItem(THEME_KEY) === '1') applySpeakeasyTheme(true, false);
+        applySpeakeasyTheme(document.documentElement.classList.contains('speakeasy-mode'), false);
       } catch (e) {}
 
       const themeBtn = document.getElementById('themeToggleBtn');
@@ -1855,10 +1866,9 @@ function renderQuickPicker() {
     function renderCardJournalBadges(id) {
       const j = getJournal(id);
       const parts = [];
-      if (j.fav) parts.push('<span class="text-[#C81E2B] text-xs" title="В избранном">♥</span>');
       if (j.made) parts.push('<span class="text-[#1B4D3E] text-[10px] font-bold" title="Уже готовил">✓</span>');
       if (j.stars > 0) parts.push(`<span class="text-[#D49B1A] text-[10px] font-bold">★${j.stars}</span>`);
-      return parts.length ? `<div class="flex items-center gap-1">${parts.join('')}</div>` : '';
+      return parts.length ? `<span class="flex items-center gap-1">${parts.join('')}</span>` : '';
     }
 
     function renderJournalModalBox(id) {
@@ -1868,7 +1878,7 @@ function renderQuickPicker() {
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="text-xs uppercase tracking-wider font-semibold text-[#6B655E]">Личный дневник дегустации</div>
             <div class="flex items-center gap-1.5">
-              <button type="button" id="jFavBtn" class="px-3 py-1 rounded-full text-xs font-medium border transition-colors ${j.fav ? 'bg-[#C81E2B] text-white border-[#C81E2B]' : 'bg-[#FAF7F2] border-[#D7CEC0]'}">${j.fav ? '♥ В избранном' : '♡ В избранное'}</button>
+              <button type="button" id="jFavBtn" aria-pressed="${!!j.fav}" class="px-3 py-1 rounded-full text-xs font-medium border transition-colors ${j.fav ? 'bg-[#C81E2B] text-white border-[#C81E2B]' : 'bg-[#FAF7F2] border-[#D7CEC0]'}">${j.fav ? '♥ В избранном' : '♡ В избранное'}</button>
               <button type="button" id="jMadeBtn" class="px-3 py-1 rounded-full text-xs font-medium border transition-colors ${j.made ? 'bg-[#1B4D3E] text-white border-[#1B4D3E]' : 'bg-[#FAF7F2] border-[#D7CEC0]'}">${j.made ? '✓ Уже готовил' : '+ Отметить'}</button>
             </div>
           </div>
@@ -1885,10 +1895,7 @@ function renderQuickPicker() {
       const madeBtn = document.getElementById('jMadeBtn');
       const noteInp = document.getElementById('jNoteInput');
       if (favBtn) favBtn.onclick = () => {
-        const j = { ...getJournal(c.id), fav: !getJournal(c.id).fav };
-        journalData[c.id] = j; saveJournal();
-        renderCocktailModalContent(c, servings, curStep);
-        renderCocktails();
+        toggleRecipe(c.id);
       };
       if (madeBtn) madeBtn.onclick = () => {
         const j = { ...getJournal(c.id), made: !getJournal(c.id).made };
@@ -1939,7 +1946,8 @@ function renderQuickPicker() {
     function openBartenderMode(c, servings) {
       stopBartenderTimer();
       const m = (c.method || 'Shake').toLowerCase();
-      btSecondsLeft = m.includes('stir') ? 25 : (m.includes('blend') ? 15 : 12);
+      let duration = m.includes('stir') ? 25 : (m.includes('blend') ? 15 : 12);
+      btSecondsLeft = duration;
       const modal = document.getElementById('bartenderModal');
       const body = document.getElementById('bartenderModalBody');
       if (!modal || !body) return;
@@ -1950,19 +1958,19 @@ function renderQuickPicker() {
             <div class="text-[11px] uppercase tracking-[0.18em] text-[#D99B52]">Режим бармена · ${c.method} · ${servings} порц.</div>
             <h3 class="font-serif-ed text-3xl sm:text-4xl font-semibold text-white mt-0.5">${c.name}</h3>
           </div>
-          <button type="button" id="closeBartenderBtn" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl">✕</button>
+          <button type="button" id="closeBartenderBtn" aria-label="Закрыть режим бармена" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-xl">✕</button>
         </div>
 
         <!-- Timer Box -->
-        <div class="p-4 sm:p-5 rounded-2xl bg-[#121110] border border-[#D99B52]/35 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bar-timer">
           <div class="text-center sm:text-left">
-            <div class="text-[11px] uppercase tracking-wider text-[#ACA296]">Таймер шейка / стира</div>
-            <div id="btTimerDisplay" class="font-serif-ed text-5xl font-bold text-[#F2C572] tabular-nums">00:${String(btSecondsLeft).padStart(2, '0')}</div>
+            <div class="text-[11px] uppercase tracking-wider text-[#ACA296]">Таймер</div>
+            <div id="btTimerDisplay" role="timer" class="font-serif-ed text-5xl font-bold text-[#F2C572] tabular-nums">00:${String(btSecondsLeft).padStart(2, '0')}</div>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <button type="button" data-bt-preset="12" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs">Shake 12с</button>
-            <button type="button" data-bt-preset="25" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs">Stir 25с</button>
-            <button type="button" id="btStartPauseBtn" class="px-5 py-2.5 rounded-full bg-[#D99B52] text-[#141210] text-sm font-bold hover:opacity-90">Старт ▶</button>
+            <button type="button" data-bt-preset="12" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs">Shake · 12 с</button>
+            <button type="button" data-bt-preset="25" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs">Stir · 25 с</button>
+            <button type="button" id="btStartPauseBtn" class="px-5 py-2.5 rounded-full bg-[#D99B52] text-[#141210] text-sm font-bold hover:opacity-90">Старт</button>
             <button type="button" id="btResetBtn" class="px-3.5 py-2.5 rounded-full border border-white/20 text-xs">Сброс</button>
           </div>
         </div>
@@ -1972,7 +1980,7 @@ function renderQuickPicker() {
           <div class="text-xs uppercase tracking-wider text-[#ACA296] font-semibold">Ингредиенты (нажимайте, чтобы отмечать)</div>
           <div class="grid sm:grid-cols-2 gap-2.5">
             ${c.ingredients.map((ing, i) => `
-              <button type="button" data-bt-ing="${i}" class="p-3.5 rounded-2xl bg-[#26221D] border border-[#3A332B] text-left flex items-center justify-between gap-3 transition-all">
+              <button type="button" data-bt-ing="${i}" aria-pressed="false" class="p-3.5 rounded-2xl bg-[#26221D] border border-[#3A332B] text-left flex items-center justify-between gap-3 transition-all">
                 <span class="text-base font-medium text-[#FAF5EC]">${ing.name}</span>
                 <span class="text-base font-bold text-[#F2C572] shrink-0">${formatScaledAmount(ing.amount, servings)}</span>
               </button>`).join('')}
@@ -1994,7 +2002,8 @@ function renderQuickPicker() {
       const disp = document.getElementById('btTimerDisplay');
       const spBtn = document.getElementById('btStartPauseBtn');
       const syncDisp = () => {
-        if (disp) disp.textContent = `00:${String(Math.max(0, btSecondsLeft)).padStart(2, '0')}`;
+        disp.parentElement.style.setProperty('--duration-left', (btSecondsLeft / duration * 360) + 'deg');
+        disp.textContent = `00:${String(Math.max(0, btSecondsLeft)).padStart(2, '0')}`;
       };
       document.getElementById('closeBartenderBtn').onclick = () => {
         stopBartenderTimer();
@@ -2003,39 +2012,43 @@ function renderQuickPicker() {
       document.querySelectorAll('[data-bt-preset]').forEach(b => {
         b.onclick = () => {
           stopBartenderTimer();
-          btSecondsLeft = parseInt(b.dataset.btPreset, 10);
+          duration = Number(b.dataset.btPreset);
+          btSecondsLeft = duration;
           syncDisp();
-          if (spBtn) spBtn.textContent = 'Старт ▶';
+          if (spBtn) spBtn.textContent = 'Старт';
         };
       });
       document.getElementById('btResetBtn').onclick = () => {
         stopBartenderTimer();
-        btSecondsLeft = m.includes('stir') ? 25 : 12;
+        btSecondsLeft = duration;
         syncDisp();
-        if (spBtn) spBtn.textContent = 'Старт ▶';
+        if (spBtn) spBtn.textContent = 'Старт';
       };
       spBtn.onclick = () => {
         if (btRunning) {
           stopBartenderTimer();
-          spBtn.textContent = 'Продолжить ▶';
+          spBtn.textContent = 'Продолжить';
         } else {
-          if (btSecondsLeft <= 0) btSecondsLeft = 12;
+          if (btSecondsLeft <= 0) btSecondsLeft = duration;
+          syncDisp();
+          const until = Date.now() + 1000 * btSecondsLeft;
           btRunning = true;
-          spBtn.textContent = 'Пауза ⏸';
+          spBtn.textContent = 'Пауза';
           btTimerInt = setInterval(() => {
-            btSecondsLeft--;
+            btSecondsLeft = Math.max(0, Math.ceil((until-Date.now())/1000));
             syncDisp();
             if (btSecondsLeft <= 0) {
               stopBartenderTimer();
               playBartenderChime();
-              spBtn.textContent = 'Готово! ↻';
-              showToast('Таймер завершён — можно процеживать! 🍸');
+              spBtn.textContent = 'Повторить';
+              showToast('Время вышло');
             }
           }, 1000);
         }
       };
       body.querySelectorAll('[data-bt-ing]').forEach(btn => {
         btn.onclick = () => {
+          btn.setAttribute('aria-pressed',String(btn.getAttribute('aria-pressed')!=='true'));
           btn.classList.toggle('opacity-45');
           btn.classList.toggle('line-through');
           btn.classList.toggle('border-[#6ED4B0]');
@@ -2044,6 +2057,8 @@ function renderQuickPicker() {
 
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+      body.scrollTop=0;
+      document.getElementById('closeBartenderBtn').focus({preventScroll:true});
     }
 
     // 4. Smart Shopping List (Умный список покупок)
@@ -2185,26 +2200,43 @@ function renderQuickPicker() {
     // 6. Bartender Roulette
     let rouletteScope = 'bar';
     let roulettePicked = null;
+    function resetRoulette() {
+      stopRoulette();
+      roulettePicked = null;
+      document.getElementById('openRouletteResultBtn').classList.add('hidden');
+      document.getElementById('rouletteSlotBox').textContent = 'Встряхните шейкер, чтобы выбрать коктейль';
+    }
     function openRouletteModal() {
+      resetRoulette();
       const m = document.getElementById('rouletteModal');
       if (!m) return;
       m.classList.remove('hidden'); m.classList.add('flex');
       if (window.lucide) lucide.createIcons();
     }
+    let rouletteTimer;
+    function stopRoulette(){
+      clearTimeout(rouletteTimer);
+      document.getElementById('rouletteSlotBox').removeAttribute('aria-busy');
+      document.getElementById('rouletteSlotBox').parentElement.classList.remove('spinning');
+    }
     function spinRoulette() {
+      stopRoulette();
       const box = document.getElementById('rouletteSlotBox');
       const openBtn = document.getElementById('openRouletteResultBtn');
-      let pool = rouletteScope === 'bar'
+      const pool = rouletteScope === 'bar'
         ? COCKTAILS.filter(c => evaluateCocktailForBar(c).canMakeNow)
         : COCKTAILS;
-      if (!pool.length) {
-        pool = COCKTAILS.filter(c => c.liqueurs.some(id => state.myBar.liqueurs.includes(id)));
-      }
-      if (!pool.length) pool = COCKTAILS;
       if (openBtn) openBtn.classList.add('hidden');
+      roulettePicked = null;
+      if (!pool.length) {
+        box.textContent = 'Для этих запасов нет подходящих рецептов. Добавьте ингредиенты в «Мой бар» или выберите «Все 300 рецептов».';
+        return;
+      }
 
       let step = 0;
-      const totalTicks = 14;
+      box.setAttribute('aria-busy','true');
+      if (box) box.parentElement.classList.add('spinning');
+      const totalTicks = reducedMotion.matches ? 1 : 14;
       const tick = () => {
         const pick = pool[Math.floor(Math.random() * pool.length)];
         step++;
@@ -2215,8 +2247,9 @@ function renderQuickPicker() {
             <div class="text-xs text-[#6B655E]">${pick.flavor}</div>`;
         }
         if (step < totalTicks) {
-          setTimeout(tick, 45 + step * 14);
+          rouletteTimer=setTimeout(tick, 45 + step * 14);
         } else {
+          stopRoulette();
           roulettePicked = pick;
           if (openBtn) openBtn.classList.remove('hidden');
         }
@@ -2269,6 +2302,7 @@ function renderQuickPicker() {
 
       document.querySelectorAll('[data-open-roulette]').forEach(b => b.addEventListener('click', openRouletteModal));
       const closeRouletteModal = () => {
+        stopRoulette();
         const m = document.getElementById('rouletteModal');
         if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
       };
@@ -2279,8 +2313,8 @@ function renderQuickPicker() {
       const rBar = document.getElementById('rouletteScopeBar');
       const rAll = document.getElementById('rouletteScopeAll');
       if (rBar && rAll) {
-        rBar.onclick = () => { rouletteScope = 'bar'; rBar.className = 'px-3 py-1.5 rounded-full font-medium bg-[#1A1816] text-white'; rAll.className = 'px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]'; };
-        rAll.onclick = () => { rouletteScope = 'all'; rAll.className = 'px-3 py-1.5 rounded-full font-medium bg-[#1A1816] text-white'; rBar.className = 'px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]'; };
+        rBar.onclick = () => { resetRoulette(); rouletteScope = 'bar'; rBar.className = 'px-3 py-1.5 rounded-full font-medium bg-[#1A1816] text-white'; rAll.className = 'px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]'; };
+        rAll.onclick = () => { resetRoulette(); rouletteScope = 'all'; rAll.className = 'px-3 py-1.5 rounded-full font-medium bg-[#1A1816] text-white'; rBar.className = 'px-3 py-1.5 rounded-full font-medium bg-[#F2ECE1] text-[#524C46]'; };
       }
       const spinBtn = document.getElementById('spinRouletteBtn');
       if (spinBtn) spinBtn.addEventListener('click', spinRoulette);
@@ -2537,7 +2571,7 @@ function renderQuickPicker() {
     }
     window.addEventListener('atlas-navigate', e => {
       const { view } = e.detail || {};
-      if (view) animateViewWithGSAP(view);
+      if (view && view !== 'home' && view !== 'detail') animateViewWithGSAP(view);
       setTimeout(bindTiltCards, 60);
     });
 
